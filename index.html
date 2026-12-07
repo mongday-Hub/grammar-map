@@ -3,185 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Grammar Map — Deep & Extended Edition</title>
+<title>Grammar Map — 30-Day & 4x Quiz Edition</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#60a5fa">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{
   color-scheme:light;
-  --bg:#eef2f8; --surface:#ffffff; --fg:#12182b; --muted:#55607a; --line:#d8dfec; --ok:#15803d; --bad:#b91c1c;
-  --c-noun:#2563eb; --c-pronoun:#7c3aed; --c-verb:#dc2626; --c-adjective:#059669; --c-adverb:#d97706;
-  --c-preposition:#0891b2; --c-conjunction:#db2777; --c-determiner:#65a30d; --c-interjection:#475569;
+  --bg:#f4f7fc; --surface:#ffffff; --fg:#182036; --muted:#5c6884; --line:#e1e8f5; --ok:#16a34a; --bad:#e11d48;
+  /* Pastel 3D palette */
+  --c-noun:#60a5fa; --c-pronoun:#a78bfa; --c-verb:#fb7185; --c-adjective:#34d399; --c-adverb:#fbbf24;
+  --c-preposition:#38bdf8; --c-conjunction:#f472b6; --c-determiner:#a3e635; --c-interjection:#94a3b8;
+  --p-blue:#dbeafe; --p-purple:#ede9fe; --p-rose:#ffe4e6; --p-mint:#d1fae5; --p-amber:#fef3c7;
+  --p-sky:#e0f2fe; --p-pink:#fce7f3; --p-lime:#ecfccb; --p-slate:#f1f5f9;
   --f-display:"Space Grotesk","Noto Sans Thai",system-ui,sans-serif; --f-body:"Noto Sans Thai",system-ui,sans-serif;
   --c-tpresent:var(--c-preposition); --c-tpast:var(--c-adverb); --c-tfuture:var(--c-pronoun);
   --c-lb2:var(--c-adjective); --c-lc1:var(--c-conjunction); --c-lc2:var(--c-pronoun);
-  --shadow:0 10px 28px -12px rgba(18,24,43,.14),0 2px 6px -1px rgba(18,24,43,.06);
+  --shadow:0 12px 26px -14px rgba(24,32,54,.14),0 3px 8px -2px rgba(24,32,54,.05);
+  --shadow-3d:0 6px 0 color-mix(in srgb,var(--c) 35%,transparent),0 10px 20px -8px color-mix(in srgb,var(--c) 38%,transparent);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0b1020; --surface:#141c33; --fg:#edf1fc; --muted:#9ba7c7; --line:#273252; --ok:#4ade80; --bad:#ff8a8a;
-  --c-noun:#60a5fa; --c-pronoun:#c084fc; --c-verb:#f87171; --c-adjective:#34d399; --c-adverb:#fbbf24;
-  --c-preposition:#22d3ee; --c-conjunction:#f472b6; --c-determiner:#a3e635; --c-interjection:#94a3b8;
-  --shadow:0 14px 32px -12px rgba(0,0,0,.55),0 2px 8px -1px rgba(0,0,0,.35); color-scheme:dark}}
+  --bg:#0d1324; --surface:#16203a; --fg:#eef3ff; --muted:#9fb0d4; --line:#283659; --ok:#4ade80; --bad:#fb7185;
+  --c-noun:#93c5fd; --c-pronoun:#c4b5fd; --c-verb:#fda4af; --c-adjective:#6ee7b7; --c-adverb:#fcd34d;
+  --c-preposition:#7dd3fc; --c-conjunction:#f9a8d4; --c-determiner:#bef264; --c-interjection:#cbd5e1;
+  --shadow:0 14px 30px -12px rgba(0,0,0,.55),0 2px 8px -1px rgba(0,0,0,.35); color-scheme:dark}}
 *{box-sizing:border-box}
 body{
   margin:0;color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
   background:
-    radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--c-noun) 11%,transparent), transparent 36%),
-    radial-gradient(circle at 88% 14%, color-mix(in srgb,var(--c-conjunction) 10%,transparent), transparent 38%),
-    radial-gradient(circle at 50% 95%, color-mix(in srgb,var(--c-adjective) 9%,transparent), transparent 42%),
+    radial-gradient(circle at 10% 6%, color-mix(in srgb,var(--c-noun) 18%,transparent), transparent 36%),
+    radial-gradient(circle at 90% 12%, color-mix(in srgb,var(--c-conjunction) 16%,transparent), transparent 38%),
+    radial-gradient(circle at 50% 96%, color-mix(in srgb,var(--c-adjective) 16%,transparent), transparent 44%),
     var(--bg);
   min-height:100dvh;
-  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(68px + env(safe-area-inset-bottom,0px));
+  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(72px + env(safe-area-inset-bottom,0px));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 [hidden]{display:none!important}
-.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
 button:focus-visible{outline:3px solid var(--c-noun);outline-offset:2px}
 
 header{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
 .htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{
   font-size:clamp(1.75rem,5vw,2.5rem);letter-spacing:-.02em;
-  background:linear-gradient(125deg,var(--fg) 30%,var(--c-noun) 75%,var(--c-conjunction));
+  background:linear-gradient(125deg,var(--fg) 25%,var(--c-noun) 68%,var(--c-conjunction));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:0;color:var(--muted);max-width:72ch}
+header p{margin:0;color:var(--muted);max-width:74ch}
 
 .hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .snd-btn{
   display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
   border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow)}
-.snd-btn[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c-noun) 55%,var(--line));background:color-mix(in srgb,var(--c-noun) 14%,var(--surface));color:var(--c-noun)}
+.snd-btn[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c-noun) 60%,var(--line));background:color-mix(in srgb,var(--c-noun) 18%,var(--surface));color:var(--fg)}
 
 nav{
-  display:flex;gap:6px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px);
-  border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow)}
+  display:flex;gap:6px;overflow-x:auto;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
 nav button{
-  flex:1;min-width:0;border:0;background:transparent;padding:9px 4px;border-radius:11px;
-  font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.8rem;line-height:1.25}
-nav button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+  flex:1;min-width:96px;border:0;background:transparent;padding:8px 6px;border-radius:13px;
+  font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;line-height:1.2}
+nav button:hover{color:var(--fg);background:color-mix(in srgb,var(--c-noun) 10%,transparent)}
 nav button[aria-selected="true"]{
-  background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 78%,var(--c-noun)));
-  color:var(--bg);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--fg) 45%,transparent)}
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c-noun) 28%,var(--surface)),color-mix(in srgb,var(--c-pronoun) 22%,var(--surface)));
+  color:var(--fg);border:1px solid color-mix(in srgb,var(--c-noun) 50%,var(--line));
+  box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c-noun) 45%,transparent)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
-.grid.w2{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+/* Pastel 3D Icon Badges */
+.p-ico{
+  --c:var(--c-noun);
+  display:inline-grid;place-items:center;border-radius:16px;flex:none;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 34%,#ffffff),color-mix(in srgb,var(--c) 16%,var(--surface)));
+  border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.75),0 6px 0 color-mix(in srgb,var(--c) 28%,transparent),0 10px 18px -8px color-mix(in srgb,var(--c) 45%,transparent);
+  color:var(--fg)}
+.p-ico.sm{width:34px;height:34px;border-radius:11px;box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 3px 0 color-mix(in srgb,var(--c) 28%,transparent)}
+.p-ico.md{width:46px;height:46px;border-radius:14px}
+.p-ico.lg{width:68px;height:68px;border-radius:22px}
+.p-ico svg{width:56%;height:56%;display:block}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:15px}
+.grid.w2{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
 .card{
-  --c:var(--c-noun);text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));
-  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 68%);
+  --c:var(--c-noun);text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px;border-radius:20px;
+  border:1.5px solid color-mix(in srgb,var(--c) 38%,var(--line));
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface) 66%);
   box-shadow:var(--shadow)}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 65%,var(--line))}
-.card.is-passed{border-color:color-mix(in srgb,var(--ok) 65%,var(--line))}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
-.card .en{font-family:var(--f-display);font-weight:700;font-size:1.18rem;color:var(--c)}
-.card .th{font-weight:700;font-size:.98rem}
-.card .sh{color:var(--muted);font-size:.85rem;line-height:1.45}
-.card .best{margin-top:auto;padding-top:8px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 72%,var(--line))}
+.card.is-passed{border-color:color-mix(in srgb,var(--ok) 70%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--ok) 11%,var(--surface)),var(--surface) 70%)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.card .en{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--fg)}
+.card .th{font-weight:700;font-size:.98rem;color:color-mix(in srgb,var(--c) 55%,var(--fg))}
+.card .sh{color:var(--muted);font-size:.84rem;line-height:1.45}
+.card .best{margin-top:auto;padding-top:10px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
 .pass-badge{
-  display:inline-flex;align-items:center;gap:3px;font-family:var(--f-display);font-size:.72rem;font-weight:700;
-  padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);
+  display:inline-flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:.72rem;font-weight:700;
+  padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ok);
   border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
 .rst-mini{
-  display:inline-flex;align-items:center;gap:3px;font-size:.74rem;font-weight:600;padding:2px 8px;
+  display:inline-flex;align-items:center;gap:3px;font-size:.74rem;font-weight:600;padding:2px 9px;
   border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
-.rst-mini:hover{border-color:var(--bad);color:var(--bad)}
+.rst-mini:hover{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
 
 .panel{
-  background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);
-  border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow)}
+  background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid var(--line);
+  border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow)}
 .hero{
-  --c:var(--c-noun);border-radius:20px;padding:22px;
-  border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));
-  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface));
-  display:flex;flex-direction:column;gap:8px}
-.hero .en{font-family:var(--f-display);font-weight:700;font-size:clamp(1.85rem,6vw,2.65rem);color:var(--c);line-height:1.1}
-.hero .th{font-size:1.15rem;font-weight:700}
-.hero p{margin:4px 0 0;max-width:72ch}
+  --c:var(--c-noun);border-radius:20px;padding:20px;
+  border:1.5px solid color-mix(in srgb,var(--c) 42%,var(--line));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 20%,var(--surface)),var(--surface));
+  display:flex;flex-direction:column;gap:10px}
+.hero-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero .en{font-family:var(--f-display);font-weight:700;font-size:clamp(1.75rem,5vw,2.45rem);color:var(--fg);line-height:1.1}
+.hero .th{font-size:1.1rem;font-weight:700;color:color-mix(in srgb,var(--c) 58%,var(--fg))}
+.hero p{margin:2px 0 0;max-width:72ch}
 .back{align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem}
 
 .sec h3{font-size:1.08rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.sec h3::before{content:"";width:4px;height:16px;border-radius:99px;background:var(--c,var(--c-noun));display:inline-block}
+.sec h3::before{content:"";width:5px;height:17px;border-radius:99px;background:var(--c,var(--c-noun));display:inline-block}
 .subs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.sub{border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:5px;background:var(--surface)}
+.sub{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:5px;background:var(--surface)}
 .sub b{font-family:var(--f-display);font-size:1rem}
 .sub .t{color:var(--muted);font-size:.9rem}
 .ex{font-size:.96rem;margin-top:4px}
 .ex-list{display:flex;flex-direction:column;gap:5px;margin-top:4px}
-.ex-item{font-size:.93rem;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--c,var(--c-noun)) 45%,var(--line))}
-.hl{color:var(--c,var(--c-noun));font-weight:700;background:color-mix(in srgb,var(--c,var(--c-noun)) 13%,transparent);padding:0 5px;border-radius:6px}
+.ex-item{font-size:.93rem;padding-left:10px;border-left:2.5px solid color-mix(in srgb,var(--c,var(--c-noun)) 55%,var(--line))}
+.hl{color:var(--fg);font-weight:700;background:color-mix(in srgb,var(--c,var(--c-noun)) 24%,transparent);padding:0 6px;border-radius:7px}
 
-.vw{display:inline;border:0;background:color-mix(in srgb,var(--c-pronoun) 10%,transparent);color:inherit;font:inherit;font-weight:600;padding:0 3px;border-radius:5px;border-bottom:1.5px dotted var(--c-pronoun)}
+.vw{display:inline;border:0;background:color-mix(in srgb,var(--c-pronoun) 16%,transparent);color:inherit;font:inherit;font-weight:600;padding:0 4px;border-radius:6px;border-bottom:1.5px dotted var(--c-pronoun)}
 .vocab-pop{
   position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
   width:min(540px,calc(100vw - 24px));z-index:10000;background:var(--surface);
-  border:1.5px solid color-mix(in srgb,var(--c-pronoun) 55%,var(--line));border-radius:18px;padding:15px 17px;
-  box-shadow:0 20px 44px -10px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+  border:1.5px solid color-mix(in srgb,var(--c-pronoun) 55%,var(--line));border-radius:20px;padding:16px 18px;
+  box-shadow:0 22px 46px -12px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:6px}
 .vp-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vp-word{font-family:var(--f-display);font-size:1.18rem;font-weight:700;color:var(--c-pronoun)}
-.vp-pos{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-pronoun) 14%,var(--surface));color:var(--c-pronoun)}
+.vp-pos{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-pronoun) 18%,var(--surface));color:var(--fg)}
 .vp-close{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;color:var(--muted)}
 .vp-th{font-size:1.04rem;font-weight:700}
 .vp-def{font-size:.9rem;color:var(--muted);line-height:1.45}
-.vp-ex{font-size:.88rem;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--c-pronoun) 7%,var(--surface));border-left:3px solid var(--c-pronoun)}
+.vp-ex{font-size:.88rem;padding:8px 11px;border-radius:11px;background:color-mix(in srgb,var(--c-pronoun) 10%,var(--surface));border-left:3px solid var(--c-pronoun)}
 
 ul.tips{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
 .mist{display:grid;gap:8px}
-.mist div{display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}
+.mist div{display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--line);border-radius:13px;padding:10px 14px;background:var(--surface)}
 .w{color:var(--bad);text-decoration:line-through}
 .r{color:var(--ok);font-weight:700}
 
-.btn{border:0;background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 82%,var(--c-noun)));color:var(--bg);padding:11px 20px;border-radius:12px;font-weight:600}
-.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
-.btn.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line))}
-.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn{border:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c-noun) 78%,var(--fg)),var(--c-pronoun));color:#fff;padding:11px 20px;border-radius:13px;font-weight:600;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--c-noun) 55%,transparent)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:color-mix(in srgb,var(--bad) 8%,var(--surface));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));box-shadow:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
 
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--c);color:var(--bg);border-color:var(--c)}
+.chip{--c:var(--c-noun);border:1.5px solid color-mix(in srgb,var(--c) 48%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 38%,var(--surface));color:var(--fg);border-color:var(--c);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--c) 50%,transparent)}
 
-.qtag{--c:var(--c-noun);align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surface));padding:4px 12px;border-radius:999px;font-family:var(--f-display)}
-.q{font-size:1.2rem;font-weight:700;line-height:1.5}
+.qtag{--c:var(--c-noun);align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--c) 24%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));padding:4px 12px;border-radius:999px;font-family:var(--f-display)}
+.q{font-size:1.18rem;font-weight:700;line-height:1.5}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 16px;font-size:1.02rem;font-weight:500}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface));font-weight:700}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:15px;padding:13px 16px;font-size:1.02rem;font-weight:500}
+.opt:hover:not([disabled]){border-color:color-mix(in srgb,var(--c-noun) 60%,var(--line));background:color-mix(in srgb,var(--c-noun) 7%,var(--surface))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface));font-weight:700}
 
-.fb{border-radius:14px;padding:13px 16px;background:color-mix(in srgb,var(--muted) 9%,var(--surface));border:1px solid var(--line)}
+.fb{border-radius:15px;padding:13px 16px;background:color-mix(in srgb,var(--muted) 9%,var(--surface));border:1px solid var(--line)}
 .fb b.ok{color:var(--ok)} .fb b.no{color:var(--bad)}
-.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--c-noun),var(--c-conjunction),var(--c-adjective))}
 .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;gap:8px;flex-wrap:wrap}
-.big{font-family:var(--f-display);font-size:3.2rem;font-weight:700;line-height:1.05;color:var(--c-noun)}
+.big{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1.05;color:var(--fg)}
+
+/* 30-Day Plan */
+.wk-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.wk-btn{--c:var(--c-noun);border:1.5px solid color-mix(in srgb,var(--c) 42%,var(--line));background:var(--surface);border-radius:14px;padding:8px 14px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}
+.wk-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 24%,var(--surface));border-color:var(--c);box-shadow:0 5px 14px -6px color-mix(in srgb,var(--c) 55%,transparent)}
+.day-card{--c:var(--c-noun);border:1.5px solid color-mix(in srgb,var(--c) 34%,var(--line));border-radius:18px;padding:15px;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 70%);display:flex;flex-direction:column;gap:7px}
+.day-card.is-passed{border-color:color-mix(in srgb,var(--ok) 72%,var(--line))}
+.day-num{font-family:var(--f-display);font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 24%,var(--surface));color:var(--fg)}
+.day-title{font-weight:700;font-size:1rem}
+.day-task{color:var(--muted);font-size:.86rem;line-height:1.45}
 
 .sent{display:flex;flex-wrap:wrap;gap:10px 5px;align-items:flex-start;font-size:1.3rem;line-height:1.3;padding:8px 0}
 .tokwrap{display:flex;flex-direction:column;align-items:center;gap:3px}
 .tok{--c:var(--fg);border:1.5px dashed var(--line);background:var(--surface);border-radius:10px;padding:5px 10px;font-family:var(--f-display);font-size:1.3rem}
 .tok.sel{border-style:solid;border-color:var(--c-noun)}
-.tok.as{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--c);font-weight:700}
+.tok.as{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,var(--surface));color:var(--fg);font-weight:700}
 .tok.good{border-color:var(--ok)}
 .tok.bad{border-color:var(--bad)}
 .punct{padding:5px 1px;font-family:var(--f-display);font-size:1.3rem;color:var(--muted)}
 .lab{font-size:.73rem;font-weight:700;color:var(--c,var(--muted));min-height:1.15em}
 .lab.x{color:var(--bad)}
-.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
-.pal button{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 42%,var(--line));background:var(--surface);color:var(--c);border-radius:12px;padding:9px 7px;font-weight:700;font-size:.88rem}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.pal button{--c:var(--c-noun);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--fg);border-radius:13px;padding:9px 7px;font-weight:700;font-size:.86rem}
 
 .hint{color:var(--muted);font-size:.92rem}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.formula{display:block;font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border-radius:10px;padding:5px 9px;margin:4px 0}
+.formula{display:block;font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--fg);background:color-mix(in srgb,var(--c) 16%,var(--surface));border-radius:10px;padding:6px 10px;margin:4px 0}
 .sig{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.88rem;background:var(--surface)}
 .stack{display:flex;flex-direction:column;gap:16px}
-.lvl{display:inline-block;margin-bottom:4px;font-family:var(--f-display);font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.lvl{display:inline-block;margin-bottom:4px;font-family:var(--f-display);font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:999px;color:var(--fg);background:color-mix(in srgb,var(--c) 24%,var(--surface))}
 #fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 .fail-screen{border:2px solid var(--bad);border-radius:20px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fail-badge{width:66px;height:66px;border-radius:50%;color:var(--bad);display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;font-weight:700;border:2px solid var(--bad)}
 .fail-title{font-family:var(--f-display);font-size:1.65rem;font-weight:700;color:var(--bad)}
 .fail-ans{border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%;max-width:520px;text-align:left}
-.celebrate-banner{border:2px solid var(--ok);border-radius:16px;padding:14px 16px;font-weight:700;color:var(--ok)}
+.celebrate-banner{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-radius:16px;padding:14px 16px;font-weight:700;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -196,7 +227,7 @@ ul.tips{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
         <button type="button" class="snd-btn" id="snd-toggle" aria-pressed="true">🔊 เปิดเสียง</button>
       </div>
     </div>
-    <p>ไวยากรณ์อังกฤษเจาะลึกตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ จนถึงไวยากรณ์ขั้นสูง B2–C2 พร้อมตัวอย่าง แบบฝึกหัด และคำแปลศัพท์ยากแบบกดดูได้ทันที</p>
+    <p>ไวยากรณ์อังกฤษเจาะลึก ตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ ไวยากรณ์ขั้นสูง B2–C2 จนถึงแผนเรียน 1 เดือน (30 วัน) พร้อมแบบฝึกหัดขยาย 4 เท่าทุกหมวด และระบบ Passed / Reset</p>
   </header>
   <nav role="tablist" id="nav"></nav>
   <main id="app"></main>
@@ -238,6 +269,31 @@ var VOCAB={
   "prioritise":{pos:"Verb",th:"จัดลำดับความสำคัญ",def:"เลือกว่าสิ่งใดควรทำก่อนหรือสำคัญกว่า",ex:"We need to prioritise urgent tasks first."},
   "redundant":{pos:"Adjective",th:"ซ้ำซ้อน / เกินความจำเป็น",def:"มีอยู่แล้วหรือทำหน้าที่ซ้ำกัน",ex:"Remove redundant steps to speed up the flow."}
 };
+
+/* Pastel 3D SVG Icons */
+function icoSvg(kind){
+  var map={
+    plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 18h3"/></svg>',
+    learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>',
+    tenses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+    adv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>',
+    quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+    lab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>',
+    noun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 17l9 4.5 9-4.5"/></svg>',
+    pronoun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+    verb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    adjective:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',
+    adverb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/><circle cx="5" cy="12" r="2"/></svg>',
+    preposition:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    conjunction:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    determiner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>',
+    interjection:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><circle cx="12" cy="14" r="1"/></svg>'
+  };
+  return map[kind]||map.learn;
+}
+function pIco(kind,colorVar,sizeCls){
+  return '<span class="p-ico '+(sizeCls||'md')+'" style="--c:'+colorVar+'">'+icoSvg(kind)+'</span>';
+}
 
 var SFX=(function(){
   var ctx=null, on=true;
@@ -313,11 +369,11 @@ var FX=(function(){
   var parts=[], raf=null;
   function resize(){cv.width=window.innerWidth; cv.height=window.innerHeight;}
   window.addEventListener("resize",resize); resize();
-  var colors=["#ff4d6d","#ffb703","#06d6a0","#3a86ff","#8338ec","#ff9f1c"];
+  var colors=["#60a5fa","#f472b6","#34d399","#fbbf24","#a78bfa","#38bdf8"];
   function burst(x,y,count){
     for(var i=0;i<count;i++){
       var ang=Math.random()*Math.PI*2, spd=2+Math.random()*6;
-      parts.push({x:x,y:y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-1.5,life:1,decay:0.016+Math.random()*0.014,size:3+Math.random()*3,color:colors[i%colors.length]});
+      parts.push({x:x,y:y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-1.5,life:1,decay:0.016+Math.random()*0.014,size:3.5+Math.random()*3,color:colors[i%colors.length]});
     }
     if(!raf) loop();
   }
@@ -348,7 +404,7 @@ var T=[
   {
     id:"noun",en:"Noun",th:"คำนาม",sh:"ชื่อคน สัตว์ สิ่งของ สถานที่ และนามธรรม",
     def:"คำเรียกชื่อคน สัตว์ สิ่งของ สถานที่ หรือสภาวะ ทำหน้าที่เป็นประธาน กรรม หรือส่วนเติมเต็ม",
-    role:"มักอยู่หลัง a / an / the / my / this หรือหลังคำคุณศัพท์ และสามารถรวมกันเป็น Compound Noun ได้",
+    role:"มักอยู่หลัง a / an / the / my / this หรือหลังคำคุณศัพท์ และรวมกันเป็น Compound Noun ได้",
     subs:[
       {n:"Common noun",t:"นามทั่วไป",ex:"The *dog* ran to the *park*.",exs:["A *train* arrives every 15 minutes.","We checked the *report* before noon."]},
       {n:"Proper noun",t:"ชื่อเฉพาะขึ้นต้นตัวใหญ่",ex:"*Anna* visited *Bangkok*.",exs:["*Khon Kaen* is growing fast.","*Monday* is our busiest day."]},
@@ -358,7 +414,7 @@ var T=[
     ],
     tips:[
       "คำลงท้ายที่มักเป็นนาม: -tion, -sion, -ness, -ment, -ity, -ance/-ence",
-      "information, advice, furniture, equipment นับไม่ได้ — ถ้าอยากนับให้นับหน่วย เช่น two pieces of advice",
+      "information, advice, furniture, equipment นับไม่ได้ — ถ้านับให้นับหน่วย เช่น two pieces of advice",
       "คำนามหลายคำใช้เป็นคำขยายนามอื่นได้ เช่น coffee cup, safety rule"
     ],
     mist:[
@@ -374,8 +430,8 @@ var T=[
     subs:[
       {n:"Subject",t:"ประธาน (หน้ากริยา)",ex:"*She* works hard.",exs:["*They* arrived early.","*We* will prioritise the urgent task."]},
       {n:"Object",t:"กรรม (หลังกริยาหรือบุพบท)",ex:"Call *me* later.",exs:["She helped *us*.","Please send the file to *them*."]},
-      {n:"Possessive",t:"แสดงความเป็นเจ้าของเดี่ยว (ไม่ต้องมีนามตาม)",ex:"This book is *mine*.",exs:["That seat is *yours*.","The decision is *ours*."]},
-      {n:"Reflexive",t:"เน้นย้ำหรือสะท้อนกลับไปที่ประธาน",ex:"I did it *myself*.",exs:["They solved the issue *themselves*."]},
+      {n:"Possessive",t:"แสดงความเป็นเจ้าของเดี่ยว",ex:"This book is *mine*.",exs:["That seat is *yours*.","The decision is *ours*."]},
+      {n:"Reflexive",t:"เน้นย้ำหรือสะท้อนกลับ",ex:"I did it *myself*.",exs:["They solved the issue *themselves*."]},
       {n:"Relative",t:"เชื่อมอนุประโยคขยายนาม",ex:"The engineer *who* led the project...",exs:["The method *which* we tested worked well."]}
     ],
     tips:[
@@ -390,16 +446,16 @@ var T=[
   {
     id:"verb",en:"Verb",th:"คำกริยา",sh:"การกระทำ สภาวะ และกริยาช่วย",
     def:"คำที่บอกการกระทำหรือสภาวะ เป็นหัวใจสำคัญที่ทำให้เกิดประโยคสมบูรณ์",
-    role:"วางหลังประธาน ผันตาม tense, ประธาน (Subject-Verb Agreement) และ Voice",
+    role:"วางหลังประธาน ผันตาม tense, ประธาน และ Voice",
     subs:[
       {n:"Action verb",t:"การกระทำ",ex:"She *runs* every day.",exs:["They *inspect* the line every morning.","Data *fluctuate* during peak hours."]},
-      {n:"Linking verb",t:"เชื่อมบอกสภาพ (ตามด้วย adj หรือ noun)",ex:"He *feels* happy.",exs:["The plan *seems* *feasible*.","The soup *tastes* good."]},
+      {n:"Linking verb",t:"เชื่อมบอกสภาพ",ex:"He *feels* happy.",exs:["The plan *seems* *feasible*.","The soup *tastes* good."]},
       {n:"Auxiliary",t:"กริยาช่วย (be / do / have)",ex:"I *have* finished.",exs:["*Did* you check it?","They *are* preparing the report."]},
       {n:"Modal",t:"กริยาช่วยแสดงความเป็นไปได้/จำเป็น",ex:"You *must* wear safety gear.",exs:["We *should* *mitigate* risks early.","Results *may* vary slightly."]}
     ],
     tips:[
-      "ประธานเอกพจน์บุรุษที่ 3 (he, she, it, singular noun) ใน Present Simple เติม -s/-es",
-      "หลัง modal verb (can, could, will, would, shall, should, may, might, must) ตามด้วย V1 เพียว ๆ ไม่ผัน"
+      "ประธานเอกพจน์บุรุษที่ 3 ใน Present Simple เติม -s/-es",
+      "หลัง modal verb (can, could, will, would, should, may, might, must) ตามด้วย V1 เพียว ๆ"
     ],
     mist:[
       ["She go to school.","She goes to school."],
@@ -418,7 +474,7 @@ var T=[
     ],
     tips:[
       "คำลงท้ายที่มักเป็น adjective: -ous, -ful, -less, -able/-ible, -ive, -al",
-      "-ed บอกความรู้สึกของผู้รับ / -ing บอกลักษณะของสิ่งที่ทำให้เกิดความรู้สึกนั้น"
+      "-ed บอกความรู้สึกของผู้รับ / -ing บอกลักษณะของสิ่งที่ทำให้รู้สึก"
     ],
     mist:[
       ["She is more tall than me.","She is taller than me."],
@@ -427,8 +483,8 @@ var T=[
   },
   {
     id:"adverb",en:"Adverb",th:"คำกริยาวิเศษณ์",sh:"ขยายกริยา คุณศัพท์ หรือทั้งประโยค",
-    def:"คำขยายกริยา คุณศัพท์ คำวิเศษณ์ด้วยกัน หรือขยายทั้งประโยค เพื่อบอกวิธี เวลา สถานที่ ความถี่ หรือระดับ",
-    role:"มักลงท้ายด้วย -ly แต่มีรูปพิเศษที่ไม่เติม -ly เช่น fast, well, hard, late",
+    def:"คำขยายกริยา คุณศัพท์ คำวิเศษณ์ หรือทั้งประโยค เพื่อบอกวิธี เวลา สถานที่ ความถี่ หรือระดับ",
+    role:"มักลงท้ายด้วย -ly แต่มีรูปพิเศษเช่น fast, well, hard, late",
     subs:[
       {n:"Manner",t:"บอกอาการ / วิธีทำ",ex:"He drives *carefully*.",exs:["She spoke *clearly*.","The system improved *substantially*."]},
       {n:"Time & Frequency",t:"บอกเวลาและความถี่",ex:"I saw her *yesterday*.",exs:["She *always* arrives early.","We *rarely* skip the checklist."]},
@@ -436,8 +492,8 @@ var T=[
       {n:"Sentence / Conjunctive",t:"ขยายทั้งประโยคหรือเชื่อมความ",ex:"*Fortunately*, nobody was hurt.",exs:["*Consequently*, output rose.","Costs rose; *nevertheless*, demand stayed strong."]}
     ],
     tips:[
-      "good เป็น adjective ส่วน well เป็น adverb (ยกเว้น well ที่แปลว่าสุขภาพดีหลัง be/feel)",
-      "hard แปลว่าหนัก/อย่างหนัก ส่วน hardly แปลว่าแทบจะไม่ (ความหมายเปลี่ยนไปเลย)"
+      "good เป็น adjective ส่วน well เป็น adverb",
+      "hard แปลว่าหนัก/อย่างหนัก ส่วน hardly แปลว่าแทบจะไม่"
     ],
     mist:[
       ["He runs quick.","He runs quickly."],
@@ -468,13 +524,13 @@ var T=[
     def:"คำเชื่อมคำ วลี หรืออนุประโยคให้สัมพันธ์กันอย่างเป็นระบบ",
     role:"เชื่อมได้ทั้งความเท่าเทียมกัน (Coordinating) และอนุประโยคหลัก-รอง (Subordinating)",
     subs:[
-      {n:"Coordinating",t:"FANBOYS (for, and, nor, but, or, yet, so)",ex:"I was tired, *but* I kept working.",exs:["We checked *and* updated it.","You can start now, *or* wait until noon."]},
-      {n:"Subordinating",t:"อนุประโยครอง (because, although, whereas, if, since)",ex:"*Although* it rained, we went out.",exs:["Group A rose, *whereas* B fell.","*Because* data were clear, we acted fast."]},
-      {n:"Correlative",t:"มาเป็นคู่ (both...and, not only...but also, either...or)",ex:"*Not only* did it save time, *but* it also cut waste.",exs:["*Both* the manager *and* the team agreed."]}
+      {n:"Coordinating",t:"FANBOYS",ex:"I was tired, *but* I kept working.",exs:["We checked *and* updated it.","You can start now, *or* wait until noon."]},
+      {n:"Subordinating",t:"because, although, whereas, if, since",ex:"*Although* it rained, we went out.",exs:["Group A rose, *whereas* B fell.","*Because* data were clear, we acted fast."]},
+      {n:"Correlative",t:"both...and, not only...but also",ex:"*Not only* did it save time, *but* it also cut waste.",exs:["*Both* the manager *and* the team agreed."]}
     ],
     tips:[
       "ห้ามใช้ although / though กับ but ซ้อนกันในประโยคเดียว",
-      "although / though / even though ตามด้วย S + V ส่วน despite / in spite of ตามด้วย Noun หรือ V-ing"
+      "although ตามด้วย S + V ส่วน despite / in spite of ตามด้วย Noun หรือ V-ing"
     ],
     mist:[
       ["Although it rained, but we went.","Although it rained, we went."],
@@ -492,7 +548,7 @@ var T=[
       {n:"Quantifier",t:"some, any, many, much, few, little, several",ex:"*many* options, *much* time",exs:["We found *several* *redundant* steps.","There is *little* room for error."]}
     ],
     tips:[
-      "ดูเสียงอ่านแรกของคำ ไม่ใช่ตัวอักษร เช่น an hour, an honest man / a university, a European country",
+      "ดูเสียงอ่านแรกของคำ เช่น an hour, an honest man / a university",
       "many / few ใช้กับนามนับได้พหูพจน์ ส่วน much / little ใช้กับนามนับไม่ได้"
     ],
     mist:[
@@ -510,7 +566,7 @@ var T=[
       {n:"ยินดี / เห็นด้วย",t:"joy / agreement",ex:"*Yay!* *Great!*",exs:["*Bravo!* Everyone worked together."]}
     ],
     tips:[
-      "ควรเลี่ยงคำอุทานในงานเขียนวิชาการ รายงาน หรืออีเมลธุรกิจที่เป็นทางการ",
+      "ควรเลี่ยงคำอุทานในงานเขียนวิชาการหรือรายงานทางการ",
       "ในภาษาเขียนมักคั่นด้วยเครื่องหมายจุลภาค (,) หรืออัศเจรีย์ (!)"
     ],
     mist:[
@@ -521,60 +577,97 @@ var T=[
 ];
 var TM={}; T.forEach(function(t){TM[t.id]=t;});
 
+/* 4x Expanded Questions per Part */
 var Q={
   noun:[
     {q:"คำไหนเป็นคำนาม: She felt great happiness.",o:["She","felt","great","happiness"],a:3,e:"happiness เป็นนามธรรม (abstract noun)"},
     {q:"ข้อใดเป็นนามนับไม่ได้?",o:["advice","chair","book"],a:0,e:"advice นับไม่ได้ ไม่เติม -s"},
     {q:"คำใดเป็นนามนับได้พหูพจน์ที่ถูกต้อง?",o:["childs","children","childrens"],a:1,e:"รูปพหูพจน์ของ child คือ children"},
-    {q:"ประโยคใดใช้คำนามได้ถูกต้อง?",o:["We need more informations.","We need more information.","We need an advices."],a:1,e:"information เป็นนามนับไม่ได้"}
+    {q:"ประโยคใดใช้คำนามได้ถูกต้อง?",o:["We need more informations.","We need more information.","We need an advices."],a:1,e:"information เป็นนามนับไม่ได้"},
+    {q:"Rapid ____ puts pressure on local infrastructure.",o:["urbanisation","urbanise","urbanised"],a:0,e:"หลัง Rapid (adj.) ใช้คำนาม urbanisation"},
+    {q:"Deforestation threatens local ____.",o:["biodiversity","biodiverse","diversify"],a:0,e:"หลังคุณศัพท์ local ใช้คำนาม biodiversity"},
+    {q:"The policy has serious economic ____.",o:["implications","imply","implied"],a:0,e:"หลังคุณศัพท์ economic ใช้คำนามพหูพจน์ implications"},
+    {q:"Please send me two ____ of that report.",o:["copies","copy","copys"],a:0,e:"หลัง two ใช้รูปพหูพจน์ copies"}
   ],
   pronoun:[
     {q:"___ and I went home.",o:["Her","She","Hers"],a:1,e:"ทำหน้าที่ประธานหน้ากริยา went ใช้ She"},
     {q:"This book is ___.",o:["my","mine","me"],a:1,e:"mine เป็น possessive pronoun ใช้ยืนเดี่ยวได้"},
     {q:"She made the slides ___.",o:["herself","hers","she"],a:0,e:"herself เป็น reflexive pronoun เน้นย้ำว่าทำเอง"},
-    {q:"The person ___ called earlier left a note.",o:["who","which","whose"],a:0,e:"ขยายคนที่เป็นประธานใช้ who"}
+    {q:"The person ___ called earlier left a note.",o:["who","which","whose"],a:0,e:"ขยายคนที่เป็นประธานใช้ who"},
+    {q:"Please hand the checklist to ___.",o:["us","we","ours"],a:0,e:"หลังบุพบท to ใช้ object pronoun us"},
+    {q:"The method ___ we tested worked reliably.",o:["which","who","whom"],a:0,e:"ขยายสิ่งของ/วิธีการใช้ which"},
+    {q:"They completed the review by ___.",o:["themselves","theirs","they"],a:0,e:"by themselves แปลว่าทำได้ด้วยตัวเอง"},
+    {q:"Whose laptop is this? It is ___.",o:["hers","her","she"],a:0,e:"ยืนเดี่ยวแสดงความเป็นเจ้าของใช้ hers"}
   ],
   verb:[
-    {q:"She ____ coffee every day.",o:["drink","drinks","drinking"],a:1,e:"ประธานเอกพจน์ Present Simple เติม -s"},
+    {q:"She ____ coffee every morning.",o:["drink","drinks","drinking"],a:1,e:"ประธานเอกพจน์ Present Simple เติม -s"},
     {q:"ข้อใดเป็น linking verb?",o:["run","seem","eat"],a:1,e:"seem ใช้เชื่อมบอกสภาพ"},
     {q:"You should ____ the data before publishing.",o:["verify","verifies","verified"],a:0,e:"หลัง modal verb (should) ใช้ V1"},
-    {q:"Prices ____ sharply last month.",o:["fluctuate","fluctuated","fluctuating"],a:1,e:"มี last month ระบุอดีตชัดเจนใช้ V2"}
+    {q:"Prices ____ sharply last month.",o:["fluctuate","fluctuated","fluctuating"],a:1,e:"มี last month ระบุอดีตชัดเจนใช้ V2"},
+    {q:"Early checks help ____ unexpected breakdowns.",o:["mitigate","mitigation","mitigative"],a:0,e:"help + V1 (mitigate)"},
+    {q:"Later studies ____ the initial findings.",o:["corroborated","corroboration","corroborative"],a:0,e:"ทำหน้าที่กริยาแท้ของประโยคใช้ corroborated"},
+    {q:"We must ____ urgent tasks before noon.",o:["prioritise","priority","prioritisation"],a:0,e:"หลัง must ใช้กริยาแท้รูปฐาน prioritise"},
+    {q:"He ____ tired after the long shift.",o:["felt","fell","felted"],a:0,e:"felt เป็น linking verb แปลว่ารู้สึก"}
   ],
   adjective:[
     {q:"The film was so ____.",o:["bored","boring","bore"],a:1,e:"-ing บอกลักษณะของตัวหนังว่าน่าเบื่อ"},
     {q:"Bangkok is ____ than Chiang Mai.",o:["bigger","more big","biggest"],a:0,e:"ขั้นกว่าของคำสั้น big คือ bigger"},
     {q:"We need a ____ solution before Friday.",o:["feasible","feasibly","feasibility"],a:0,e:"อยู่หน้านาม solution ใช้ adjective feasible"},
-    {q:"She felt ____ after the long trip.",o:["exhausted","exhausting","exhaust"],a:0,e:"บอกความรู้สึกของคนใช้ -ed"}
+    {q:"She felt ____ after the long trip.",o:["exhausted","exhausting","exhaust"],a:0,e:"บอกความรู้สึกของคนใช้ -ed"},
+    {q:"The team achieved an ____ output.",o:["unprecedented","unprecedentedly","unprecedent"],a:0,e:"อยู่หน้านาม output ใช้คุณศัพท์ unprecedented"},
+    {q:"The instruction was ____, so we asked again.",o:["ambiguous","ambiguously","ambiguity"],a:0,e:"อยู่หลัง linking verb was ใช้คุณศัพท์ ambiguous"},
+    {q:"Remove ____ steps to improve speed.",o:["redundant","redundantly","redundancy"],a:0,e:"ขยายนาม steps ใช้คุณศัพท์ redundant"},
+    {q:"This option is ____ than the previous one.",o:["more practical","practically","most practical"],a:0,e:"เปรียบเทียบ 2 สิ่งกับคำยาวใช้ more practical"}
   ],
   adverb:[
     {q:"He drives ____.",o:["careful","carefully","care"],a:1,e:"ขยายกริยา drives ใช้ adverb carefully"},
     {q:"She plays piano ____.",o:["good","well","goodly"],a:1,e:"adverb ของ good คือ well"},
     {q:"Costs rose; ____, demand remained steady.",o:["nevertheless","slowly","rarely"],a:0,e:"nevertheless แปลว่ากระนั้นก็ตาม เชื่อมความขัดแย้ง"},
-    {q:"Efficiency improved ____ after the upgrade.",o:["substantially","substantial","substance"],a:0,e:"ขยายกริยา improved ใช้ adverb substantially"}
+    {q:"Efficiency improved ____ after the upgrade.",o:["substantially","substantial","substance"],a:0,e:"ขยายกริยา improved ใช้ adverb substantially"},
+    {q:"The line stopped; ____, output dropped.",o:["consequently","consequent","consequence"],a:0,e:"consequently แปลว่าด้วยเหตุนี้/ดังนั้น"},
+    {q:"They upgraded the unit, ____ cutting setup time.",o:["thereby","therefor","therein"],a:0,e:"thereby แปลว่าจึงทำให้/โดยวิธีนั้น"},
+    {q:"Demand exceeded forecast; ____, lot size rose.",o:["hence","yet","unless"],a:0,e:"hence ใช้สรุปผลลัพธ์ในงานเขียน"},
+    {q:"She ____ arrives early for the morning briefing.",o:["always","nevertheless","thereby"],a:0,e:"always บอกความถี่วางหน้ากริยาแท้"}
   ],
   preposition:[
     {q:"The meeting is ____ Monday.",o:["in","on","at"],a:1,e:"ใช้ on กับวันในสัปดาห์"},
     {q:"I wake up ____ 6 a.m.",o:["in","on","at"],a:2,e:"ใช้ at กับจุดเวลา"},
     {q:"____ the delay, the team met the deadline.",o:["Notwithstanding","Because","Although"],a:0,e:"notwithstanding ตามด้วยนามวลี the delay"},
-    {q:"They left without ____ goodbye.",o:["say","saying","said"],a:1,e:"หลัง preposition without ใช้ V-ing"}
+    {q:"They left without ____ goodbye.",o:["say","saying","said"],a:1,e:"หลัง preposition without ใช้ V-ing"},
+    {q:"The file is ____ the folder on the desk.",o:["in","at","to"],a:0,e:"อยู่ข้างในแฟ้มใช้ in"},
+    {q:"We start the shift ____ 8:00 sharp.",o:["at","on","in"],a:0,e:"บอกเวลาเจาะจงใช้ at"},
+    {q:"She walked ____ the room quietly.",o:["into","in","at"],a:0,e:"เคลื่อนที่เข้าไปข้างในใช้ into"},
+    {q:"The plan succeeded ____ careful preparation.",o:["due to","although","whereas"],a:0,e:"due to ตามด้วยนามวลีเพื่อบอกสาเหตุ"}
   ],
   conjunction:[
     {q:"I was tired, ____ I worked.",o:["so","but","because"],a:1,e:"ความขัดแย้งใช้ but"},
     {q:"____ it rained, we stayed home.",o:["Because","Although","But"],a:0,e:"บอกเหตุผลใช้ Because"},
     {q:"Group A improved, ____ Group B declined.",o:["whereas","unless","until"],a:0,e:"whereas ใช้เปรียบเทียบความแตกต่าง"},
-    {q:"____ it was costly, the plan worked well.",o:["Albeit","Because","Since"],a:0,e:"albeit ใช้ขยายวลี/คำสั้น ๆ เพื่อลดความเด็ดขาด"}
+    {q:"____ it was costly, the plan worked well.",o:["Albeit","Because","Since"],a:0,e:"albeit ใช้ขยายวลี/คำสั้น ๆ เพื่อลดความเด็ดขาด"},
+    {q:"____ it was raining, we went for a walk.",o:["Although","Because","So"],a:0,e:"ขัดแย้งกันใช้ Although + S + V"},
+    {q:"____ the manager ____ the lead approved it.",o:["Both ... and","Either ... nor","Not only ... or"],a:0,e:"คู่คำเชื่อมที่ถูกต้องคือ Both ... and"},
+    {q:"You can take the train ____ drive yourself.",o:["or","nor","but"],a:0,e:"แสดงทางเลือกใช้ or"},
+    {q:"We waited ____ the rain stopped.",o:["until","whereas","unless"],a:0,e:"จนกระทั่งใช้ until"}
   ],
   determiner:[
-    {q:"She is ____ honest woman.",o:["a","an","the"],a:1,e:"honest ขึ้นต้นด้วยเสียงสระ /ɒ/ ใช้ an"},
+    {q:"She is ____ honest woman.",o:["a","an","the"],a:1,e:"honest ขึ้นต้นด้วยเสียงสระใช้ an"},
     {q:"How ____ water?",o:["many","much","few"],a:1,e:"water เป็นนามนับไม่ได้ใช้ much"},
     {q:"We identified ____ redundant steps.",o:["several","much","a"],a:0,e:"steps เป็นนามนับได้พหูพจน์ใช้ several"},
-    {q:"____ report on the desk needs review.",o:["The","A","An"],a:0,e:"ชี้เฉพาะเล่มที่อยู่บนโต๊ะใช้ The"}
+    {q:"____ report on the desk needs review.",o:["The","A","An"],a:0,e:"ชี้เฉพาะเล่มที่อยู่บนโต๊ะใช้ The"},
+    {q:"He enrolled at ____ university in Thailand.",o:["a","an","much"],a:0,e:"university ออกเสียงพยัญชนะ /j/ ใช้ a"},
+    {q:"There is ____ time left before the meeting.",o:["little","few","many"],a:0,e:"time ในความหมายเวลานับไม่ได้ ใช้ little"},
+    {q:"____ figures support our conclusion.",o:["These","This","Much"],a:0,e:"figures เป็นพหูพจน์ใช้ These"},
+    {q:"____ employee must wear safety gear.",o:["Each","Many","Much"],a:0,e:"ใช้กับนามนับได้เอกพจน์ employee ใช้ Each"}
   ],
   interjection:[
     {q:"____! That hurts!",o:["Ouch","Hooray","Yum"],a:0,e:"เจ็บใช้อุทาน Ouch"},
-    {q:"ข้อใดเป็นคำอุทาน?",o:["Wow","Quickly","Tall"],a:0,e:"Wow เป็นคำอุทานแสดงความทึ่ง/ประหลาดใจ"},
+    {q:"ข้อใดเป็นคำอุทาน?",o:["Wow","Quickly","Tall"],a:0,e:"Wow เป็นคำอุทานแสดงความทึ่ง"},
     {q:"____! I forgot to save the file.",o:["Oops","Bravo","Hurray"],a:0,e:"เผลอทำผิดพลาดใช้อุทาน Oops"},
-    {q:"____! Now I see what you mean.",o:["Aha","Ouch","Ugh"],a:0,e:"เพิ่งเข้าใจหรือนึกออกใช้ Aha"}
+    {q:"____! Now I see what you mean.",o:["Aha","Ouch","Ugh"],a:0,e:"เพิ่งเข้าใจหรือนึกออกใช้ Aha"},
+    {q:"____! What a great result!",o:["Bravo","Ouch","Oops"],a:0,e:"ชื่นชมผลงานยอดเยี่ยมใช้ Bravo"},
+    {q:"____! Watch your step.",o:["Whoa","Yum","Yay"],a:0,e:"เตือนระวัง/ชะลอใช้ Whoa"},
+    {q:"____! This soup is delicious.",o:["Yum","Ouch","Oops"],a:0,e:"อุทานเมื่ออาหารอร่อยใช้ Yum"},
+    {q:"____! We finished ahead of schedule.",o:["Yay","Ouch","Ugh"],a:0,e:"แสดงความยินดี/โล่งใจใช้ Yay"}
   ]
 };
 
@@ -662,26 +755,36 @@ var TN=[
 ];
 TM.tpresent={en:"Present",th:"ปัจจุบัน"}; TM.tpast={en:"Past",th:"อดีต"}; TM.tfuture={en:"Future",th:"อนาคต"};
 
+/* 4x Expanded Tense Questions */
 Q.tpresent=[
   {q:"She ____ coffee every morning.",o:["drink","drinks","is drinking"],a:1,e:"กิจวัตรใช้ Present Simple เติม -s"},
   {q:"Look! It ____ outside.",o:["rains","is raining","rained"],a:1,e:"กำลังเกิดตอนนี้ใช้ is raining"},
   {q:"I ____ my work already.",o:["finish","have finished","am finishing"],a:1,e:"Present Perfect ใช้ have + V3"},
   {q:"They ____ for two hours.",o:["wait","have been waiting","are waited"],a:1,e:"เน้นระยะเวลามาถึงตอนนี้ใช้ have been waiting"},
-  {q:"We ____ this workflow since January.",o:["use","have been using","are use"],a:1,e:"ต่อเนื่องมาตั้งแต่ต้นปีจนถึงปัจจุบันเน้นระยะเวลา"}
+  {q:"We ____ this workflow since January.",o:["use","have been using","are use"],a:1,e:"ต่อเนื่องมาตั้งแต่ต้นปีจนถึงปัจจุบันเน้นระยะเวลา"},
+  {q:"Water ____ at 100 degrees Celsius.",o:["boils","is boiling","boiled"],a:0,e:"ข้อเท็จจริงทางวิทยาศาสตร์ใช้ Present Simple"},
+  {q:"She ____ not answered the email yet.",o:["has","have","is"],a:0,e:"She เอกพจน์คู่กับ has + not + V3"},
+  {q:"At the moment, they ____ the new layout.",o:["are testing","test","have tested"],a:0,e:"กำลังดำเนินการชั่วคราวขณะนี้ใช้ are testing"}
 ];
 Q.tpast=[
   {q:"I ____ to Phuket last year.",o:["go","went","have gone"],a:1,e:"อดีตระบุเวลาใช้ Past Simple"},
   {q:"I ____ when you called.",o:["slept","was sleeping","have slept"],a:1,e:"กำลังทำอยู่ถูกขัดจังหวะใช้ Past Continuous"},
   {q:"When I arrived, the train ____.",o:["left","had left","has left"],a:1,e:"เกิดก่อนในอดีตใช้ Past Perfect"},
   {q:"He was tired because he ____ all day.",o:["worked","had been working","has worked"],a:1,e:"ทำต่อเนื่องก่อนเหตุการณ์ในอดีตใช้ had been working"},
-  {q:"By the time we got there, the meeting ____.",o:["ended","had ended","ends"],a:1,e:"จบไปก่อนเวลาที่เราไปถึงในอดีตใช้ had ended"}
+  {q:"By the time we got there, the meeting ____.",o:["ended","had ended","ends"],a:1,e:"จบไปก่อนเวลาที่เราไปถึงในอดีตใช้ had ended"},
+  {q:"While I ____ notes, she updated the chart.",o:["was taking","take","have taken"],a:0,e:"เหตุการณ์กำลังเกิดในอดีตใช้ was taking"},
+  {q:"They ____ the contract two weeks ago.",o:["signed","have signed","were sign"],a:0,e:"มี ago ชัดเจนใช้ Past Simple (signed)"},
+  {q:"Before she moved here, she ____ in Korat for years.",o:["had been living","lives","will live"],a:0,e:"ต่อเนื่องมาก่อนจุดหนึ่งในอดีตเน้นระยะเวลา"}
 ];
 Q.tfuture=[
   {q:"I think it ____ rain tomorrow.",o:["will","has","was"],a:0,e:"คำทำนายใช้ will + V1"},
   {q:"This time tomorrow, I ____ on a plane.",o:["will fly","will be flying","flew"],a:1,e:"กำลังทำอยู่ ณ เวลาอนาคตใช้ will be flying"},
   {q:"By Friday, I ____ the report.",o:["will finish","will have finished","finish"],a:1,e:"เสร็จก่อนเวลาอนาคตใช้ will have finished"},
   {q:"By June, I ____ here for five years.",o:["will work","will have been working","will be work"],a:1,e:"เน้นระยะเวลาต่อเนื่องถึงอนาคตใช้ will have been working"},
-  {q:"Don't worry, I ____ you with the setup.",o:["will help","helped","have helped"],a:0,e:"เสนอความช่วยเหลือทันทีใช้ will + V1"}
+  {q:"Don't worry, I ____ you with the setup.",o:["will help","helped","have helped"],a:0,e:"เสนอความช่วยเหลือทันทีใช้ will + V1"},
+  {q:"At 9 a.m. tomorrow, we ____ the review.",o:["will be holding","held","have held"],a:0,e:"กำลังทำอยู่ ณ เวลาเฉพาะในอนาคตใช้ will be holding"},
+  {q:"By next month, they ____ the upgrade.",o:["will have completed","complete","were completing"],a:0,e:"เสร็จก่อนเวลาอนาคตใช้ will have completed"},
+  {q:"By December, she ____ on this team for two years.",o:["will have been working","works","worked"],a:0,e:"ต่อเนื่องครบระยะเวลา ณ จุดหนึ่งในอนาคต"}
 ];
 
 var AD=[
@@ -695,8 +798,8 @@ var AD=[
       ["Third Conditional","If + Past Perfect, would have + V3","If I *had known*, I *would have helped*."]
     ],
     tips:[
-      "Second Conditional ใช้ were ได้กับทุกประธาน (If I were / If she were)",
-      "หลัง if ของ First Conditional ไม่นิยมใช้ will ยกเว้นแปลว่าเต็มใจ/ยินยอม"
+      "Second Conditional ใช้ were ได้กับทุกประธาน",
+      "หลัง if ของ First Conditional ไม่นิยมใช้ will"
     ],
     mist:[
       ["If I will see him, I will tell.","If I see him, I will tell."],
@@ -712,8 +815,8 @@ var AD=[
       ["Perfect / Modal Passive","S + have/will/must + be/been + V3","The target *will be achieved* soon."]
     ],
     tips:[
-      "ต้องมีกริยาแท้ที่ผันตาม tense ก่อน V3 เสมอ เช่น was written, is being checked",
-      "กริยาอกรรมบางตัว (เช่น happen, occur, arrive) ไม่นิยมทำเป็น Passive"
+      "ต้องมีกริยาแท้ที่ผันตาม tense ก่อน V3 เสมอ",
+      "กริยาอกรรมบางตัวไม่นิยมทำเป็น Passive"
     ],
     mist:[
       ["The accident was happened.","The accident happened."],
@@ -722,14 +825,14 @@ var AD=[
   },
   {
     id:"participle",lvl:"lc1",en:"Participle & Relative Clauses",th:"อนุประโยคย่อและขยายนาม",
-    intro:"ย่ออนุประโยคให้กระชับขึ้นด้วย V-ing / V3 และเพิ่มรายละเอียดด้วย Non-defining Relative Clause",
+    intro:"ย่ออนุประโยคให้กระชับขึ้นด้วย V-ing / V3 และเพิ่มรายละเอียดด้วย Relative Clause",
     pts:[
       ["Present Participle (V-ing)","ประธานกระทำเองหรือเกิดพร้อมกัน","*Knowing* the risk, we prepared a backup."],
       ["Past Participle (V3)","ประธานถูกกระทำ","*Built* to last, the unit runs reliably."],
       ["Non-defining Clause","ใช้ comma คั่นเพื่อเสริมข้อมูล","Dr Lee, *who* leads the review, spoke first."]
     ],
     tips:[
-      "ประธานของ participle clause ต้องเป็นตัวเดียวกับประธานของประโยคหลัก (Dangling participle จะทำให้ความหมายเพี้ยน)",
+      "ประธานของ participle clause ต้องเป็นตัวเดียวกับประธานประโยคหลัก",
       "Non-defining relative clause ที่คั่นด้วย comma ไม่ใช้ that"
     ],
     mist:[
@@ -746,8 +849,8 @@ var AD=[
       ["Precision","ใช้คำเฉพาะเจาะจงแทนคำกว้าง ๆ","Checks help *mitigate* unexpected breakdowns."]
     ],
     tips:[
-      "เลี่ยงคำเด็ดขาดเกินจริง เช่น always, prove, everyone ในงานวิเคราะห์หรือรายงาน",
-      "ใช้ semicolon (;) หรือจุดฟูลสต็อปคั่นระหว่างประโยคสมบูรณ์เมื่อใช้ conjunctive adverb เช่น nevertheless, consequently"
+      "เลี่ยงคำเด็ดขาดเกินจริงในงานวิเคราะห์หรือรายงาน",
+      "ใช้ semicolon (;) คั่นระหว่างประโยคสมบูรณ์เมื่อใช้ conjunctive adverb"
     ],
     mist:[
       ["This proves it is always right.","This suggests it is generally valid."],
@@ -757,25 +860,89 @@ var AD=[
 ];
 var LV={lb2:{b:"B2",t:"ระดับกลางค่อนสูง"},lc1:{b:"C1",t:"ระดับสูง"},lc2:{b:"C2 · University",t:"ระดับมหาวิทยาลัย"}};
 AD.forEach(function(a){TM[a.id]={en:a.en,th:a.th};});
+
+/* 4x Expanded Advanced Questions */
 Q.cond=[
   {q:"If it ____ tomorrow, we will stay home.",o:["rains","will rain","rained"],a:0,e:"หลัง if ของ First Conditional ใช้ Present Simple"},
-  {q:"If I ____ you, I would accept the offer.",o:["were","am","will be"],a:0,e:"Second Conditional สมมติสิ่งที่ไม่เป็นจริงปัจจุบันใช้ were"}
+  {q:"If I ____ you, I would accept the offer.",o:["were","am","will be"],a:0,e:"Second Conditional สมมติปัจจุบันใช้ were"},
+  {q:"If she ____ earlier, she would have caught the train.",o:["had left","left","leaves"],a:0,e:"Third Conditional สมมติอดีตใช้ had + V3"},
+  {q:"If metal ____ heated, it expands.",o:["is","was","will be"],a:0,e:"Zero Conditional ความจริงทั่วไปใช้ Present Simple"}
 ];
 Q.passive=[
   {q:"The report ____ yesterday.",o:["wrote","was written","writing"],a:1,e:"Passive ในอดีตใช้ was/were + V3"},
-  {q:"The line ____ at the moment.",o:["is being inspected","inspecting","has inspect"],a:0,e:"กำลังถูกตรวจสอบอยู่ขณะนี้ใช้ is being + V3"}
+  {q:"The line ____ at the moment.",o:["is being inspected","inspecting","has inspect"],a:0,e:"กำลังถูกตรวจสอบอยู่ขณะนี้ใช้ is being + V3"},
+  {q:"All samples ____ by Friday.",o:["will be checked","will checking","have check"],a:0,e:"Future Passive ใช้ will be + V3"},
+  {q:"The records ____ already.",o:["have been updated","have updating","are update"],a:0,e:"Present Perfect Passive ใช้ have/has been + V3"}
 ];
 Q.participle=[
-  {q:"____ the instructions carefully, she avoided errors.",o:["Following","Followed","Follows"],a:0,e:"ประธาน she เป็นผู้ทำกริยา following เองใช้ V-ing"},
-  {q:"____ in 2020, the facility remains active.",o:["Opened","Opening","Opens"],a:0,e:"facility ถูกเปิดใช้งานใช้ V3 (Opened)"}
+  {q:"____ the instructions carefully, she avoided errors.",o:["Following","Followed","Follows"],a:0,e:"ประธาน she กระทำเองใช้ V-ing"},
+  {q:"____ in 2020, the facility remains active.",o:["Opened","Opening","Opens"],a:0,e:"facility ถูกเปิดใช้งานใช้ V3"},
+  {q:"Dr Lee, ____ leads the audit, arrived first.",o:["who","which","what"],a:0,e:"ขยายคนที่เป็นประธานหลัง comma ใช้ who"},
+  {q:"____ by high demand, the team expanded capacity.",o:["Driven","Driving","Drive"],a:0,e:"ทีมถูกกระตุ้น/ผลักดันโดย demand ใช้ Driven"}
 ];
 Q.academic=[
   {q:"Group A rose; ____ Group B fell.",o:["whereas","because","so"],a:0,e:"whereas แสดงความแตกต่างระหว่างสองกลุ่ม"},
-  {q:"The findings ____ a positive correlation.",o:["appear to indicate","prove beyond doubt","are 100% certain"],a:0,e:"ภาษาวิชาการนิยมใช้ hedging เช่น appear to indicate"}
+  {q:"The findings ____ a positive correlation.",o:["appear to indicate","prove beyond doubt","are 100% certain"],a:0,e:"ภาษาวิชาการนิยมใช้ hedging เช่น appear to indicate"},
+  {q:"Costs increased; ____, profit margins narrowed.",o:["consequently","however","instead"],a:0,e:"consequently แสดงผลลัพธ์ที่ตามมา"},
+  {q:"The pilot was successful, ____ expensive.",o:["albeit","whereas","thereby"],a:0,e:"albeit ใช้ขยายคุณศัพท์สั้น ๆ แปลว่าแม้จะ"}
+];
+
+/* 30-Day Study Plan (4 Weeks) */
+var PLAN=[
+  {
+    wk:1,title:"สัปดาห์ที่ 1: รากฐานชนิดของคำ (Parts of Speech)",color:"var(--c-noun)",ico:"noun",
+    days:[
+      {d:1,t:"Noun & Countable/Uncountable",task:"อ่านบท Noun ทบทวนคำนับได้/นับไม่ได้ และลองกดคำศัพท์เส้นประ",target:"noun",mode:"learn"},
+      {d:2,t:"Pronoun: Subject, Object, Possessive",task:"แยกการใช้หน้ากริยา หลังกริยา และรูปแสดงความเป็นเจ้าของ",target:"pronoun",mode:"learn"},
+      {d:3,t:"Verb: Action, Linking & Modal",task:"ฝึกผันกริยาตามประธาน และตรวจการใช้ V1 หลัง modal",target:"verb",mode:"learn"},
+      {d:4,t:"Adjective & -ed / -ing",task:"แยกความรู้สึกผู้รับ (-ed) กับลักษณะสิ่งของ (-ing) และขั้นกว่า",target:"adjective",mode:"learn"},
+      {d:5,t:"Adverb & คำเชื่อมเชิงวิเศษณ์",task:"ฝึกแยก adverb ที่ลงท้าย -ly กับคำรูปพิเศษอย่าง well / fast",target:"adverb",mode:"learn"},
+      {d:6,t:"Preposition & Conjunction",task:"ทบทวน at/on/in และความต่างของ although กับ despite",target:"preposition",mode:"learn"},
+      {d:7,t:"Determiner, Interjection & Lab แยกคำ",task:"ฝึกแยกคำในประโยคจริงที่แท็บ แยกคำ และทำข้อสอบสัปดาห์ที่ 1",target:"noun",mode:"lab"}
+    ]
+  },
+  {
+    wk:2,title:"สัปดาห์ที่ 2: Present & Past Tenses (8 Tenses)",color:"var(--c-preposition)",ico:"tenses",
+    days:[
+      {d:8,t:"Present Simple vs Present Continuous",task:"เปรียบเทียบกิจวัตร/ความจริง กับสิ่งที่กำลังเกิดหรือชั่วคราว",target:"pres-simple",mode:"tenses"},
+      {d:9,t:"Present Perfect",task:"ฝึกใช้ have/has + V3 กับประสบการณ์ ผลลัพธ์ปัจจุบัน และ yet/already",target:"pres-perf",mode:"tenses"},
+      {d:10,t:"Present Perfect Continuous",task:"เน้นระยะเวลาต่อเนื่องถึงปัจจุบันด้วย for / since",target:"pres-perf-cont",mode:"tenses"},
+      {d:11,t:"ทบทวนกลุ่ม Present Tenses",task:"ทำข้อสอบกลุ่ม Present Tenses ให้ผ่านเกณฑ์ (>80%)",target:"tpresent",mode:"tdrill"},
+      {d:12,t:"Past Simple vs Past Continuous",task:"ฝึกเล่าเหตุการณ์อดีตที่จบแล้ว กับเหตุการณ์ที่กำลังเกิดตอนถูกแทรก",target:"past-simple",mode:"tenses"},
+      {d:13,t:"Past Perfect & Past Perfect Continuous",task:"เรียงลำดับเหตุการณ์เกิดก่อน-หลังในอดีตให้แม่นยำ",target:"past-perf",mode:"tenses"},
+      {d:14,t:"ทบทวนกลุ่ม Past Tenses",task:"ทำข้อสอบกลุ่ม Past Tenses และตรวจจุดผิดที่มักพลาด",target:"tpast",mode:"tdrill"}
+    ]
+  },
+  {
+    wk:3,title:"สัปดาห์ที่ 3: Future Tenses & Conditionals / Passive",color:"var(--c-pronoun)",ico:"adv",
+    days:[
+      {d:15,t:"Future Simple & Future Continuous",task:"ฝึกใช้ will + V1 และ will be + V-ing ณ เวลาอนาคต",target:"fut-simple",mode:"tenses"},
+      {d:16,t:"Future Perfect & Future Perfect Cont.",task:"ฝึกบอกความสำเร็จหรือระยะเวลาต่อเนื่องก่อนเวลาอนาคต",target:"fut-perf",mode:"tenses"},
+      {d:17,t:"ทบทวนกลุ่ม Future Tenses",task:"ทำข้อสอบกลุ่ม Future Tenses ให้ได้คะแนนสูง",target:"tfuture",mode:"tdrill"},
+      {d:18,t:"Conditionals (Zero, First, Second, Third)",task:"แยกโครงสร้างเงื่อนไขจริง สมมติปัจจุบัน และสมมติย้อนอดีต",target:"cond",mode:"adv"},
+      {d:19,t:"Passive Voice (Active → Passive)",task:"ฝึกเน้นผลลัพธ์และผู้ถูกกระทำใน tense ต่าง ๆ",target:"passive",mode:"adv"},
+      {d:20,t:"ทบทวน Conditionals & Passive",task:"ทำแบบฝึกหัดหัวข้อ Conditionals และ Passive Voice",target:"cond",mode:"drill"},
+      {d:21,t:"ทบทวนรวมกลางเดือน",task:"สลับทำข้อสอบหลายหมวดและจดคำศัพท์ใหม่ลงคลังจำ",target:"passive",mode:"drill"}
+    ]
+  },
+  {
+    wk:4,title:"สัปดาห์ที่ 4: ไวยากรณ์ขั้นสูง B2–C2 & ตะลุยโจทย์",color:"var(--c-conjunction)",ico:"quiz",
+    days:[
+      {d:22,t:"Participle Clauses (V-ing / V3)",task:"ฝึกย่ออนุประโยคให้กระชับและระวังประธานร่วม",target:"participle",mode:"adv"},
+      {d:23,t:"Non-defining Relative Clauses",task:"ฝึกขยายคำนามด้วยอนุประโยคคั่น comma",target:"participle",mode:"adv"},
+      {d:24,t:"Academic Style & Hedging",task:"ฝึกใช้ nevertheless, whereas, consequently และลดความเด็ดขาด",target:"academic",mode:"adv"},
+      {d:25,t:"ทบทวน Academic Style",task:"ทำข้อสอบหัวข้อ Academic Style & Hedging",target:"academic",mode:"drill"},
+      {d:26,t:"ตะลุยข้อสอบชนิดของคำ (4x)",task:"ทำข้อสอบชนิดของคำทุกหมวดและรีเซ็ตข้อที่ยังไม่ผ่าน",target:"verb",mode:"drill"},
+      {d:27,t:"ตะลุยข้อสอบ Tenses รวม",task:"ทบทวน Present / Past / Future Tenses ให้แม่นครบ 12 แบบ",target:"tpresent",mode:"tdrill"},
+      {d:28,t:"ฝึกแยกคำในประโยคยาว",task:"ใช้แท็บ แยกคำ ตรวจวิเคราะห์โครงสร้างประโยคทีละคำ",target:"conjunction",mode:"lab"},
+      {d:29,t:"ทบทวนจุดผิดซ้ำ ๆ (Mistakes Review)",task:"กลับไปอ่านกล่อง ที่มักผิด ในทุกหัวข้อที่ยังไม่ขึ้น PASSED",target:"adjective",mode:"learn"},
+      {d:30,t:"สรุปครบ 30 วัน & ทดสอบความแม่นยำ",task:"ทำข้อสอบรวมทุกหัวข้อและตรวจตราป้าย ✓ PASSED ให้ครบทุกหมวด",target:"academic",mode:"drill"}
+    ]
+  }
 ];
 
 var app=document.getElementById("app"), nav=document.getElementById("nav"), sndBtn=document.getElementById("snd-toggle"), vocabPop=document.getElementById("vocab-pop");
-var st={tab:"learn",detail:null,tdetail:null,adetail:null,scope:{},quiz:null,lab:{i:0,sel:null,as:{},checked:false}};
+var st={tab:"plan",wk:1,detail:null,tdetail:null,adetail:null,scope:{},quiz:null,lab:{i:0,sel:null,as:{},checked:false}};
 T.forEach(function(t){st.scope[t.id]=true;});
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -826,18 +993,57 @@ function resetSection(id){
   delete b[id]; delete p[id];
   saveBest(b); savePassed(p);
 }
+function resetAllProgress(){
+  saveBest({}); savePassed({});
+}
 
 function renderNav(){
   var tabs=[
-    ["learn","📚 ชนิดของคำ"],
-    ["tenses","⏱️ Tenses"],
-    ["adv","🎓 ขั้นสูง"],
-    ["quiz","✅ ข้อสอบ"],
-    ["lab","🔎 แยกคำ"]
+    ["plan","📅 แผน 1 เดือน","plan","var(--c-noun)"],
+    ["learn","📚 ชนิดของคำ","learn","var(--c-adjective)"],
+    ["tenses","⏱️ Tenses","tenses","var(--c-preposition)"],
+    ["adv","🎓 ขั้นสูง","adv","var(--c-pronoun)"],
+    ["quiz","✅ ข้อสอบ","quiz","var(--c-conjunction)"],
+    ["lab","🔎 แยกคำ","lab","var(--c-adverb)"]
   ];
   nav.innerHTML=tabs.map(function(t){
-    return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(st.tab===t[0])+'"><span>'+t[1]+'</span></button>';
+    return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(st.tab===t[0])+'">'+pIco(t[2],t[3],"sm")+'<span>'+t[1]+'</span></button>';
   }).join("");
+}
+
+function renderPlan(){
+  var passed=loadPassed(), best=loadBest();
+  var wkObj=PLAN.filter(function(w){return w.wk===st.wk;})[0]||PLAN[0];
+  var passedCount=Object.keys(passed).filter(function(k){return passed[k];}).length;
+  var totalSections=T.length+3+AD.length;
+
+  var h='<div class="panel">';
+  h+='<div class="gh"><div class="hero-head">'+pIco("plan","var(--c-noun)","lg")+'<div><h2>แผนเรียนภาษาอังกฤษ 1 เดือน (30 วัน)</h2><p class="hint">เรียนวันละ 15–25 นาที แบ่งเป็น 4 สัปดาห์ ผ่านเกณฑ์เกิน 80% จะขึ้น <span class="pass-badge">✓ PASSED</span> อัตโนมัติ (ผ่านแล้ว '+passedCount+'/'+totalSections+' หมวด)</p></div></div>';
+  if(passedCount>0 || Object.keys(best).length>0){
+    h+='<button type="button" class="btn danger" data-act="reset-all">↺ Reset ทั้งหมด</button>';
+  }
+  h+='</div>';
+
+  h+='<div class="wk-tabs">';
+  PLAN.forEach(function(w){
+    h+='<button type="button" class="wk-btn" style="--c:'+w.color+'" aria-pressed="'+(st.wk===w.wk)+'" data-act="wk" data-wk="'+w.wk+'">'+pIco(w.ico,w.color,"sm")+'<span>สัปดาห์ที่ '+w.wk+'</span></button>';
+  });
+  h+='</div>';
+
+  h+='<div class="sec" style="--c:'+wkObj.color+'"><h3>'+esc(wkObj.title)+'</h3></div>';
+  h+='<div class="grid w2">';
+  wkObj.days.forEach(function(item){
+    var isDone=!!passed[item.target];
+    h+='<div class="day-card'+(isDone?' is-passed':'')+'" style="--c:'+wkObj.color+'">';
+    h+='<div class="card-top"><span class="day-num">วันที่ '+item.d+'</span>'+(isDone?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>';
+    h+='<div class="day-title">'+esc(item.t)+'</div>';
+    h+='<div class="day-task">'+esc(item.task)+'</div>';
+    h+='<div class="best"><button type="button" class="btn ghost" style="padding:6px 12px;font-size:.82rem" data-act="plan-go" data-mode="'+item.mode+'" data-target="'+item.target+'">เริ่มเรียน / ทำโจทย์ →</button>';
+    if(isDone) h+='<button type="button" class="rst-mini" data-act="reset-one" data-id="'+item.target+'">↺ Reset</button>';
+    h+='</div></div>';
+  });
+  h+='</div></div>';
+  app.innerHTML=h;
 }
 
 function renderLearn(){
@@ -845,13 +1051,13 @@ function renderLearn(){
   if(st.detail){
     var t=TM[st.detail], isP=!!passed[t.id];
     var h='<div class="panel"><button type="button" class="back" data-act="back">← กลับไปทุกประเภท</button>';
-    h+='<div class="hero" style="--c:var(--c-'+t.id+')"><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div><p>'+fmt(t.def)+'</p><p class="hint">'+fmt(t.role)+'</p></div>';
+    h+='<div class="hero" style="--c:var(--c-'+t.id+')"><div class="hero-head">'+pIco(t.id,"var(--c-"+t.id+")","lg")+'<div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+fmt(t.def)+'</p><p class="hint">'+fmt(t.role)+'</p></div>';
     h+='<div class="sec"><h3>ชนิดย่อยและตัวอย่าง</h3><div class="subs">'+t.subs.map(function(s){
       return '<div class="sub"><b>'+esc(s.n)+'</b><span class="t">'+fmt(s.t)+'</span><span class="ex">'+fmt(s.ex)+'</span>'+(s.exs?'<div class="ex-list">'+s.exs.map(function(x){return '<span class="ex-item">'+fmt(x)+'</span>';}).join("")+'</div>':'')+'</div>';
     }).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+t.tips.map(function(x){return '<li>'+fmt(x)+'</li>';}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+t.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+fmt(m[1])+'</span></div>';}).join("")+'</div></div>';
-    h+='<div class="row"><button type="button" class="btn" data-act="drill" data-id="'+t.id+'">ฝึกทำข้อสอบ '+t.en+'</button>';
+    h+='<div class="row"><button type="button" class="btn" data-act="drill" data-id="'+t.id+'">ฝึกทำข้อสอบ '+t.en+' ('+(Q[t.id]||[]).length+' ข้อ)</button>';
     if(isP || best[t.id]!=null) h+='<button type="button" class="btn danger" data-act="reset-one" data-id="'+t.id+'">↺ Reset</button>';
     h+='</div></div>';
     app.innerHTML=h; return;
@@ -859,8 +1065,8 @@ function renderLearn(){
   app.innerHTML='<div class="grid">'+T.map(function(t){
     var b=best[t.id], isP=!!passed[t.id];
     return '<div class="card'+(isP?' is-passed':'')+'" style="--c:var(--c-'+t.id+')" data-act="open" data-id="'+t.id+'" role="button" tabindex="0">'
-      +'<div class="card-top"><span class="en">'+t.en+'</span>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>'
-      +'<span class="th">'+t.th+'</span><span class="sh">'+t.sh+'</span>'
+      +'<div class="card-top">'+pIco(t.id,"var(--c-"+t.id+")","md")+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>'
+      +'<span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+t.sh+'</span>'
       +'<div class="best"><span>'+(b!=null?'สูงสุด '+b+'/'+Q[t.id].length:'ยังไม่ทำ ('+Q[t.id].length+' ข้อ)')+'</span>'
       +((isP||b!=null)?'<button type="button" class="rst-mini" data-act="reset-one" data-id="'+t.id+'">↺ Reset</button>':'')
       +'</div></div>';
@@ -872,7 +1078,7 @@ function renderTenses(){
   if(st.tdetail){
     var t=TN.filter(function(x){return x.id===st.tdetail;})[0];
     var h='<div class="panel"><button type="button" class="back" data-act="tback">← กลับไปทุก Tense</button>';
-    h+='<div class="hero" style="--c:var(--c-'+t.g+')"><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div><p>'+fmt(t.use[0])+'</p></div>';
+    h+='<div class="hero" style="--c:var(--c-'+t.g+')"><div class="hero-head">'+pIco("tenses","var(--c-"+t.g+")","lg")+'<div><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div></div></div><p>'+fmt(t.use[0])+'</p></div>';
     h+='<div class="sec"><h3>โครงสร้างและตัวอย่าง</h3><div class="subs">'+t.f.map(function(f,idx){
       return '<div class="sub"><b>'+(idx===0?'บอกเล่า (+)':idx===1?'ปฏิเสธ (−)':'คำถาม (?)')+'</b><span class="formula">'+esc(f)+'</span><span class="ex">'+fmt(t.ex[idx])+'</span></div>';
     }).join("")+'</div></div>';
@@ -883,8 +1089,9 @@ function renderTenses(){
   var h='<div class="stack">';
   ["tpresent","tpast","tfuture"].forEach(function(g){
     var isP=!!passed[g], b=best[g], tot=Q[g].length;
-    h+='<div class="panel"><div class="gh"><h3>'+TM[g].en+' · '+TM[g].th+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</h3>'
-      +'<button type="button" class="btn ghost" data-act="tdrill" data-id="'+g+'">ฝึก '+tot+' ข้อ'+(b!=null?' (ดีที่สุด '+b+'/'+tot+')':'')+'</button></div><div class="grid w2">';
+    h+='<div class="panel"><div class="gh"><div class="hero-head">'+pIco("tenses","var(--c-"+g+")","md")+'<h3>'+TM[g].en+' · '+TM[g].th+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</h3></div>'
+      +'<div class="row"><button type="button" class="btn ghost" data-act="tdrill" data-id="'+g+'">ฝึก '+tot+' ข้อ'+(b!=null?' (ดีที่สุด '+b+'/'+tot+')':'')+'</button>'
+      +((isP||b!=null)?'<button type="button" class="rst-mini" data-act="reset-one" data-id="'+g+'">↺ Reset</button>':'')+'</div></div><div class="grid w2">';
     h+=TN.filter(function(t){return t.g===g;}).map(function(t){
       return '<div class="card" style="--c:var(--c-'+g+')" data-act="topen" data-id="'+t.id+'" role="button" tabindex="0"><span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+esc(t.f[0])+'</span></div>';
     }).join("");
@@ -898,21 +1105,23 @@ function renderAdv(){
   if(st.adetail){
     var a=AD.filter(function(x){return x.id===st.adetail;})[0];
     var h='<div class="panel"><button type="button" class="back" data-act="aback">← กลับไปทุกหัวข้อ</button>';
-    h+='<div class="hero" style="--c:var(--c-pronoun)"><span class="lvl">'+LV[a.lvl].b+'</span><div class="en">'+a.en+'</div><div class="th">'+a.th+'</div><p>'+fmt(a.intro)+'</p></div>';
+    h+='<div class="hero" style="--c:var(--c-pronoun)"><div class="hero-head">'+pIco("adv","var(--c-pronoun)","lg")+'<div><span class="lvl">'+LV[a.lvl].b+'</span><div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+fmt(a.intro)+'</p></div>';
     h+='<div class="sec"><h3>โครงสร้างและการใช้งาน</h3><div class="subs">'+a.pts.map(function(p){
       return '<div class="sub"><b>'+esc(p[0])+'</b><span class="formula">'+esc(p[1])+'</span><span class="ex">'+fmt(p[2])+'</span></div>';
     }).join("")+'</div></div>';
     h+='<div class="sec"><h3>ข้อควรจำ</h3><ul class="tips">'+a.tips.map(function(x){return '<li>'+fmt(x)+'</li>';}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+a.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+fmt(m[1])+'</span></div>';}).join("")+'</div></div>';
+    h+='<div class="row"><button type="button" class="btn" data-act="drill" data-id="'+a.id+'">ฝึกทำข้อสอบ '+a.en+' ('+(Q[a.id]||[]).length+' ข้อ)</button></div>';
     h+='</div>'; app.innerHTML=h; return;
   }
-  var h='<div class="panel"><h2>ไวยากรณ์ขั้นสูง B2 – C2</h2><div class="grid w2">';
+  var h='<div class="panel"><div class="hero-head">'+pIco("adv","var(--c-pronoun)","md")+'<h2>ไวยากรณ์ขั้นสูง B2 – C2</h2></div><div class="grid w2">';
   h+=AD.map(function(a){
     var isP=!!passed[a.id], b=best[a.id], tot=Q[a.id].length;
     return '<div class="card'+(isP?' is-passed':'')+'" style="--c:var(--c-pronoun)" data-act="aopen" data-id="'+a.id+'" role="button" tabindex="0">'
       +'<div class="card-top"><span class="lvl">'+LV[a.lvl].b+'</span>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>'
       +'<span class="en">'+a.en+'</span><span class="th">'+a.th+'</span>'
-      +'<div class="best"><span>'+(b!=null?'ดีที่สุด '+b+'/'+tot:'ยังไม่ทำ ('+tot+' ข้อ)')+'</span></div></div>';
+      +'<div class="best"><span>'+(b!=null?'ดีที่สุด '+b+'/'+tot:'ยังไม่ทำ ('+tot+' ข้อ)')+'</span>'
+      +((isP||b!=null)?'<button type="button" class="rst-mini" data-act="reset-one" data-id="'+a.id+'">↺ Reset</button>':'')+'</div></div>';
   }).join("");
   h+='</div></div>'; app.innerHTML=h;
 }
@@ -930,21 +1139,28 @@ function startQuiz(ids){
 }
 
 function renderQuiz(){
-  var z=st.quiz;
+  var z=st.quiz, passed=loadPassed(), best=loadBest();
   if(!z){
     var n=0; T.forEach(function(t){if(st.scope[t.id]) n+=(Q[t.id]||[]).length;});
-    var h='<div class="panel"><h2>เลือกประเภทที่ต้องการฝึก</h2><div class="row">';
+    var h='<div class="panel"><div class="hero-head">'+pIco("quiz","var(--c-conjunction)","md")+'<div><h2>เลือกประเภทที่ต้องการฝึก</h2><p class="hint">คะแนนเกิน 80% จะได้ป้าย ✓ PASSED และบันทึกสถิติไว้</p></div></div><div class="row">';
     h+=T.map(function(t){
-      return '<button type="button" class="chip" style="--c:var(--c-'+t.id+')" aria-pressed="'+!!st.scope[t.id]+'" data-act="scope" data-id="'+t.id+'">'+t.th+'</button>';
+      var isP=!!passed[t.id];
+      return '<button type="button" class="chip" style="--c:var(--c-'+t.id+')" aria-pressed="'+!!st.scope[t.id]+'" data-act="scope" data-id="'+t.id+'">'+t.th+(isP?' ✓':'')+'</button>';
     }).join("");
-    h+='</div><div class="row"><button type="button" class="btn ghost" data-act="all">เลือกทั้งหมด</button><button type="button" class="btn" data-act="start"'+(n?'':' disabled')+'>เริ่มทำข้อสอบ ('+n+' ข้อ)</button></div></div>';
+    h+='</div><div class="row"><button type="button" class="btn ghost" data-act="all">เลือกทั้งหมด</button><button type="button" class="btn" data-act="start"'+(n?'':' disabled')+'>เริ่มทำข้อสอบ ('+n+' ข้อ)</button>';
+    if(Object.keys(passed).length>0 || Object.keys(best).length>0) h+='<button type="button" class="btn danger" data-act="reset-all">↺ Reset คะแนนทั้งหมด</button>';
+    h+='</div></div>';
     app.innerHTML=h; return;
   }
   if(z.done){
     var pct=Math.round((z.score/z.list.length)*100);
     var h='<div class="panel"><h2>สรุปผลคะแนน ('+pct+'%)</h2><div class="big">'+z.score+'/'+z.list.length+'</div>';
-    if(pct>80) h+='<div class="celebrate-banner">🎉 ยอดเยี่ยม! ผ่านเกณฑ์ 80% แล้ว</div>';
-    h+='<div class="row"><button type="button" class="btn" data-act="again">ทำอีกครั้ง</button><button type="button" class="btn ghost" data-act="setup">เลือกประเภทใหม่</button></div></div>';
+    if(pct>80) h+='<div class="celebrate-banner">🎉 ยอดเยี่ยม! ผ่านเกณฑ์ 80% แล้ว (✓ PASSED)</div>';
+    h+='<div class="row"><button type="button" class="btn" data-act="again">ทำอีกครั้ง</button><button type="button" class="btn ghost" data-act="setup">เลือกประเภทใหม่</button>';
+    if(st.qids && st.qids.length===1){
+      h+='<button type="button" class="btn danger" data-act="reset-one" data-id="'+st.qids[0]+'">↺ Reset หมวดนี้</button>';
+    }
+    h+='</div></div>';
     app.innerHTML=h; return;
   }
   var q=z.list[z.i], a=z.picked!==null;
@@ -969,7 +1185,7 @@ function renderQuiz(){
 
 function renderLab(){
   var L=st.lab, s=S[L.i];
-  var h='<div class="panel"><div class="meta"><span>ประโยคที่ '+(L.i+1)+' / '+S.length+'</span><span class="hint">'+esc(s.th)+'</span></div><div class="sent">';
+  var h='<div class="panel"><div class="hero-head">'+pIco("lab","var(--c-adverb)","md")+'<div><h2>ฝึกแยกชนิดของคำในประโยค</h2><div class="meta"><span>ประโยคที่ '+(L.i+1)+' / '+S.length+'</span> · <span class="hint">'+esc(s.th)+'</span></div></div></div><div class="sent">';
   var right=0, total=0;
   s.t.forEach(function(w,i){
     if(w[1]===null){h+='<span class="punct">'+esc(w[0])+'</span>';return;}
@@ -994,7 +1210,8 @@ function renderLab(){
 function render(){
   try{
     renderNav();
-    if(st.tab==="learn") renderLearn();
+    if(st.tab==="plan") renderPlan();
+    else if(st.tab==="learn") renderLearn();
     else if(st.tab==="tenses") renderTenses();
     else if(st.tab==="adv") renderAdv();
     else if(st.tab==="quiz") renderQuiz();
@@ -1012,10 +1229,43 @@ document.addEventListener("click",function(e){
   var el=e.target.closest("[data-act]"); if(!el) return;
   var act=el.getAttribute("data-act"), id=el.getAttribute("data-id"), i=+el.getAttribute("data-i");
   if(act!=="pick") SFX.click();
-  if(act==="reset-one"){e.stopPropagation();resetSection(id);render();}
+  if(act==="reset-one"){
+    e.stopPropagation();resetSection(id);
+    if(st.quiz && st.quiz.done) st.quiz=null;
+    render();
+  }
+  else if(act==="reset-all"){
+    resetAllProgress();st.quiz=null;render();
+  }
+  else if(act==="wk"){st.wk=+el.getAttribute("data-wk");renderPlan();}
+  else if(act==="plan-go"){
+    var mode=el.getAttribute("data-mode"), target=el.getAttribute("data-target");
+    if(mode==="learn"){st.tab="learn";st.detail=TM[target]?target:null;render();window.scrollTo(0,0);}
+    else if(mode==="tenses"){st.tab="tenses";st.tdetail=target;render();window.scrollTo(0,0);}
+    else if(mode==="adv"){st.tab="adv";st.adetail=target;render();window.scrollTo(0,0);}
+    else if(mode==="tdrill"){st.tab="quiz";startQuiz([target]);renderNav();}
+    else if(mode==="drill"){
+      if(Q[target]){
+        if(TM[target] && T.some(function(x){return x.id===target;})){
+          T.forEach(function(x){st.scope[x.id]=(x.id===target);});
+          st.tab="quiz";startQuiz();renderNav();
+        }else{
+          st.tab="quiz";startQuiz([target]);renderNav();
+        }
+      }
+    }
+    else if(mode==="lab"){st.tab="lab";render();}
+  }
   else if(act==="open"){st.detail=id;render();window.scrollTo(0,0);}
   else if(act==="back"){st.detail=null;render();}
-  else if(act==="drill"){T.forEach(function(t){st.scope[t.id]=(t.id===id);});st.tab="quiz";startQuiz();renderNav();}
+  else if(act==="drill"){
+    if(T.some(function(x){return x.id===id;})){
+      T.forEach(function(t){st.scope[t.id]=(t.id===id);});
+      st.tab="quiz";startQuiz();renderNav();
+    }else{
+      st.tab="quiz";startQuiz([id]);renderNav();
+    }
+  }
   else if(act==="scope"){st.scope[id]=!st.scope[id];renderQuiz();}
   else if(act==="all"){T.forEach(function(t){st.scope[t.id]=true;});renderQuiz();}
   else if(act==="start"){startQuiz();}
