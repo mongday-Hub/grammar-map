@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="th">
-<head>
+<head><!-- ใส่ใน <head> -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grammar Map</title>
@@ -1447,6 +1450,15 @@ document.addEventListener("click",function(e){
 });
 render();
 </script>
-
+<!-- ใส่ก่อนปิด </body> -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function (err) {
+      console.warn("SW registration failed:", err);
+    });
+  });
+}
+</script>
 </body>
 </html>
