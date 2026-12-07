@@ -1,10 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Grammar Map</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: one column app. Header, three tabs (learn / practice / sentence lab). Each word type owns one color used everywhere. */
 :root{
+  color-scheme:light;
   --bg:#f2f4f9; --surface:#ffffff; --fg:#141a2e; --muted:#566079; --line:#d9deea; --ok:#15803d; --bad:#b91c1c;
   --c-noun:#1d4ed8; --c-pronoun:#6d28d9; --c-verb:#b91c1c; --c-adjective:#047857; --c-adverb:#b45309;
   --c-preposition:#0e7490; --c-conjunction:#be185d; --c-determiner:#4d7c0f; --c-interjection:#475569;
@@ -21,15 +24,22 @@
   --c-noun:#7aa2ff; --c-pronoun:#b79cff; --c-verb:#ff7b7b; --c-adjective:#4ad6a0; --c-adverb:#ffb347;
   --c-preposition:#4cc9e6; --c-conjunction:#ff7fb5; --c-determiner:#a6e04a; --c-interjection:#a3b1c6; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
-  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
 .wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.2}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c-noun);outline-offset:2px}
-header{display:flex;flex-direction:column;gap:4px}
+header{display:flex;flex-direction:column;gap:6px}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px}
 header h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em}
-header p{margin:0;color:var(--muted);max-width:60ch}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.snd-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;flex:none}
+.snd-btn[aria-pressed="true"]{border-color:var(--c-noun);background:color-mix(in srgb,var(--c-noun) 12%,var(--surface));color:var(--c-noun)}
 nav{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px}
 nav button{flex:1;min-width:0;border:0;background:transparent;padding:8px 2px;border-radius:8px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;line-height:1.25}
 nav button span{display:block;max-width:100%;text-align:center}
@@ -78,8 +88,8 @@ ul.tips{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
 .fb{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--muted) 10%,var(--surface));border:1px solid var(--line)}
 .fb b.ok{color:var(--ok)} .fb b.no{color:var(--bad)}
 .prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--fg)}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.prog i{display:block;height:100%;background:var(--fg);transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;gap:8px}
 .big{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1}
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .res div{--c:var(--c-noun);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
@@ -113,6 +123,23 @@ ul.tips{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
 .tl{width:100%;max-width:520px;height:auto;display:block}
 .tlt{fill:var(--muted);font:600 10px var(--f-display)}
 .tl .flow{stroke-dasharray:5 4}
+
+/* Story Scene Card */
+.scene-box{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c) 6%,var(--surface))}
+.scene-svg{width:100%;height:auto;display:block;max-height:220px}
+.scene-cap{padding:10px 14px;border-top:1px solid color-mix(in srgb,var(--c) 22%,var(--line));font-size:.92rem;display:flex;flex-direction:column;gap:2px}
+.scene-cap .en-s{font-family:var(--f-display);font-weight:700;color:var(--c);font-size:1rem}
+.scene-cap .th-s{color:var(--muted);font-size:.88rem}
+
+/* Quiz Effects & Fail Screen */
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.fail-screen{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-radius:16px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:shake .45s ease}
+.fail-badge{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad);display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;font-weight:700;border:2px solid var(--bad)}
+.fail-title{font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--bad);letter-spacing:.04em}
+.fail-ans{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;width:100%;max-width:520px;text-align:left}
+.celebrate-banner{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ok)}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.45);opacity:0}}
 @keyframes rise{from{transform:translateY(12px)}to{transform:none}}
@@ -132,17 +159,206 @@ ul.tips{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
   .tl .flow{animation:flow 1s linear infinite}
 }
 </style>
+</head>
+<body>
+<canvas id="fx-canvas"></canvas>
 
 <div class="wrap">
   <header>
-    <h1>Grammar Map</h1>
-    <p>ไวยากรณ์อังกฤษตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ ไปจนถึงไวยากรณ์ขั้นสูงระดับมหาวิทยาลัย พร้อมภาพประกอบ เส้นเวลา และแบบฝึกหัด</p>
+    <div class="htop">
+      <h1>Grammar Map</h1>
+      <button type="button" class="snd-btn" id="snd-toggle" aria-pressed="true">🔊 เปิดเสียง</button>
+    </div>
+    <p>ไวยากรณ์อังกฤษตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ ไปจนถึงไวยากรณ์ขั้นสูงระดับมหาวิทยาลัย พร้อมฉากเล่าเรื่อง เส้นเวลา และแบบฝึกหัด</p>
   </header>
   <nav role="tablist" id="nav"></nav>
   <main id="app"></main>
 </div>
 
 <script>
+/* ================= SOUND ENGINE (Web Audio API) ================= */
+var SFX=(function(){
+  var ctx=null, on=true;
+  try{var saved=localStorage.getItem("gm-sound"); if(saved!==null) on=(saved==="1");}catch(e){}
+  function getCtx(){
+    if(!on) return null;
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC) ctx=new AC();
+    }
+    if(ctx && ctx.state==="suspended") ctx.resume();
+    return ctx;
+  }
+  function click(){
+    var c=getCtx(); if(!c) return;
+    var t=c.currentTime, o=c.createOscillator(), g=c.createGain();
+    o.type="triangle";
+    o.frequency.setValueAtTime(780,t);
+    o.frequency.exponentialRampToValueAtTime(240,t+0.045);
+    g.gain.setValueAtTime(0.14,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.05);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t+0.055);
+  }
+  function fail(){
+    var c=getCtx(); if(!c) return;
+    var t=c.currentTime;
+    [220,175].forEach(function(freq,idx){
+      var o=c.createOscillator(), g=c.createGain();
+      o.type="sawtooth";
+      o.frequency.setValueAtTime(freq,t+idx*0.16);
+      o.frequency.linearRampToValueAtTime(freq*0.82,t+idx*0.16+0.22);
+      g.gain.setValueAtTime(0.14,t+idx*0.16);
+      g.gain.exponentialRampToValueAtTime(0.001,t+idx*0.16+0.25);
+      o.connect(g); g.connect(c.destination);
+      o.start(t+idx*0.16); o.stop(t+idx*0.16+0.26);
+    });
+  }
+  function applause(duration){
+    var c=getCtx(); if(!c) return;
+    var dur=duration||1.35, t0=c.currentTime;
+    // Fanfare chime
+    [523.25,659.25,783.99,1046.5].forEach(function(f,i){
+      var o=c.createOscillator(), g=c.createGain();
+      o.type="triangle";
+      o.frequency.setValueAtTime(f,t0+i*0.07);
+      g.gain.setValueAtTime(0.13,t0+i*0.07);
+      g.gain.exponentialRampToValueAtTime(0.001,t0+i*0.07+0.35);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0+i*0.07); o.stop(t0+i*0.07+0.36);
+    });
+    // Synthesized hand claps
+    var bufSize=Math.floor(c.sampleRate*0.06);
+    var noiseBuf=c.createBuffer(1,bufSize,c.sampleRate);
+    var data=noiseBuf.getChannelData(0);
+    for(var i=0;i<bufSize;i++) data[i]=(Math.random()*2-1)*Math.exp(-i/(c.sampleRate*0.015));
+    var claps=Math.floor(dur*18);
+    for(var k=0;k<claps;k++){
+      var st=t0+0.05+(k/18)+(Math.random()*0.03);
+      var src=c.createBufferSource();
+      src.buffer=noiseBuf;
+      var filt=c.createBiquadFilter();
+      filt.type="bandpass";
+      filt.frequency.value=1100+Math.random()*900;
+      filt.Q.value=1.2;
+      var g=c.createGain();
+      var env=Math.sin(Math.min(1,(k/claps)*Math.PI))*0.22;
+      g.gain.setValueAtTime(env,st);
+      g.gain.exponentialRampToValueAtTime(0.001,st+0.06);
+      src.connect(filt); filt.connect(g); g.connect(c.destination);
+      src.start(st);
+    }
+  }
+  function toggle(){
+    on=!on;
+    try{localStorage.setItem("gm-sound",on?"1":"0");}catch(e){}
+    if(on) click();
+    return on;
+  }
+  return {click:click,fail:fail,applause:applause,toggle:toggle,isOn:function(){return on}};
+})();
+
+/* ================= FIREWORKS CANVAS ENGINE ================= */
+var FX=(function(){
+  var cv=document.getElementById("fx-canvas"), ctx=cv.getContext("2d");
+  var parts=[], raf=null;
+  function resize(){cv.width=window.innerWidth; cv.height=window.innerHeight;}
+  window.addEventListener("resize",resize); resize();
+  var colors=["#ff4d6d","#ffb703","#06d6a0","#3a86ff","#8338ec","#ff9f1c","#4cc9f0"];
+  function burst(x,y,count){
+    for(var i=0;i<count;i++){
+      var ang=Math.random()*Math.PI*2;
+      var spd=2+Math.random()*6.5;
+      parts.push({
+        x:x, y:y,
+        vx:Math.cos(ang)*spd,
+        vy:Math.sin(ang)*spd - 1.5,
+        life:1,
+        decay:0.014+Math.random()*0.014,
+        size:3+Math.random()*3.5,
+        color:colors[Math.floor(Math.random()*colors.length)]
+      });
+    }
+    if(!raf) loop();
+  }
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=parts.length-1;i>=0;i--){
+      var p=parts[i];
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.11; p.vx*=0.985;
+      p.life-=p.decay;
+      if(p.life<=0){parts.splice(i,1); continue;}
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(parts.length>0) raf=requestAnimationFrame(loop);
+    else raf=null;
+  }
+  function fireworks(big){
+    var w=cv.width, h=cv.height;
+    var shots=big?7:3;
+    for(var s=0;s<shots;s++){
+      (function(idx){
+        setTimeout(function(){
+          burst(w*(0.2+Math.random()*0.6), h*(0.18+Math.random()*0.38), big?65:45);
+        }, idx*240);
+      })(s);
+    }
+  }
+  return {fireworks:fireworks};
+})();
+
+/* ================= STORY SCENE ILLUSTRATIONS ================= */
+var SCENES={
+  noun:{en:"The *dog* ran to the *park* with *Anna*.",th:"ฉากเล่าเรื่อง: สุนัข (นามทั่วไป) วิ่งไปสวนสาธารณะ กับแอนนา (ชื่อเฉพาะ)",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M0 135 Q180 120 360 135 T560 130 L560 170 L0 170 Z" fill="color-mix(in srgb,var(--c) 22%,transparent)"/><circle cx="470" cy="40" r="18" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M90 132 V82 M70 92 Q90 60 110 92 Z M65 108 Q90 76 115 108 Z" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="215" cy="78" r="11" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M215 89 V120 M200 100 L230 100 M215 120 L203 142 M215 120 L227 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="325" cy="118" rx="22" ry="12" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="350" cy="106" r="9" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M303 114 L292 104 M310 128 L306 142 M338 128 L342 142 M356 102 L362 96" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="215" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">Anna (Proper)</text><text x="328" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">dog (Common)</text><text x="90" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">park (Place)</text>'},
+  pronoun:{en:"Anna dropped her book. *She* picked *it* up *herself*.",th:"ฉากเล่าเรื่อง: แทนคำว่า Anna ด้วย She และแทน book ด้วย it เพื่อไม่พูดซ้ำ",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><circle cx="145" cy="62" r="14" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M145 76 V115 M125 92 L165 92 M145 115 L130 142 M145 115 L160 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M185 85 H255 M245 77 L257 85 L245 93" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="285" y="52" width="84" height="44" rx="10" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="327" y="79" text-anchor="middle" font-size="15" font-weight="700" fill="var(--c)">She</text><rect x="415" y="96" width="54" height="36" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><line x1="442" y1="96" x2="442" y2="132" stroke="var(--c)" stroke-width="2"/><text x="442" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">book → it</text>'},
+  verb:{en:"Every morning she *runs*, *drinks* water, and *feels* happy.",th:"ฉากเล่าเรื่อง: กริยาบอกการกระทำ (runs) และกริยาเชื่อมบอกสภาพ (feels)",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="40" y1="138" x2="520" y2="138" stroke="var(--c)" stroke-width="2" stroke-dasharray="6 6"/><circle cx="165" cy="58" r="12" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M162 70 L152 102 M152 102 L130 128 M152 102 L178 124 M158 80 L182 88 M158 80 L136 92" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 78 H120 M75 94 H112 M88 110 H118" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="155" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Action: runs</text><circle cx="385" cy="78" r="24" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="377" cy="73" r="2.5" fill="var(--c)"/><circle cx="393" cy="73" r="2.5" fill="var(--c)"/><path d="M375 84 Q385 94 395 84" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="385" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Linking: feels happy</text>'},
+  adjective:{en:"A *small* car vs a *huge* truck on the same road.",th:"ฉากเล่าเรื่อง: คำคุณศัพท์ขยายคำนามให้เห็นภาพความต่างของขนาดและลักษณะ",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="30" y1="134" x2="530" y2="134" stroke="var(--c)" stroke-width="2.5"/><rect x="85" y="102" width="76" height="22" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M98 102 L108 88 H140 L150 102" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="104" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="144" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="123" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a small car</text><rect x="290" y="54" width="135" height="68" rx="6" fill="color-mix(in srgb,var(--c) 15%,transparent)" stroke="var(--c)" stroke-width="2.5"/><rect x="425" y="76" width="46" height="46" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="322" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="398" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="450" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="380" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a huge truck</text>'},
+  adverb:{en:"The turtle walks *slowly*, while the cheetah runs *quickly*.",th:"ฉากเล่าเรื่อง: กริยาวิเศษณ์ขยายกริยา บอกอาการว่าทำอย่างไร",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M95 112 A36 30 0 0 1 167 112 Z" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><circle cx="176" cy="108" r="8" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M105 112 V124 M125 112 V124 M145 112 V124 M160 112 V124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="135" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">walks slowly</text><path d="M310 75 H365 M295 92 H355 M315 109 H368" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M385 95 L445 85 L465 98 L442 108 L392 108 Z" fill="color-mix(in srgb,var(--c) 22%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M392 108 L374 126 M442 108 L464 124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="415" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">runs quickly</text>'},
+  preposition:{en:"The ball is *on* the box, *in* the box, and *under* the table.",th:"ฉากเล่าเรื่อง: คำบุพบทระบุตำแหน่งและทิศทางความสัมพันธ์กับวัตถุ",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><rect x="85" y="84" width="54" height="44" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="112" cy="70" r="12" fill="var(--c)"/><text x="112" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ON the box</text><rect x="253" y="84" width="54" height="44" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="280" cy="108" r="12" fill="var(--c)"/><text x="280" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">IN the box</text><path d="M412 84 H488 M422 84 V128 M478 84 V128" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><circle cx="450" cy="116" r="12" fill="var(--c)"/><text x="450" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">UNDER the table</text>'},
+  conjunction:{en:"It rained heavily, *but* we still had a picnic!",th:"ฉากเล่าเรื่อง: คำสันธานทำหน้าที่เป็นสะพานเชื่อมสองเหตุการณ์เข้าด้วยกัน",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M80 56 A18 14 0 0 1 112 48 A20 16 0 0 1 148 54 A15 13 0 0 1 162 76 H78 A14 12 0 0 1 80 56 Z" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M96 86 L90 104 M120 86 L114 104 M144 86 L138 104" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M210 92 Q280 55 350 92" fill="none" stroke="var(--c)" stroke-width="3"/><rect x="254" y="54" width="52" height="24" rx="12" fill="var(--c)"/><text x="280" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">BUT</text><path d="M400 84 A42 36 0 0 1 484 84 Z" fill="color-mix(in srgb,var(--c) 20%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M442 84 V128 Q442 136 432 136" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="280" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Clause 1 + Conjunction + Clause 2</text>'},
+  determiner:{en:"*A* cat sat on the fence, while *the* moon shone bright.",th:"ฉากเล่าเรื่อง: คำนำหน้านามระบุความเจาะจงและปริมาณของคำนาม",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><circle cx="145" cy="84" r="24" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M128 66 L133 52 L143 62 M162 66 L157 52 L147 62" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><text x="145" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">A cat (ทั่วไป 1 ตัว)</text><path d="M415 54 A28 28 0 1 0 442 96 A22 22 0 1 1 415 54 Z" fill="color-mix(in srgb,var(--c) 25%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="420" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">THE moon (มีดวงเดียว เจาะจง)</text>'},
+  interjection:{en:"*Ouch!* I stubbed my toe — *Hooray!* We found the band-aid!",th:"ฉากเล่าเรื่อง: คำอุทานเปล่งเสียงอารมณ์ทันทีโดยไม่ต้องมีโครงสร้างประโยคซับซ้อน",
+    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><polygon points="145,28 160,52 190,46 176,72 202,88 174,100 184,126 156,114 145,140 134,114 106,126 116,100 88,88 114,72 100,46 130,52" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="145" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">OUCH!</text><path d="M350 48 H475 V106 H395 L370 128 V106 H350 Z" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><text x="412" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">HOORAY!</text>'}
+};
+
+function getScene(item,mode){
+  if(mode==="learn" && SCENES[item.id]) return SCENES[item.id];
+  if(mode==="tense"){
+    var isPast=item.g==="tpast", isFut=item.g==="tfuture";
+    var actorX=isPast?130:(isFut?430:280);
+    var label=isPast?"PAST (เหตุการณ์ในอดีต)":(isFut?"FUTURE (เหตุการณ์ในอนาคต)":"PRESENT (เหตุการณ์ในปัจจุบัน)");
+    return {
+      en:item.ex[0],
+      th:"ฉากเล่าเรื่อง: ตำแหน่งเหตุการณ์บนเส้นเวลาของ "+item.en+" ("+item.th+")",
+      svg:'<rect width="560" height="165" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="50" y1="112" x2="510" y2="112" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><line x1="280" y1="30" x2="280" y2="124" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="'+actorX+'" cy="56" r="12" fill="color-mix(in srgb,var(--c) 22%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M'+actorX+' 68 V96 M'+(actorX-14)+' 80 H'+(actorX+14)+' M'+actorX+' 96 L'+(actorX-10)+' 112 M'+actorX+' 96 L'+(actorX+10)+' 112" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+actorX+'" cy="112" r="7" fill="var(--c)"/><text x="130" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">PAST</text><text x="280" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">NOW</text><text x="430" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">FUTURE</text><text x="280" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">'+label+'</text>'
+    };
+  }
+  // Advanced Grammar Story Scene
+  return {
+    en:item.pts[0][2],
+    th:"ฉากเล่าเรื่องระดับ "+LV[item.lvl].b+": โครงสร้าง "+item.en+" ("+item.th+")",
+    svg:'<rect width="560" height="165" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><rect x="55" y="42" width="185" height="68" rx="12" fill="color-mix(in srgb,var(--c) 15%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="147" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">โครงสร้างหลัก</text><text x="147" y="92" text-anchor="middle" font-size="11" fill="var(--fg)">'+esc(item.pts[0][0])+'</text><path d="M252 76 H308 M298 68 L310 76 L298 84" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="320" y="42" width="185" height="68" rx="12" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="412" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ระดับ '+LV[item.lvl].b+'</text><text x="412" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">'+esc(item.th)+'</text><text x="280" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">'+esc(item.pts[0][1])+'</text>'
+  };
+}
+
+function renderScene(sc,styleCv){
+  return '<div class="sec"><h3>ฉากเล่าเรื่อง · Story Scene</h3><div class="scene-box" style="'+styleCv+'"><svg class="scene-svg" viewBox="0 0 560 168" role="img" aria-label="'+esc(sc.th)+'">'+sc.svg+'</svg><div class="scene-cap"><span class="en-s">'+fmt(sc.en)+'</span><span class="th-s">'+esc(sc.th)+'</span></div></div></div>';
+}
+
+/* ================= GRAMMAR DATA ================= */
 var T=[
 {id:"noun",en:"Noun",th:"คำนาม",sh:"ชื่อคน สัตว์ สิ่งของ สถานที่ ความคิด",
  def:"คำที่ใช้เรียกชื่อของคน สัตว์ สิ่งของ สถานที่ หรือสิ่งที่เป็นนามธรรม ทำหน้าที่เป็นประธาน กรรม หรือส่วนเติมเต็มในประโยค",
@@ -671,9 +887,20 @@ function timeline(t){
   return s+'</svg><p class="hint" style="margin:6px 0 0">'+cap+'</p>';
 }
 
-var app=document.getElementById("app"), nav=document.getElementById("nav");
-var st={tab:"learn",detail:null,tdetail:null,scope:{},quiz:null,lab:{i:0,sel:null,as:{},checked:false}};
+var app=document.getElementById("app"), nav=document.getElementById("nav"), sndBtn=document.getElementById("snd-toggle");
+var st={tab:"learn",detail:null,tdetail:null,adetail:null,scope:{},quiz:null,lab:{i:0,sel:null,as:{},checked:false}};
 T.forEach(function(t){st.scope[t.id]=true});
+
+function updateSoundBtn(){
+  var on=SFX.isOn();
+  sndBtn.setAttribute("aria-pressed",on?"true":"false");
+  sndBtn.textContent=on?"🔊 เปิดเสียง":"🔇 ปิดเสียง";
+}
+updateSoundBtn();
+sndBtn.addEventListener("click",function(){
+  SFX.toggle();
+  updateSoundBtn();
+});
 
 function load(){try{return JSON.parse(localStorage.getItem("gm-best")||"{}")}catch(e){return {}}}
 function save(o){try{localStorage.setItem("gm-best",JSON.stringify(o))}catch(e){}}
@@ -691,6 +918,7 @@ function renderLearn(){
   if(st.detail){var t=TM[st.detail];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="back">← กลับไปทุกประเภท</button>';
     h+='<div class="hero" style="'+cv(t.id)+'"><div class="hrow"><div class="bigico">'+icon(t.id)+'</div><div><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div></div></div><p>'+t.def+'</p><p class="hint">'+t.role+'</p></div>';
+    h+=renderScene(getScene(t,"learn"),cv(t.id));
     h+='<div class="sec"><h3>ชนิดย่อยและตัวอย่าง</h3><div class="subs" style="'+cv(t.id)+'">'+t.subs.map(function(s){return '<div class="sub"><b>'+s.n+'</b><span class="t">'+s.t+'</span><span class="ex">'+fmt(s.ex)+'</span></div>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+t.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+t.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+esc(m[1])+'</span></div>'}).join("")+'</div></div>';
@@ -725,23 +953,47 @@ function renderQuiz(){
   var z=st.quiz;
   if(!z){renderQuizSetup();return}
   if(z.done){
-    var h='<div class="panel"><h2>ผลคะแนน</h2><div class="big">'+z.score+'/'+z.list.length+'</div><div class="res">';
+    var pct=Math.round((z.score/z.list.length)*100);
+    var passed80=pct>80;
+    var h='<div class="panel"><h2>สรุปผลคะแนน ('+pct+'%)</h2><div class="big">'+z.score+'/'+z.list.length+'</div>';
+    if(passed80){
+      h+='<div class="celebrate-banner">🎉 ยอดเยี่ยมมาก! คุณทำคะแนนได้เกิน 80% ('+pct+'%)</div>';
+    }
+    h+='<div class="res">';
     Object.keys(z.by).forEach(function(k){h+='<div style="'+cv(k)+'"><b>'+TM[k].en+'</b><br>'+z.by[k][0]+'/'+z.by[k][1]+'</div>'});
     h+='</div><div class="row"><button class="btn" data-act="again">ทำอีกครั้ง</button><button class="btn ghost" data-act="setup">เลือกประเภทใหม่</button></div></div>';
     app.innerHTML=h;return;
   }
   var q=z.list[z.i],a=z.picked!==null;
-  var h='<div class="panel"><div class="meta"><span>ข้อ '+(z.i+1)+' จาก '+z.list.length+'</span><span>ถูก '+z.score+'</span></div><div class="prog"><i style="width:'+(z.i/z.list.length*100)+'%"></i></div>';
-  h+='<span class="qtag" style="'+cv(q.t)+'">'+TM[q.t].en+' · '+TM[q.t].th+'</span><div class="q">'+esc(q.q)+'</div><div class="opts">';
-  h+=q.o.map(function(o,i){var c="opt";if(a){if(o.ok)c+=" ok";else if(i===z.picked)c+=" no"}return '<button class="'+c+'" data-act="pick" data-i="'+i+'"'+(a?' disabled':'')+'>'+esc(o.x)+'</button>'}).join("");
+  var h='<div class="panel"><div class="meta"><span>ข้อ '+(z.i+1)+' จาก '+z.list.length+'</span><span>ถูก '+z.score+' · '+(SFX.isOn()?'🔊 มีเสียง':'🔇 ปิดเสียง')+'</span></div><div class="prog"><i style="width:'+(z.i/z.list.length*100)+'%"></i></div>';
+  h+='<span class="qtag" style="'+cv(q.t)+'">'+TM[q.t].en+' · '+TM[q.t].th+'</span>';
+
+  if(a && !q.o[z.picked].ok){
+    var rightAns=q.o.filter(function(o){return o.ok})[0].x;
+    h+='<div class="fail-screen"><div class="fail-badge">✕</div><div class="fail-title">FAIL · ตอบผิด!</div><p style="margin:0;color:var(--muted)">คุณเลือก: <span class="w">'+esc(q.o[z.picked].x)+'</span></p><div class="fail-ans"><div><b class="ok">คำตอบที่ถูกต้อง:</b> '+esc(rightAns)+'</div><div style="margin-top:6px;font-size:.95rem">'+esc(q.e)+'</div></div><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
+    app.innerHTML=h;return;
+  }
+
+  h+='<div class="q">'+esc(q.q)+'</div><div class="opts">';
+  h+=q.o.map(function(o,i){var c="opt";if(a && o.ok)c+=" ok";return '<button class="'+c+'" data-act="pick" data-i="'+i+'"'+(a?' disabled':'')+'>'+esc(o.x)+'</button>'}).join("");
   h+='</div>';
-  if(a){var good=q.o[z.picked].ok;h+='<div class="fb"><b class="'+(good?'ok':'no')+'">'+(good?'ถูกต้อง':'ยังไม่ถูก')+'</b> '+esc(q.e)+'</div><div class="row"><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป':'ดูผลคะแนน')+'</button></div>'}
+  if(a){
+    h+='<div class="fb"><b class="ok">🎉 ถูกต้อง!</b> '+esc(q.e)+'</div><div class="row"><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
+  }
   h+='</div>';app.innerHTML=h;
 }
 function pick(i){
   var z=st.quiz,q=z.list[z.i];if(z.picked!==null)return;
-  z.picked=i;var ok=q.o[i].ok;if(ok)z.score++;
-  z.by[q.t]=z.by[q.t]||[0,0];z.by[q.t][1]++;if(ok)z.by[q.t][0]++;
+  z.picked=i;var ok=q.o[i].ok;
+  z.by[q.t]=z.by[q.t]||[0,0];z.by[q.t][1]++;
+  if(ok){
+    z.score++;
+    z.by[q.t][0]++;
+    SFX.applause(1.2);
+    FX.fireworks(false);
+  }else{
+    SFX.fail();
+  }
   renderQuiz();
 }
 function nextQ(){
@@ -750,6 +1002,10 @@ function nextQ(){
     z.done=true;var b=load();
     Object.keys(z.by).forEach(function(k){if(z.by[k][1]===Q[k].length&&(b[k]==null||z.by[k][0]>b[k]))b[k]=z.by[k][0]});
     save(b);
+    if((z.score/z.list.length)>0.8){
+      SFX.applause(2.2);
+      FX.fireworks(true);
+    }
   }
   renderQuiz();
 }
@@ -766,11 +1022,12 @@ function renderLab(){
     if(L.sel===i)c+=" sel";
     if(L.checked){
       if(p===w[1]){c+=" good";right++}
-      else{c+=" bad";lab=(p?'':'')+'ตอบ: '+TM[w[1]].th;lc="lab x"}
+      else{c+=" bad";lab='ตอบ: '+TM[w[1]].th;lc="lab x"}
     }
     h+='<span class="tokwrap"'+ls+'><button class="'+c+'" '+ls+' data-act="tok" data-i="'+i+'">'+esc(w[0])+'</button><span class="'+lc+'" '+ls+'>'+lab+'</span></span>';
   });
-  h+='</div><div class="pal">'+T.map(function(t){return '<button style="'+cv(t.id)+'" data-act="tag" data-id="'+t.id+'"'+(L.sel===null?' disabled':'')+'>'+t.en+'<br><span style="font-weight:500">'+t.th+'</span></button>'}).join("")+'</div>';
+  var palDis=(L.sel===null||L.checked)?' disabled':'';
+  h+='</div><div class="pal">'+T.map(function(t){return '<button style="'+cv(t.id)+'" data-act="tag" data-id="'+t.id+'"'+palDis+'>'+t.en+'<br><span style="font-weight:500">'+t.th+'</span></button>'}).join("")+'</div>';
   if(L.checked)h+='<div class="fb"><b class="'+(right===total?'ok':'no')+'">ถูก '+right+' จาก '+total+' คำ</b> '+(right===total?'ยอดเยี่ยม':'คำที่ตอบผิดแสดงเฉลยสีแดงใต้คำ')+'</div>';
   h+='<div class="row"><button class="btn" data-act="check">ตรวจคำตอบ</button><button class="btn ghost" data-act="clear">ล้าง</button><button class="btn ghost" data-act="nexts">ประโยคถัดไป</button></div></div>';
   app.innerHTML=h;
@@ -783,6 +1040,7 @@ function renderTenses(){
     var rows=[["บอกเล่า (+)",0],["ปฏิเสธ (−)",1],["คำถาม (?)",2]];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="tback">← กลับไปทุก Tense</button>';
     h+='<div class="hero" style="'+cv(t.g)+'"><div class="hrow"><div class="bigico">'+icon(t.g)+'</div><div><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div></div></div><p>'+esc(t.use[0])+'</p></div>';
+    h+=renderScene(getScene(t,"tense"),cv(t.g));
     h+='<div class="sec"><h3>เส้นเวลา</h3>'+timeline(t)+'</div>';
     h+='<div class="sec"><h3>โครงสร้างประโยค</h3><div class="subs" style="'+cv(t.g)+'">'+rows.map(function(r){return '<div class="sub"><b>'+r[0]+'</b><span class="formula">'+esc(t.f[r[1]])+'</span><span class="ex">'+fmt(t.ex[r[1]])+'</span></div>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>ใช้เมื่อไร</h3><ul class="tips">'+t.use.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
@@ -808,6 +1066,7 @@ function renderAdv(){
     var a=AD.filter(function(x){return x.id===st.adetail})[0];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="aback">← กลับไปทุกหัวข้อ</button>';
     h+='<div class="hero" style="'+cv(a.id)+'"><div class="hrow"><div class="bigico">'+icon(a.ic)+'</div><div><span class="lvl">'+LV[a.lvl].b+'</span><div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+a.intro+'</p></div>';
+    h+=renderScene(getScene(a,"adv"),cv(a.id));
     h+='<div class="sec"><h3>โครงสร้างและการใช้</h3><div class="subs" style="'+cv(a.id)+'">'+a.pts.map(function(p){return '<div class="sub"><b>'+p[0]+'</b><span class="formula">'+esc(p[1])+'</span><span class="ex">'+fmt(p[2])+'</span></div>'}).join("")+'</div></div>';
     if(a.chips)h+='<div class="sec"><h3>สำนวนที่ใช้บ่อย</h3><div class="row">'+a.chips.map(function(c){return '<span class="sig">'+esc(c)+'</span>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+a.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
@@ -831,9 +1090,10 @@ function render(){
 
 document.addEventListener("click",function(e){
   var tb=e.target.closest("[data-tab]");
-  if(tb){st.tab=tb.getAttribute("data-tab");render();return}
+  if(tb){SFX.click();st.tab=tb.getAttribute("data-tab");render();return}
   var el=e.target.closest("[data-act]");if(!el)return;
   var act=el.getAttribute("data-act"),id=el.getAttribute("data-id"),i=+el.getAttribute("data-i");
+  if(act!=="pick") SFX.click();
   if(act==="open"){st.detail=id;render();window.scrollTo(0,0)}
   else if(act==="back"){st.detail=null;render()}
   else if(act==="drill"){T.forEach(function(t){st.scope[t.id]=(t.id===id)});st.tab="quiz";startQuiz();renderNav();window.scrollTo(0,0)}
@@ -852,11 +1112,12 @@ document.addEventListener("click",function(e){
   else if(act==="next"){nextQ()}
   else if(act==="tok"){if(st.lab.checked)return;st.lab.sel=(st.lab.sel===i?null:i);renderLab()}
   else if(act==="tag"){var L=st.lab;if(L.sel===null||L.checked)return;L.as[L.sel]=id;L.sel=null;renderLab()}
-  else if(act==="check"){st.lab.checked=true;st.lab.sel=null;renderLab()}
+  else if(act==="check"){st.lab.checked=true;st.lab.sel=null;if(S[st.lab.i].t.every(function(w,idx){return w[1]===null||st.lab.as[idx]===w[1]})){SFX.applause(1.2);FX.fireworks(false);}else{SFX.fail();}renderLab()}
   else if(act==="clear"){st.lab.as={};st.lab.sel=null;st.lab.checked=false;renderLab()}
   else if(act==="nexts"){st.lab={i:(st.lab.i+1)%S.length,sel:null,as:{},checked:false};renderLab()}
 });
 render();
 </script>
 
-</body></html>
+</body>
+</html>
