@@ -8,155 +8,266 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#f2f4f9; --surface:#ffffff; --fg:#141a2e; --muted:#566079; --line:#d9deea; --ok:#15803d; --bad:#b91c1c;
-  --c-noun:#1d4ed8; --c-pronoun:#6d28d9; --c-verb:#b91c1c; --c-adjective:#047857; --c-adverb:#b45309;
-  --c-preposition:#0e7490; --c-conjunction:#be185d; --c-determiner:#4d7c0f; --c-interjection:#475569;
+  --bg:#eef2f8; --surface:#ffffff; --fg:#12182b; --muted:#55607a; --line:#d8dfec; --ok:#15803d; --bad:#b91c1c;
+  --c-noun:#2563eb; --c-pronoun:#7c3aed; --c-verb:#dc2626; --c-adjective:#059669; --c-adverb:#d97706;
+  --c-preposition:#0891b2; --c-conjunction:#db2777; --c-determiner:#65a30d; --c-interjection:#475569;
   --f-display:"Space Grotesk","Noto Sans Thai",system-ui,sans-serif; --f-body:"Noto Sans Thai",system-ui,sans-serif;
   --c-tpresent:var(--c-preposition); --c-tpast:var(--c-adverb); --c-tfuture:var(--c-pronoun);
   --c-lb2:var(--c-adjective); --c-lc1:var(--c-conjunction); --c-lc2:var(--c-pronoun);
+  --shadow:0 10px 28px -12px rgba(18,24,43,.14),0 2px 6px -1px rgba(18,24,43,.06);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1424; --surface:#182037; --fg:#e8ecf8; --muted:#9aa5c2; --line:#2a3452; --ok:#4ade80; --bad:#ff8a8a;
-  --c-noun:#7aa2ff; --c-pronoun:#b79cff; --c-verb:#ff7b7b; --c-adjective:#4ad6a0; --c-adverb:#ffb347;
-  --c-preposition:#4cc9e6; --c-conjunction:#ff7fb5; --c-determiner:#a6e04a; --c-interjection:#a3b1c6; color-scheme:dark}}
+  --bg:#0b1020; --surface:#141c33; --fg:#edf1fc; --muted:#9ba7c7; --line:#273252; --ok:#4ade80; --bad:#ff8a8a;
+  --c-noun:#60a5fa; --c-pronoun:#c084fc; --c-verb:#f87171; --c-adjective:#34d399; --c-adverb:#fbbf24;
+  --c-preposition:#22d3ee; --c-conjunction:#f472b6; --c-determiner:#a3e635; --c-interjection:#94a3b8;
+  --shadow:0 14px 32px -12px rgba(0,0,0,.55),0 2px 8px -1px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1424; --surface:#182037; --fg:#e8ecf8; --muted:#9aa5c2; --line:#2a3452; --ok:#4ade80; --bad:#ff8a8a;
-  --c-noun:#7aa2ff; --c-pronoun:#b79cff; --c-verb:#ff7b7b; --c-adjective:#4ad6a0; --c-adverb:#ffb347;
-  --c-preposition:#4cc9e6; --c-conjunction:#ff7fb5; --c-determiner:#a6e04a; --c-interjection:#a3b1c6; color-scheme:dark}
+  --bg:#0b1020; --surface:#141c33; --fg:#edf1fc; --muted:#9ba7c7; --line:#273252; --ok:#4ade80; --bad:#ff8a8a;
+  --c-noun:#60a5fa; --c-pronoun:#c084fc; --c-verb:#f87171; --c-adjective:#34d399; --c-adverb:#fbbf24;
+  --c-preposition:#22d3ee; --c-conjunction:#f472b6; --c-determiner:#a3e635; --c-interjection:#94a3b8;
+  --shadow:0 14px 32px -12px rgba(0,0,0,.55),0 2px 8px -1px rgba(0,0,0,.35); color-scheme:dark}
+
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
-  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));
+body{
+  margin:0;color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--c-noun) 11%,transparent), transparent 36%),
+    radial-gradient(circle at 88% 14%, color-mix(in srgb,var(--c-conjunction) 10%,transparent), transparent 38%),
+    radial-gradient(circle at 50% 95%, color-mix(in srgb,var(--c-adjective) 9%,transparent), transparent 42%),
+    var(--bg);
+  min-height:100dvh;
+  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(52px + env(safe-area-inset-bottom,0px));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
-.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.2}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c-noun);outline-offset:2px}
-header{display:flex;flex-direction:column;gap:6px}
+
+header{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
 .htop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em}
-header p{margin:0;color:var(--muted);max-width:64ch}
-.snd-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;flex:none}
-.snd-btn[aria-pressed="true"]{border-color:var(--c-noun);background:color-mix(in srgb,var(--c-noun) 12%,var(--surface));color:var(--c-noun)}
-nav{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px}
-nav button{flex:1;min-width:0;border:0;background:transparent;padding:8px 2px;border-radius:8px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;line-height:1.25}
+header h1{
+  font-size:clamp(1.75rem,5vw,2.5rem);letter-spacing:-.02em;
+  background:linear-gradient(125deg,var(--fg) 30%,var(--c-noun) 75%,var(--c-conjunction));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:var(--muted);max-width:65ch}
+
+.snd-btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
+  border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;flex:none;box-shadow:var(--shadow)}
+.snd-btn[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c-noun) 55%,var(--line));background:color-mix(in srgb,var(--c-noun) 14%,var(--surface));color:var(--c-noun)}
+
+nav{
+  display:flex;gap:6px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow)}
+nav button{
+  flex:1;min-width:0;border:0;background:transparent;padding:9px 4px;border-radius:11px;
+  font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.8rem;line-height:1.25}
+nav button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
 nav button span{display:block;max-width:100%;text-align:center}
-nav button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{--c:var(--c-noun);text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px;border-radius:14px;
-  border:1px solid color-mix(in srgb,var(--c) 35%,var(--bg));background:color-mix(in srgb,var(--c) 10%,var(--surface))}
-.card:hover{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
-.card .en{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--c)}
-.card .th{font-weight:600}
-.card .sh{color:var(--muted);font-size:.85rem;line-height:1.4}
-.card .best{margin-top:6px;font-size:.78rem;color:var(--muted)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.hero{--c:var(--c-noun);border-radius:16px;padding:20px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--bg));
-  background:color-mix(in srgb,var(--c) 12%,var(--surface));display:flex;flex-direction:column;gap:6px}
-.hero .en{font-family:var(--f-display);font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--c);line-height:1.1}
-.hero .th{font-size:1.15rem;font-weight:600}
-.hero p{margin:4px 0 0;max-width:62ch}
-.back{align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:500}
-.sec h3{font-size:1.05rem;margin-bottom:10px}
+nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 78%,var(--c-noun)));
+  color:var(--bg);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--fg) 45%,transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{
+  --c:var(--c-noun);text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px;border-radius:18px;position:relative;
+  border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 68%);
+  box-shadow:var(--shadow)}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--c) 65%,var(--line));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--surface)),var(--surface) 75%);
+  box-shadow:0 16px 32px -12px color-mix(in srgb,var(--c) 32%,transparent)}
+.card.is-passed{border-color:color-mix(in srgb,var(--ok) 65%,var(--line));box-shadow:0 10px 24px -12px color-mix(in srgb,var(--ok) 35%,transparent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.card .en{font-family:var(--f-display);font-weight:700;font-size:1.18rem;color:var(--c);letter-spacing:-.01em}
+.card .th{font-weight:700;font-size:.98rem}
+.card .sh{color:var(--muted);font-size:.85rem;line-height:1.45}
+.card .best{margin-top:auto;padding-top:8px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+
+.pass-badge{
+  display:inline-flex;align-items:center;gap:3px;font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);
+  border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.rst-mini{
+  display:inline-flex;align-items:center;gap:3px;font-size:.74rem;font-weight:600;padding:2px 8px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.rst-mini:hover{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+
+.panel{
+  background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);
+  border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow)}
+.hero{
+  --c:var(--c-noun);border-radius:20px;padding:22px;
+  border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));
+  background:
+    radial-gradient(circle at 92% 18%, color-mix(in srgb,var(--c) 22%,transparent), transparent 48%),
+    linear-gradient(145deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface));
+  display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.hero .en{font-family:var(--f-display);font-weight:700;font-size:clamp(1.85rem,6vw,2.65rem);color:var(--c);line-height:1.1;letter-spacing:-.02em}
+.hero .th{font-size:1.15rem;font-weight:700}
+.hero p{margin:4px 0 0;max-width:64ch}
+.back{
+  align-self:flex-start;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.back:hover{border-color:var(--fg)}
+
+.sec h3{font-size:1.08rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sec h3::before{content:"";width:4px;height:16px;border-radius:99px;background:var(--c,var(--c-noun));display:inline-block}
 .subs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.sub{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sub b{font-family:var(--f-display)}
+.sub{
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0;display:flex;flex-direction:column;gap:3px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--c-noun)) 5%,var(--surface)),var(--surface))}
+.sub b{font-family:var(--f-display);font-size:1rem}
 .sub .t{color:var(--muted);font-size:.9rem}
-.ex{font-size:.95rem;margin-top:4px}
-.hl{color:var(--c,var(--c-noun));font-weight:700;border-bottom:2px solid color-mix(in srgb,var(--c,var(--c-noun)) 50%,transparent)}
-ul.tips{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+.ex{font-size:.96rem;margin-top:4px}
+.hl{
+  color:var(--c,var(--c-noun));font-weight:700;
+  background:color-mix(in srgb,var(--c,var(--c-noun)) 13%,transparent);
+  padding:0 5px;border-radius:6px;border-bottom:2px solid color-mix(in srgb,var(--c,var(--c-noun)) 55%,transparent)}
+ul.tips{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
+ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
 .mist{display:grid;gap:8px}
-.mist div{display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mist div{display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--surface) 75%,var(--bg))}
 .w{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
-.r{color:var(--ok);font-weight:600}
-.btn{border:0;background:var(--fg);color:var(--bg);padding:11px 20px;border-radius:10px;font-weight:600}
-.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.btn[disabled]{opacity:.4;cursor:not-allowed}
+.r{color:var(--ok);font-weight:700}
+
+.btn{
+  border:0;background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 82%,var(--c-noun)));
+  color:var(--bg);padding:11px 20px;border-radius:12px;font-weight:600;
+  box-shadow:0 8px 18px -8px color-mix(in srgb,var(--fg) 45%,transparent)}
+.btn:hover:not([disabled]){transform:translateY(-1px);filter:brightness(1.06)}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover:not([disabled]){border-color:var(--fg);background:color-mix(in srgb,var(--fg) 4%,var(--surface))}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));box-shadow:none}
+.btn.danger:hover:not([disabled]){background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 45%,var(--bg));background:transparent;border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:500}
-.chip[aria-pressed="true"]{background:var(--c);color:var(--bg);border-color:var(--c)}
-.qtag{--c:var(--c-noun);align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--c);
-  background:color-mix(in srgb,var(--c) 14%,var(--surface));padding:3px 10px;border-radius:999px;font-family:var(--f-display)}
-.q{font-size:1.2rem;font-weight:600;line-height:1.5}
+.chip{
+  --c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--surface);
+  border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.chip[aria-pressed="true"]{background:var(--c);color:var(--bg);border-color:var(--c);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 60%,transparent)}
+
+.qtag{
+  --c:var(--c-noun);align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--c);
+  background:color-mix(in srgb,var(--c) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  padding:4px 12px;border-radius:999px;font-family:var(--f-display)}
+.q{font-size:1.22rem;font-weight:700;line-height:1.5}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 16px;font-size:1.02rem}
-.opt:hover:not([disabled]){border-color:var(--fg)}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
-.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
-.fb{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--muted) 10%,var(--surface));border:1px solid var(--line)}
+.opt{
+  text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 16px;
+  font-size:1.02rem;font-weight:500;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.opt:hover:not([disabled]){border-color:var(--c-noun);transform:translateX(3px);background:color-mix(in srgb,var(--c-noun) 5%,var(--surface))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface));font-weight:700}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--surface))}
+
+.fb{border-radius:14px;padding:13px 16px;background:color-mix(in srgb,var(--muted) 9%,var(--surface));border:1px solid var(--line)}
 .fb b.ok{color:var(--ok)} .fb b.no{color:var(--bad)}
-.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--fg);transition:width .3s ease}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;padding:1px}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c-noun),var(--c-conjunction),var(--c-adjective));transition:width .35s cubic-bezier(.22,1,.36,1)}
 .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;gap:8px}
-.big{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.res div{--c:var(--c-noun);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.big{
+  font-family:var(--f-display);font-size:3.2rem;font-weight:700;line-height:1.05;
+  background:linear-gradient(120deg,var(--fg),var(--c-noun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.res div{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:12px;padding:10px 13px;font-size:.9rem;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--c) 6%,var(--surface))}
 .res b{color:var(--c)}
-.sent{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:flex-start;font-size:1.3rem;line-height:1.3}
-.tokwrap{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.tok{--c:var(--fg);border:1.5px dashed var(--line);background:transparent;border-radius:8px;padding:4px 9px;font-family:var(--f-display);font-size:1.3rem}
-.tok.sel{border-style:solid;border-color:var(--fg);box-shadow:0 0 0 2px color-mix(in srgb,var(--fg) 25%,transparent)}
+
+.sent{display:flex;flex-wrap:wrap;gap:10px 5px;align-items:flex-start;font-size:1.3rem;line-height:1.3;padding:8px 0}
+.tokwrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tok{
+  --c:var(--fg);border:1.5px dashed var(--line);background:var(--surface);border-radius:10px;
+  padding:5px 10px;font-family:var(--f-display);font-size:1.3rem;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+.tok:hover:not([disabled]){border-color:var(--c-noun);transform:translateY(-2px)}
+.tok.sel{border-style:solid;border-color:var(--c-noun);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-noun) 25%,transparent)}
 .tok.as{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--c);font-weight:700}
-.tok.good{border-color:var(--ok)} .tok.bad{border-color:var(--bad)}
-.punct{padding:4px 0;font-family:var(--f-display);font-size:1.3rem}
-.lab{font-size:.72rem;font-weight:600;color:var(--c,var(--muted));min-height:1.1em;text-align:center}
+.tok.good{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 25%,transparent)}
+.tok.bad{border-color:var(--bad)}
+.punct{padding:5px 1px;font-family:var(--f-display);font-size:1.3rem;color:var(--muted)}
+.lab{font-size:.73rem;font-weight:700;color:var(--c,var(--muted));min-height:1.15em;text-align:center}
 .lab.x{color:var(--bad)}
-.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.pal button{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 45%,var(--bg));background:color-mix(in srgb,var(--c) 10%,var(--surface));
-  color:var(--c);border-radius:10px;padding:8px 6px;font-weight:600;font-size:.88rem;line-height:1.3}
-.pal button[disabled]{opacity:.4}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
+.pal button{
+  --c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 42%,var(--line));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--surface)),var(--surface));
+  color:var(--c);border-radius:12px;padding:9px 7px;font-weight:700;font-size:.88rem;line-height:1.3}
+.pal button:hover:not([disabled]){transform:translateY(-2px);background:color-mix(in srgb,var(--c) 20%,var(--surface))}
+.pal button[disabled]{opacity:.4;transform:none}
+
 .hint{color:var(--muted);font-size:.92rem}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.grid.w2{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.formula{display:block;font-family:var(--f-display);font-size:.95rem;font-weight:500;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:8px;padding:4px 8px;margin:4px 0;overflow-wrap:anywhere}
-.sig{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;background:var(--surface)}
+.grid.w2{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.formula{display:block;font-family:var(--f-display);font-size:.95rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:10px;padding:5px 9px;margin:4px 0;overflow-wrap:anywhere}
+.sig{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.88rem;font-weight:500;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.03)}
 .stack{display:flex;flex-direction:column;gap:16px}
 .ico{display:block;flex:none}
-.hrow{display:flex;align-items:center;gap:16px}
-.bigico{position:relative;width:72px;height:72px;flex:none;border-radius:20px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface))}
-.bigico::after{content:"";position:absolute;inset:0;border-radius:20px;border:2px solid var(--c);opacity:0}
+.hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bigico{
+  position:relative;width:74px;height:74px;flex:none;border-radius:22px;display:grid;place-items:center;
+  color:var(--c);background:linear-gradient(145deg,color-mix(in srgb,var(--c) 24%,var(--surface)),color-mix(in srgb,var(--c) 10%,var(--surface)));
+  box-shadow:0 12px 24px -10px color-mix(in srgb,var(--c) 45%,transparent)}
+.bigico::after{content:"";position:absolute;inset:0;border-radius:22px;border:2px solid var(--c);opacity:0}
 .bigico svg{width:38px;height:38px}
-.chipico{align-self:flex-start;margin-bottom:6px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
-.lvl{display:inline-block;margin-bottom:2px;font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
-.tl{width:100%;max-width:520px;height:auto;display:block}
-.tlt{fill:var(--muted);font:600 10px var(--f-display)}
-.tl .flow{stroke-dasharray:5 4}
+.chipico{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--c);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 22%,var(--surface)),color-mix(in srgb,var(--c) 9%,var(--surface)));
+  box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 40%,transparent)}
+.lvl{display:inline-block;margin-bottom:4px;font-family:var(--f-display);font-size:.73rem;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
 
-/* Story Scene Card */
-.scene-box{--c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c) 6%,var(--surface))}
-.scene-svg{width:100%;height:auto;display:block;max-height:220px}
-.scene-cap{padding:10px 14px;border-top:1px solid color-mix(in srgb,var(--c) 22%,var(--line));font-size:.92rem;display:flex;flex-direction:column;gap:2px}
-.scene-cap .en-s{font-family:var(--f-display);font-weight:700;color:var(--c);font-size:1rem}
-.scene-cap .th-s{color:var(--muted);font-size:.88rem}
+.tl{width:100%;max-width:540px;height:auto;display:block;border-radius:14px;background:color-mix(in srgb,var(--c) 5%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 20%,var(--line));padding:6px}
+.tlt{fill:var(--muted);font:700 10.5px var(--f-display);letter-spacing:.04em}
+.tl .flow{stroke-dasharray:6 5}
+
+/* Modern Story Scene Card */
+.scene-box{
+  --c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--surface)),var(--surface));box-shadow:var(--shadow)}
+.scene-svg{width:100%;height:auto;display:block;max-height:228px}
+.scene-cap{
+  padding:12px 16px;border-top:1px solid color-mix(in srgb,var(--c) 24%,var(--line));
+  background:color-mix(in srgb,var(--c) 5%,var(--surface));display:flex;flex-direction:column;gap:3px}
+.scene-cap .en-s{font-family:var(--f-display);font-weight:700;color:var(--fg);font-size:1.02rem}
+.scene-cap .th-s{color:var(--muted);font-size:.9rem}
 
 /* Quiz Effects & Fail Screen */
 #fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
-.fail-screen{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-radius:16px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:shake .45s ease}
-.fail-badge{width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad);display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;font-weight:700;border:2px solid var(--bad)}
-.fail-title{font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--bad);letter-spacing:.04em}
-.fail-ans{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;width:100%;max-width:520px;text-align:left}
-.celebrate-banner{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ok)}
+.fail-screen{
+  border:2px solid color-mix(in srgb,var(--bad) 75%,transparent);
+  background:radial-gradient(circle at top,color-mix(in srgb,var(--bad) 15%,var(--surface)),var(--surface) 75%);
+  border-radius:20px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;animation:shake .45s ease}
+.fail-badge{width:66px;height:66px;border-radius:50%;background:color-mix(in srgb,var(--bad) 18%,var(--surface));color:var(--bad);display:grid;place-items:center;font-family:var(--f-display);font-size:2rem;font-weight:700;border:2px solid var(--bad);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--bad) 45%,transparent)}
+.fail-title{font-family:var(--f-display);font-size:1.65rem;font-weight:700;color:var(--bad);letter-spacing:.05em}
+.fail-ans{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%;max-width:520px;text-align:left;box-shadow:var(--shadow)}
+.celebrate-banner{border:2px solid color-mix(in srgb,var(--ok) 70%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 16%,var(--surface)),var(--surface));border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ok)}
 
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.45);opacity:0}}
-@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
-@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
-@keyframes flow{to{stroke-dashoffset:-18}}
-@keyframes draw{0%{stroke-dashoffset:90}55%,100%{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.42);opacity:0}}
+@keyframes rise{from{opacity:.0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes wig{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-11deg) scale(1.08)}70%{transform:rotate(10deg) scale(1.08)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.42)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes draw{0%{stroke-dashoffset:100}55%,100%{stroke-dashoffset:0}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
 @media (prefers-reduced-motion:no-preference){
-  .card,.opt,.btn{transition:background .15s,border-color .15s}
-  .card,.hero{animation:rise .5s ease both;animation-delay:calc(var(--i,0)*45ms)}
-  .bigico svg{animation:bob 3s ease-in-out infinite}
+  .card,.opt,.btn,.tok,.pal button{transition:transform .2s cubic-bezier(.22,1,.36,1),background .18s,border-color .18s,box-shadow .2s,filter .18s}
+  .card,.hero,.panel{animation:rise .42s cubic-bezier(.22,1,.36,1) both}
+  .card{animation-delay:calc(var(--i,0)*35ms)}
+  .bigico svg{animation:bob 3.2s ease-in-out infinite}
   .bigico::after{animation:ring 2.4s ease-out infinite}
-  .card:hover .chipico svg{animation:wig .6s}
-  .fb{animation:rise .3s ease both}
+  .card:hover .chipico svg{animation:wig .55s ease}
+  .fb{animation:rise .28s ease both}
   .tl .dot{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
-  .tl .bar{stroke-dasharray:90;animation:draw 3s ease-in-out infinite}
+  .tl .bar{stroke-dasharray:100;animation:draw 3s ease-in-out infinite}
   .tl .flow{animation:flow 1s linear infinite}
+  .scene-svg .anim-float{transform-box:fill-box;transform-origin:center;animation:floatSlow 2.8s ease-in-out infinite}
+  .scene-svg .anim-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
 }
 </style>
 </head>
@@ -217,7 +328,6 @@ var SFX=(function(){
   function applause(duration){
     var c=getCtx(); if(!c) return;
     var dur=duration||1.35, t0=c.currentTime;
-    // Fanfare chime
     [523.25,659.25,783.99,1046.5].forEach(function(f,i){
       var o=c.createOscillator(), g=c.createGain();
       o.type="triangle";
@@ -227,7 +337,6 @@ var SFX=(function(){
       o.connect(g); g.connect(c.destination);
       o.start(t0+i*0.07); o.stop(t0+i*0.07+0.36);
     });
-    // Synthesized hand claps
     var bufSize=Math.floor(c.sampleRate*0.06);
     var noiseBuf=c.createBuffer(1,bufSize,c.sampleRate);
     var data=noiseBuf.getChannelData(0);
@@ -312,26 +421,28 @@ var FX=(function(){
   return {fireworks:fireworks};
 })();
 
-/* ================= STORY SCENE ILLUSTRATIONS ================= */
+/* ================= MODERN LIVELY STORY SCENE ILLUSTRATIONS ================= */
+var SCENE_BG='<defs><pattern id="gmGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--c)" stroke-opacity=".08" stroke-width="1"/></pattern><linearGradient id="gmGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--c)" stop-opacity=".20"/><stop offset="100%" stop-color="var(--c)" stop-opacity=".03"/></linearGradient></defs><rect width="560" height="172" fill="url(#gmGlow)"/><rect width="560" height="172" fill="url(#gmGrid)"/><circle cx="515" cy="28" r="36" fill="var(--c)" opacity=".08"/><circle cx="48" cy="150" r="28" fill="var(--c)" opacity=".07"/>';
+
 var SCENES={
   noun:{en:"The *dog* ran to the *park* with *Anna*.",th:"ฉากเล่าเรื่อง: สุนัข (นามทั่วไป) วิ่งไปสวนสาธารณะ กับแอนนา (ชื่อเฉพาะ)",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M0 135 Q180 120 360 135 T560 130 L560 170 L0 170 Z" fill="color-mix(in srgb,var(--c) 22%,transparent)"/><circle cx="470" cy="40" r="18" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M90 132 V82 M70 92 Q90 60 110 92 Z M65 108 Q90 76 115 108 Z" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="215" cy="78" r="11" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M215 89 V120 M200 100 L230 100 M215 120 L203 142 M215 120 L227 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="325" cy="118" rx="22" ry="12" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="350" cy="106" r="9" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M303 114 L292 104 M310 128 L306 142 M338 128 L342 142 M356 102 L362 96" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="215" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">Anna (Proper)</text><text x="328" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">dog (Common)</text><text x="90" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c)">park (Place)</text>'},
+    svg:SCENE_BG+'<path d="M0 136 Q180 121 360 136 T560 131 L560 172 L0 172 Z" fill="var(--c)" opacity=".18"/><g class="anim-float"><circle cx="482" cy="40" r="18" fill="var(--c)" fill-opacity=".16" stroke="var(--c)" stroke-width="2.5"/><circle cx="482" cy="40" r="24" fill="none" stroke="var(--c)" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 4"/></g><path d="M90 133 V82 M70 93 Q90 58 110 93 Z M64 110 Q90 74 116 110 Z" fill="var(--c)" fill-opacity=".14" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="215" cy="78" r="11" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M215 89 V120 M200 100 L230 100 M215 120 L203 142 M215 120 L227 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><g class="anim-float"><ellipse cx="326" cy="118" rx="22" ry="12" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="351" cy="106" r="9" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M304 114 L291 102 M311 128 L307 142 M339 128 L343 142 M357 102 L364 95" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><text x="215" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--c)">Anna (Proper)</text><text x="328" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--c)">dog (Common)</text><text x="90" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--c)">park (Place)</text>'},
   pronoun:{en:"Anna dropped her book. *She* picked *it* up *herself*.",th:"ฉากเล่าเรื่อง: แทนคำว่า Anna ด้วย She และแทน book ด้วย it เพื่อไม่พูดซ้ำ",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><circle cx="145" cy="62" r="14" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M145 76 V115 M125 92 L165 92 M145 115 L130 142 M145 115 L160 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M185 85 H255 M245 77 L257 85 L245 93" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="285" y="52" width="84" height="44" rx="10" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="327" y="79" text-anchor="middle" font-size="15" font-weight="700" fill="var(--c)">She</text><rect x="415" y="96" width="54" height="36" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><line x1="442" y1="96" x2="442" y2="132" stroke="var(--c)" stroke-width="2"/><text x="442" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">book → it</text>'},
+    svg:SCENE_BG+'<circle cx="135" cy="64" r="14" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M135 78 V116 M115 94 L155 94 M135 116 L120 142 M135 116 L150 142" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M175 86 H252 M242 78 L255 86 L242 94" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g class="anim-pulse"><rect x="278" y="54" width="90" height="44" rx="14" fill="var(--c)" fill-opacity=".18" stroke="var(--c)" stroke-width="2.5"/><text x="323" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">She</text></g><g class="anim-float"><rect x="415" y="96" width="56" height="36" rx="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><line x1="443" y1="96" x2="443" y2="132" stroke="var(--c)" stroke-width="2"/></g><text x="443" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">book → it</text>'},
   verb:{en:"Every morning she *runs*, *drinks* water, and *feels* happy.",th:"ฉากเล่าเรื่อง: กริยาบอกการกระทำ (runs) และกริยาเชื่อมบอกสภาพ (feels)",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="40" y1="138" x2="520" y2="138" stroke="var(--c)" stroke-width="2" stroke-dasharray="6 6"/><circle cx="165" cy="58" r="12" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M162 70 L152 102 M152 102 L130 128 M152 102 L178 124 M158 80 L182 88 M158 80 L136 92" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 78 H120 M75 94 H112 M88 110 H118" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="155" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Action: runs</text><circle cx="385" cy="78" r="24" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="377" cy="73" r="2.5" fill="var(--c)"/><circle cx="393" cy="73" r="2.5" fill="var(--c)"/><path d="M375 84 Q385 94 395 84" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="385" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Linking: feels happy</text>'},
+    svg:SCENE_BG+'<line x1="40" y1="138" x2="520" y2="138" stroke="var(--c)" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="7 6"/><g class="anim-float"><circle cx="165" cy="58" r="12" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M162 70 L152 102 M152 102 L130 128 M152 102 L178 124 M158 80 L182 88 M158 80 L136 92" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 78 H122 M72 94 H114 M86 110 H120" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><text x="155" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Action: runs</text><g class="anim-pulse"><circle cx="385" cy="78" r="25" fill="var(--c)" fill-opacity=".14" stroke="var(--c)" stroke-width="2.5"/><circle cx="377" cy="73" r="2.6" fill="var(--c)"/><circle cx="393" cy="73" r="2.6" fill="var(--c)"/><path d="M374 84 Q385 95 396 84" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><text x="385" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Linking: feels happy</text>'},
   adjective:{en:"A *small* car vs a *huge* truck on the same road.",th:"ฉากเล่าเรื่อง: คำคุณศัพท์ขยายคำนามให้เห็นภาพความต่างของขนาดและลักษณะ",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="30" y1="134" x2="530" y2="134" stroke="var(--c)" stroke-width="2.5"/><rect x="85" y="102" width="76" height="22" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M98 102 L108 88 H140 L150 102" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="104" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="144" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="123" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a small car</text><rect x="290" y="54" width="135" height="68" rx="6" fill="color-mix(in srgb,var(--c) 15%,transparent)" stroke="var(--c)" stroke-width="2.5"/><rect x="425" y="76" width="46" height="46" rx="6" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="322" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="398" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="450" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="380" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a huge truck</text>'},
+    svg:SCENE_BG+'<rect x="25" y="132" width="510" height="6" rx="3" fill="var(--c)" opacity=".22"/><rect x="85" y="102" width="76" height="22" rx="7" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M98 102 L108 88 H140 L150 102" fill="var(--c)" fill-opacity=".12" stroke="var(--c)" stroke-width="2.5"/><circle cx="104" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="144" cy="126" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="123" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a small car</text><rect x="290" y="52" width="135" height="70" rx="8" fill="var(--c)" fill-opacity=".16" stroke="var(--c)" stroke-width="2.5"/><rect x="425" y="76" width="46" height="46" rx="7" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="322" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="398" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle cx="450" cy="124" r="10" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="380" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">a huge truck</text>'},
   adverb:{en:"The turtle walks *slowly*, while the cheetah runs *quickly*.",th:"ฉากเล่าเรื่อง: กริยาวิเศษณ์ขยายกริยา บอกอาการว่าทำอย่างไร",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M95 112 A36 30 0 0 1 167 112 Z" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><circle cx="176" cy="108" r="8" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M105 112 V124 M125 112 V124 M145 112 V124 M160 112 V124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="135" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">walks slowly</text><path d="M310 75 H365 M295 92 H355 M315 109 H368" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M385 95 L445 85 L465 98 L442 108 L392 108 Z" fill="color-mix(in srgb,var(--c) 22%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M392 108 L374 126 M442 108 L464 124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="415" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">runs quickly</text>'},
+    svg:SCENE_BG+'<line x1="35" y1="130" x2="525" y2="130" stroke="var(--c)" stroke-opacity=".25" stroke-width="2"/><path d="M95 112 A36 30 0 0 1 167 112 Z" fill="var(--c)" fill-opacity=".18" stroke="var(--c)" stroke-width="2.5"/><circle cx="176" cy="108" r="8" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M105 112 V124 M125 112 V124 M145 112 V124 M160 112 V124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="135" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">walks slowly</text><g class="anim-float"><path d="M306 74 H366 M290 91 H356 M312 108 H368" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><path d="M385 95 L445 85 L465 98 L442 108 L392 108 Z" fill="var(--c)" fill-opacity=".22" stroke="var(--c)" stroke-width="2.5"/><path d="M392 108 L374 126 M442 108 L464 124" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><text x="415" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">runs quickly</text>'},
   preposition:{en:"The ball is *on* the box, *in* the box, and *under* the table.",th:"ฉากเล่าเรื่อง: คำบุพบทระบุตำแหน่งและทิศทางความสัมพันธ์กับวัตถุ",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><rect x="85" y="84" width="54" height="44" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="112" cy="70" r="12" fill="var(--c)"/><text x="112" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ON the box</text><rect x="253" y="84" width="54" height="44" fill="none" stroke="var(--c)" stroke-width="2.5"/><circle cx="280" cy="108" r="12" fill="var(--c)"/><text x="280" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">IN the box</text><path d="M412 84 H488 M422 84 V128 M478 84 V128" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><circle cx="450" cy="116" r="12" fill="var(--c)"/><text x="450" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">UNDER the table</text>'},
+    svg:SCENE_BG+'<rect x="85" y="84" width="54" height="44" rx="6" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><circle class="anim-float" cx="112" cy="68" r="12" fill="var(--c)"/><text x="112" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ON the box</text><rect x="253" y="84" width="54" height="44" rx="6" fill="var(--c)" fill-opacity=".12" stroke="var(--c)" stroke-width="2.5"/><circle class="anim-pulse" cx="280" cy="108" r="11" fill="var(--c)"/><text x="280" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">IN the box</text><path d="M412 84 H488 M422 84 V128 M478 84 V128" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="450" cy="116" r="12" fill="var(--c)"/><text x="450" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">UNDER the table</text>'},
   conjunction:{en:"It rained heavily, *but* we still had a picnic!",th:"ฉากเล่าเรื่อง: คำสันธานทำหน้าที่เป็นสะพานเชื่อมสองเหตุการณ์เข้าด้วยกัน",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><path d="M80 56 A18 14 0 0 1 112 48 A20 16 0 0 1 148 54 A15 13 0 0 1 162 76 H78 A14 12 0 0 1 80 56 Z" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M96 86 L90 104 M120 86 L114 104 M144 86 L138 104" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><path d="M210 92 Q280 55 350 92" fill="none" stroke="var(--c)" stroke-width="3"/><rect x="254" y="54" width="52" height="24" rx="12" fill="var(--c)"/><text x="280" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">BUT</text><path d="M400 84 A42 36 0 0 1 484 84 Z" fill="color-mix(in srgb,var(--c) 20%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M442 84 V128 Q442 136 432 136" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="280" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Clause 1 + Conjunction + Clause 2</text>'},
+    svg:SCENE_BG+'<g class="anim-float"><path d="M80 56 A18 14 0 0 1 112 48 A20 16 0 0 1 148 54 A15 13 0 0 1 162 76 H78 A14 12 0 0 1 80 56 Z" fill="var(--c)" fill-opacity=".15" stroke="var(--c)" stroke-width="2.5"/><path d="M96 86 L90 105 M120 86 L114 105 M144 86 L138 105" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><path d="M196 94 Q280 52 364 94" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="6 4"/><g class="anim-pulse"><rect x="250" y="54" width="60" height="26" rx="13" fill="var(--c)"/><text x="280" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--surface)">BUT</text></g><path d="M400 84 A42 36 0 0 1 484 84 Z" fill="var(--c)" fill-opacity=".22" stroke="var(--c)" stroke-width="2.5"/><path d="M442 84 V128 Q442 136 432 136" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><text x="280" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">Clause 1 + Conjunction + Clause 2</text>'},
   determiner:{en:"*A* cat sat on the fence, while *the* moon shone bright.",th:"ฉากเล่าเรื่อง: คำนำหน้านามระบุความเจาะจงและปริมาณของคำนาม",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><circle cx="145" cy="84" r="24" fill="none" stroke="var(--c)" stroke-width="2.5"/><path d="M128 66 L133 52 L143 62 M162 66 L157 52 L147 62" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><text x="145" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">A cat (ทั่วไป 1 ตัว)</text><path d="M415 54 A28 28 0 1 0 442 96 A22 22 0 1 1 415 54 Z" fill="color-mix(in srgb,var(--c) 25%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="420" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">THE moon (มีดวงเดียว เจาะจง)</text>'},
+    svg:SCENE_BG+'<g class="anim-float"><circle cx="145" cy="84" r="24" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M128 66 L133 51 L143 62 M162 66 L157 51 L147 62" fill="var(--c)" fill-opacity=".18" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/></g><text x="145" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">A cat (ทั่วไป 1 ตัว)</text><g class="anim-pulse"><circle cx="422" cy="76" r="28" fill="var(--c)" fill-opacity=".12"/><path d="M415 54 A28 28 0 1 0 442 96 A22 22 0 1 1 415 54 Z" fill="var(--c)" fill-opacity=".26" stroke="var(--c)" stroke-width="2.5"/></g><text x="422" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">THE moon (มีดวงเดียว เจาะจง)</text>'},
   interjection:{en:"*Ouch!* I stubbed my toe — *Hooray!* We found the band-aid!",th:"ฉากเล่าเรื่อง: คำอุทานเปล่งเสียงอารมณ์ทันทีโดยไม่ต้องมีโครงสร้างประโยคซับซ้อน",
-    svg:'<rect width="560" height="170" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><polygon points="145,28 160,52 190,46 176,72 202,88 174,100 184,126 156,114 145,140 134,114 106,126 116,100 88,88 114,72 100,46 130,52" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="145" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">OUCH!</text><path d="M350 48 H475 V106 H395 L370 128 V106 H350 Z" fill="color-mix(in srgb,var(--c) 18%,transparent)" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><text x="412" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">HOORAY!</text>'}
+    svg:SCENE_BG+'<g class="anim-pulse"><polygon points="145,26 160,51 190,45 176,72 202,88 174,100 184,127 156,115 145,141 134,115 106,127 116,100 88,88 114,72 100,45 130,51" fill="var(--c)" fill-opacity=".2" stroke="var(--c)" stroke-width="2.5"/><text x="145" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">OUCH!</text></g><g class="anim-float"><path d="M350 48 H478 V106 H395 L368 130 V106 H350 Z" fill="var(--c)" fill-opacity=".18" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><text x="414" y="83" text-anchor="middle" font-size="16" font-weight="700" fill="var(--c)">HOORAY!</text></g>'}
 };
 
 function getScene(item,mode){
@@ -343,19 +454,18 @@ function getScene(item,mode){
     return {
       en:item.ex[0],
       th:"ฉากเล่าเรื่อง: ตำแหน่งเหตุการณ์บนเส้นเวลาของ "+item.en+" ("+item.th+")",
-      svg:'<rect width="560" height="165" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><line x1="50" y1="112" x2="510" y2="112" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><line x1="280" y1="30" x2="280" y2="124" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="'+actorX+'" cy="56" r="12" fill="color-mix(in srgb,var(--c) 22%,transparent)" stroke="var(--c)" stroke-width="2.5"/><path d="M'+actorX+' 68 V96 M'+(actorX-14)+' 80 H'+(actorX+14)+' M'+actorX+' 96 L'+(actorX-10)+' 112 M'+actorX+' 96 L'+(actorX+10)+' 112" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+actorX+'" cy="112" r="7" fill="var(--c)"/><text x="130" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">PAST</text><text x="280" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">NOW</text><text x="430" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">FUTURE</text><text x="280" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">'+label+'</text>'
+      svg:SCENE_BG+'<line x1="50" y1="112" x2="510" y2="112" stroke="var(--c)" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/><line x1="280" y1="26" x2="280" y2="124" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/><g class="anim-float"><circle cx="'+actorX+'" cy="55" r="13" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><path d="M'+actorX+' 68 V96 M'+(actorX-15)+' 80 H'+(actorX+15)+' M'+actorX+' 96 L'+(actorX-10)+' 112 M'+actorX+' 96 L'+(actorX+10)+' 112" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round"/></g><circle class="anim-pulse" cx="'+actorX+'" cy="112" r="8" fill="var(--c)"/><text x="130" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">PAST</text><text x="280" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">NOW</text><text x="430" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">FUTURE</text><text x="280" y="157" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--c)">'+label+'</text>'
     };
   }
-  // Advanced Grammar Story Scene
   return {
     en:item.pts[0][2],
     th:"ฉากเล่าเรื่องระดับ "+LV[item.lvl].b+": โครงสร้าง "+item.en+" ("+item.th+")",
-    svg:'<rect width="560" height="165" fill="color-mix(in srgb,var(--c) 8%,transparent)"/><rect x="55" y="42" width="185" height="68" rx="12" fill="color-mix(in srgb,var(--c) 15%,transparent)" stroke="var(--c)" stroke-width="2.5"/><text x="147" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">โครงสร้างหลัก</text><text x="147" y="92" text-anchor="middle" font-size="11" fill="var(--fg)">'+esc(item.pts[0][0])+'</text><path d="M252 76 H308 M298 68 L310 76 L298 84" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="320" y="42" width="185" height="68" rx="12" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="412" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ระดับ '+LV[item.lvl].b+'</text><text x="412" y="92" text-anchor="middle" font-size="11" fill="var(--muted)">'+esc(item.th)+'</text><text x="280" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">'+esc(item.pts[0][1])+'</text>'
+    svg:SCENE_BG+'<rect x="48" y="40" width="194" height="72" rx="15" fill="var(--surface)" stroke="var(--c)" stroke-width="2.5"/><text x="145" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">โครงสร้างหลัก</text><text x="145" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fg)">'+esc(item.pts[0][0])+'</text><path class="anim-float" d="M254 76 H306 M296 68 L308 76 L296 84" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="318" y="40" width="194" height="72" rx="15" fill="var(--c)" fill-opacity=".14" stroke="var(--c)" stroke-width="2.5"/><text x="415" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">ระดับ '+LV[item.lvl].b+'</text><text x="415" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--fg)">'+esc(item.th)+'</text><text x="280" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c)">'+esc(item.pts[0][1])+'</text>'
   };
 }
 
 function renderScene(sc,styleCv){
-  return '<div class="sec"><h3>ฉากเล่าเรื่อง · Story Scene</h3><div class="scene-box" style="'+styleCv+'"><svg class="scene-svg" viewBox="0 0 560 168" role="img" aria-label="'+esc(sc.th)+'">'+sc.svg+'</svg><div class="scene-cap"><span class="en-s">'+fmt(sc.en)+'</span><span class="th-s">'+esc(sc.th)+'</span></div></div></div>';
+  return '<div class="sec"><h3>ฉากเล่าเรื่อง · Story Scene</h3><div class="scene-box" style="'+styleCv+'"><svg class="scene-svg" viewBox="0 0 560 172" role="img" aria-label="'+esc(sc.th)+'">'+sc.svg+'</svg><div class="scene-cap"><span class="en-s">'+fmt(sc.en)+'</span><span class="th-s">'+esc(sc.th)+'</span></div></div></div>';
 }
 
 /* ================= GRAMMAR DATA ================= */
@@ -460,52 +570,98 @@ var T=[
 ];
 var TM={}; T.forEach(function(t){TM[t.id]=t});
 
+/* ================= EXPANDED QUESTIONS (2x EVERY SECTION) ================= */
 var Q={
 noun:[
  {q:"คำไหนเป็นคำนามในประโยค: She felt great happiness.",o:["She","felt","great","happiness"],a:3,e:"happiness เป็นนามธรรม ส่วน great เป็นคุณศัพท์ขยาย happiness"},
  {q:"ข้อใดเป็นนามนับไม่ได้ (uncountable)?",o:["advice","idea","chair","student"],a:0,e:"advice นับไม่ได้ ใช้ some advice หรือ a piece of advice"},
  {q:"เลือกประโยคที่ถูก: I need some ____.",o:["informations","information","an information"],a:1,e:"information เป็นนามนับไม่ได้ จึงไม่เติม s และไม่ใช้ an"},
- {q:"ข้อใดเขียนชื่อเฉพาะ (proper noun) ถูกต้อง?",o:["I live in bangkok.","I live in Bangkok.","I live in BangKok."],a:1,e:"ชื่อเฉพาะต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่"}],
+ {q:"ข้อใดเขียนชื่อเฉพาะ (proper noun) ถูกต้อง?",o:["I live in bangkok.","I live in Bangkok.","I live in BangKok."],a:1,e:"ชื่อเฉพาะต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่"},
+ {q:"คำว่า 'team' ใน 'The team is ready.' เป็นนามชนิดใด?",o:["Collective noun","Proper noun","Abstract noun"],a:0,e:"team เป็นนามกลุ่ม (Collective noun) หมายถึงกลุ่มคนรวมกัน"},
+ {q:"ข้อใดเป็นคำนามทั้งหมด?",o:["freedom, furniture, teacher","quickly, happiness, book","beautiful, water, park"],a:0,e:"freedom (นามธรรม), furniture (นับไม่ได้), teacher (คน) ล้วนเป็นคำนาม"},
+ {q:"เลือกประโยคที่ถูกต้อง:",o:["We bought three new furnitures.","We bought three pieces of new furniture.","We bought a new furniture."],a:1,e:"furniture เป็นนามนับไม่ได้ ต้องใช้ a piece of / pieces of"},
+ {q:"คำลงท้ายในข้อใดมักแสดงว่าเป็นคำนาม?",o:["-ness, -tion, -ment","-ly, -fully","-ous, -ful"],a:0,e:"คำลงท้าย -ness, -tion, -ment เช่น kindness, action, development เป็นคำนาม"}
+],
 pronoun:[
  {q:"___ and I went to the market. (ผู้หญิงคนหนึ่ง)",o:["Her","She","Hers"],a:1,e:"ทำหน้าที่เป็นประธาน ต้องใช้ subject pronoun คือ She"},
  {q:"This book is not yours. It is ____.",o:["my","mine","me"],a:1,e:"mine เป็น possessive pronoun ไม่ต้องมีนามตามหลัง"},
  {q:"He hurt ____ while cooking.",o:["him","his","himself"],a:2,e:"ผู้กระทำกับผู้ถูกกระทำเป็นคนเดียวกัน ใช้ reflexive pronoun"},
- {q:"The girl ____ lives next door is a doctor.",o:["who","which","what"],a:0,e:"who ใช้ขยายคน ส่วน which ใช้กับสิ่งของ"}],
+ {q:"The girl ____ lives next door is a doctor.",o:["who","which","what"],a:0,e:"who ใช้ขยายคน ส่วน which ใช้กับสิ่งของ"},
+ {q:"Between you and ____, this plan won't work.",o:["I","me","mine"],a:1,e:"หลังบุพบท (between) ต้องใช้ object pronoun คือ me"},
+ {q:"____ left their umbrella on the desk.",o:["Someone","Anyone","Those"],a:0,e:"ประโยคบอกเล่าไม่เจาะจงตัวบุคคล ใช้ Someone"},
+ {q:"Look at ____ shoes over there! They are huge.",o:["this","that","those"],a:2,e:"shoes เป็นพหูพจน์และอยู่ไกล (over there) ใช้ those"},
+ {q:"The cat cleaned ____ after eating.",o:["it","its","itself"],a:2,e:"ประธานกับกรรมคือแมวตัวเดียวกัน ใช้ reflexive pronoun คือ itself"}
+],
 verb:[
  {q:"ข้อใดเป็น linking verb?",o:["run","seem","eat","write"],a:1,e:"seem เชื่อมประธานกับคำบอกสภาพ เช่น She seems happy."},
  {q:"She ____ to school every day.",o:["go","goes","going"],a:1,e:"ประธานเอกพจน์ที่ 3 ใน Present Simple เติม -es: goes"},
  {q:"I have ____ my homework.",o:["did","do","done"],a:2,e:"have + past participle (V3) ของ do คือ done"},
- {q:"ข้อใดผิดไวยากรณ์?",o:["I know the answer.","I am knowing the answer.","She loves music."],a:1,e:"know เป็นกริยาแสดงสภาวะ ไม่ใช้รูป continuous"}],
+ {q:"ข้อใดผิดไวยากรณ์?",o:["I know the answer.","I am knowing the answer.","She loves music."],a:1,e:"know เป็นกริยาแสดงสภาวะ ไม่ใช้รูป continuous"},
+ {q:"You ____ wear a seatbelt while driving. It's the law.",o:["must","can","might"],a:0,e:"must เป็น modal verb แสดงความจำเป็นหรือกฎบังคับ"},
+ {q:"The flowers ____ wonderful.",o:["smell","smells","are smelling"],a:0,e:"flowers เป็นพหูพจน์ และ smell เป็น linking verb บอกสภาพ"},
+ {q:"____ she finished her lunch yet?",o:["Does","Has","Is"],a:1,e:"finished เป็น V3 ใน Present Perfect ประธาน she ใช้ Has"},
+ {q:"กริยาในข้อใดอยู่ในรูป Past Participle (V3) ทั้งหมด?",o:["written, spoken, taken","wrote, spoke, took","writing, speaking, taking"],a:0,e:"written, spoken, taken เป็นกริยาช่อง 3 (V3)"}
+],
 adjective:[
  {q:"คำไหนเป็นคุณศัพท์: The soup tastes delicious.",o:["soup","tastes","delicious"],a:2,e:"delicious ขยาย soup และอยู่หลังกริยาเชื่อม tastes"},
  {q:"The movie was so ____ that I fell asleep.",o:["bored","boring","bore"],a:1,e:"-ing บอกสิ่งที่ทำให้รู้สึก ส่วน -ed บอกความรู้สึกของคน"},
  {q:"เรียงลำดับคุณศัพท์ให้ถูก: a ____ table",o:["wooden round big","big round wooden","round big wooden"],a:1,e:"ลำดับ: ขนาด (big) → รูปร่าง (round) → วัสดุ (wooden)"},
- {q:"Bangkok is ____ than Chiang Mai.",o:["more big","bigger","biggest"],a:1,e:"คำ 1 พยางค์เติม -er เมื่อเปรียบเทียบสองสิ่ง"}],
+ {q:"Bangkok is ____ than Chiang Mai.",o:["more big","bigger","biggest"],a:1,e:"คำ 1 พยางค์เติม -er เมื่อเปรียบเทียบสองสิ่ง"},
+ {q:"This is the ____ book I have ever read.",o:["more interesting","most interesting","interestinger"],a:1,e:"การเปรียบเทียบขั้นสูงสุดของคำหลายพยางค์ใช้ the most"},
+ {q:"I felt very ____ after hearing the good news.",o:["excited","exciting","excite"],a:0,e:"บอกความรู้สึกของคน (I) ใช้คุณศัพท์ลงท้ายด้วย -ed"},
+ {q:"เลือกประโยคที่ถูกต้อง:",o:["She has two reds bags.","She has two red bags.","She has red two bags."],a:1,e:"คำคุณศัพท์ในภาษาอังกฤษไม่เติม -s ตามคำนามพหูพจน์"},
+ {q:"Math is ____ difficult than I thought.",o:["much more","many more","most"],a:0,e:"ใช้ much ขยายขั้นกว่า (more difficult) เพื่อเน้นว่ามากกว่ามาก"}
+],
 adverb:[
  {q:"He drives ____.",o:["careful","carefully","care"],a:1,e:"ต้องใช้ adverb ขยายกริยา drives คือ carefully"},
  {q:"She plays the piano ____. (เก่ง)",o:["good","well","goodly"],a:1,e:"good เป็น adjective ส่วน well เป็น adverb ของ good"},
  {q:"เลือกประโยคที่ตำแหน่งคำถูก",o:["She always is happy.","She is always happy.","Always she is happy."],a:1,e:"Frequency adverb อยู่หลัง be และหน้ากริยาหลัก"},
- {q:"คำไหนเป็น adverb: The very tall man waited.",o:["very","tall","man"],a:0,e:"very ขยายคุณศัพท์ tall บอกระดับ"}],
+ {q:"คำไหนเป็น adverb: The very tall man waited.",o:["very","tall","man"],a:0,e:"very ขยายคุณศัพท์ tall บอกระดับ"},
+ {q:"He studied ____ for the exam, so he passed.",o:["hard","hardly","harder"],a:0,e:"hard แปลว่า หนัก/ขยัน ส่วน hardly แปลว่า แทบจะไม่"},
+ {q:"____, nobody was injured in the accident.",o:["Fortunate","Fortunately","Fortune"],a:1,e:"Sentence adverb ขยายทั้งประโยค ใช้ Fortunately"},
+ {q:"She ____ arrives on time; she is never late.",o:["usually","rarely","seldom"],a:0,e:"บริบทบอกว่าไม่เคยสาย จึงตรงกับ usually (สม่ำเสมอ)"},
+ {q:"The train arrived ____ than expected.",o:["earlier","more early","early"],a:0,e:"ขั้นกว่าของ adverb 'early' คือ earlier"}
+],
 preposition:[
  {q:"The meeting is ____ Monday.",o:["in","on","at"],a:1,e:"ใช้ on กับวันในสัปดาห์และวันที่"},
  {q:"I wake up ____ 6 a.m.",o:["in","on","at"],a:2,e:"ใช้ at กับจุดเวลาที่เจาะจง"},
  {q:"She is good ____ math.",o:["at","in","on"],a:0,e:"good at เป็นคำที่ต้องจำเป็นชุด"},
- {q:"He walked ____ the tunnel.",o:["through","between","among"],a:0,e:"through ใช้กับการเคลื่อนผ่านพื้นที่ที่ล้อมอยู่"}],
+ {q:"He walked ____ the tunnel.",o:["through","between","among"],a:0,e:"through ใช้กับการเคลื่อนผ่านพื้นที่ที่ล้อมอยู่"},
+ {q:"My birthday is ____ October.",o:["in","on","at"],a:0,e:"ใช้ in กับเดือน ปี และฤดูกาล"},
+ {q:"Success depends ____ hard work.",o:["on","in","at"],a:0,e:"depend on เป็นคู่คำบุพบทที่ต้องใช้ร่วมกันเสมอ"},
+ {q:"The keys are ____ the table.",o:["on","in","at"],a:0,e:"วางอยู่บนพื้นผิว ใช้ on"},
+ {q:"She jumped ____ the swimming pool.",o:["into","on","at"],a:0,e:"into แสดงการเคลื่อนที่จากข้างนอกเข้าไปข้างใน"}
+],
 conjunction:[
  {q:"I was tired, ____ I kept working.",o:["so","but","because"],a:1,e:"เนื้อหาขัดแย้งกัน ใช้ but"},
  {q:"____ it rained, we stayed home.",o:["Because","Although","So"],a:0,e:"ฝนตกเป็นเหตุผล ใช้ Because ขึ้นต้นประโยคย่อย"},
  {q:"ข้อใดผิดไวยากรณ์?",o:["Although it was cold, we went out.","Although it was cold, but we went out.","It was cold, but we went out."],a:1,e:"Although กับ but ซ้ำซ้อนกัน ใช้อย่างใดอย่างหนึ่ง"},
- {q:"Neither Tom ____ Anna came.",o:["or","nor","and"],a:1,e:"neither ต้องคู่กับ nor"}],
+ {q:"Neither Tom ____ Anna came.",o:["or","nor","and"],a:1,e:"neither ต้องคู่กับ nor"},
+ {q:"It was raining heavily, ____ we took a taxi.",o:["so","but","although"],a:0,e:"บอกผลลัพธ์จากเหตุการณ์ข้างหน้า ใช้ so"},
+ {q:"Both my brother ____ my sister can swim.",o:["and","or","nor"],a:0,e:"both ต้องใช้คู่กับ and เสมอ"},
+ {q:"You will miss the bus ____ you hurry.",o:["unless","if","because"],a:0,e:"unless แปลว่า ถ้าไม่ (if ... not)"},
+ {q:"I listened to music ____ I was studying.",o:["while","during","for"],a:0,e:"while ตามด้วยประโยค (S + V) ส่วน during ตามด้วยคำนาม"}
+],
 determiner:[
  {q:"She is ____ honest woman.",o:["a","an","the"],a:1,e:"honest ขึ้นต้นด้วยเสียงสระ (h ไม่ออกเสียง) จึงใช้ an"},
  {q:"How ____ water do you drink?",o:["many","much","few"],a:1,e:"water นับไม่ได้ ใช้ much"},
  {q:"I have ____ friends in this city. (แทบไม่มีเลย)",o:["a few","few","little"],a:1,e:"few = น้อยมากจนแทบไม่มี ส่วน a few = มีสองสามคน"},
- {q:"____ sun rises in the east.",o:["A","The","An"],a:1,e:"ดวงอาทิตย์มีดวงเดียว เจาะจงชัดเจน ใช้ the"}],
+ {q:"____ sun rises in the east.",o:["A","The","An"],a:1,e:"ดวงอาทิตย์มีดวงเดียว เจาะจงชัดเจน ใช้ the"},
+ {q:"He studies at ____ university in London.",o:["a","an","the"],a:0,e:"university ขึ้นต้นด้วยเสียงพยัญชนะ /j/ (ยู) จึงใช้ a"},
+ {q:"Do you have ____ questions about the lesson?",o:["any","much","a little"],a:0,e:"ในประโยคคำถามกับนามพหูพจน์ ใช้ any"},
+ {q:"____ student in the class passed the test.",o:["Every","All","Many"],a:0,e:"student เป็นเอกพจน์ จึงใช้ Every (ทุก ๆ คน)"},
+ {q:"We still have ____ time left, so don't rush.",o:["a little","little","a few"],a:0,e:"time นับไม่ได้ และความหมายเชิงบวก (พอมีอยู่บ้าง) ใช้ a little"}
+],
 interjection:[
  {q:"____! That hurts!",o:["Ouch","Hooray","Yum"],a:0,e:"Ouch ใช้เมื่อเจ็บ"},
  {q:"ข้อใดเป็นคำอุทาน?",o:["Quickly","Wow","Beautiful"],a:1,e:"Wow แสดงความทึ่ง ยืนเดี่ยวได้"},
  {q:"คุณดีใจมากที่ทีมชนะ จะพูดว่า",o:["Hooray!","Ouch!","Oops!"],a:0,e:"Hooray ใช้แสดงความยินดี"},
- {q:"คุณทำแก้วหล่น จะพูดว่า",o:["Yay!","Oops!","Wow!"],a:1,e:"Oops ใช้เมื่อพลาดเล็กน้อย"}]
+ {q:"คุณทำแก้วหล่น จะพูดว่า",o:["Yay!","Oops!","Wow!"],a:1,e:"Oops ใช้เมื่อพลาดเล็กน้อย"},
+ {q:"____! Look at that shooting star!",o:["Whoa","Ugh","Oops"],a:0,e:"Whoa ใช้แสดงความตื่นตาตื่นใจหรือทึ่ง"},
+ {q:"____, let me think about it for a second.",o:["Hmm","Ouch","Hooray"],a:0,e:"Hmm ใช้เมื่อกำลังครุ่นคิดหรือลังเล"},
+ {q:"____! This cake tastes amazing!",o:["Yum","Ugh","Ouch"],a:0,e:"Yum ใช้เมื่ออาหารอร่อย"},
+ {q:"____! I forgot to bring my wallet.",o:["Oh no","Yay","Hooray"],a:0,e:"Oh no ใช้เมื่อตกใจหรือนึกได้ว่าเกิดเรื่องไม่ดี"}
+]
 };
 
 var S=[
@@ -581,6 +737,7 @@ tn("fut-perf-cont","tfuture","Future Perfect Continuous","อนาคตสม�
  ["By June I will have work here for five years.","By June I will have been working here for five years."],"เป็น tense ที่พบน้อยที่สุด มักพบในงานเขียนและข้อสอบ")
 ];
 TM.tpresent={en:"Present",th:"ปัจจุบัน"};TM.tpast={en:"Past",th:"อดีต"};TM.tfuture={en:"Future",th:"อนาคต"};
+
 Q.tpresent=[
  {q:"She ____ coffee every morning.",o:["drink","drinks","is drinking"],a:1,e:"กิจวัตรใช้ Present Simple และประธาน she ต้องเติม -s"},
  {q:"Water ____ at 100°C.",o:["boils","is boiling","has boiled"],a:0,e:"ข้อเท็จจริงทางวิทยาศาสตร์ใช้ Present Simple"},
@@ -593,7 +750,21 @@ Q.tpresent=[
  {q:"ข้อใดผิดไวยากรณ์?",o:["I have seen him yesterday.","I saw him yesterday.","I have seen him before."],a:0,e:"yesterday เป็นเวลาที่ระบุชัดในอดีต ต้องใช้ Past Simple"},
  {q:"They ____ for two hours.",o:["wait","have been waiting","are waited"],a:1,e:"for two hours เน้นระยะเวลา ใช้ Present Perfect Continuous"},
  {q:"Her eyes are red. She ____.",o:["cries","has been crying","cried"],a:1,e:"เห็นผลตอนนี้จากการกระทำที่เพิ่งทำต่อเนื่อง ใช้ have/has been + V-ing"},
- {q:"I have been ____ all day, so I am tired.",o:["work","working","worked"],a:1,e:"have been ตามด้วย V-ing"}];
+ {q:"I have been ____ all day, so I am tired.",o:["work","working","worked"],a:1,e:"have been ตามด้วย V-ing"},
+ {q:"The train to Khon Kaen ____ at 7:30 a.m. every day.",o:["leaves","is leaving","has left"],a:0,e:"ตารางเวลาที่แน่นอน (timetable) ใช้ Present Simple"},
+ {q:"My brother ____ in Bangkok this month for a training course.",o:["stays","is staying","has stayed"],a:1,e:"เหตุการณ์ชั่วคราวในช่วงนี้ (this month) ใช้ Present Continuous"},
+ {q:"Have you ____ been to Japan?",o:["ever","yesterday","ago"],a:0,e:"ever ใช้ถามประสบการณ์ในชีวิตใน Present Perfect"},
+ {q:"We have known each other ____ ten years.",o:["for","since","during"],a:0,e:"for + ช่วงระยะเวลา (ten years)"},
+ {q:"He ____ three cups of coffee so far today.",o:["drinks","has drunk","is drinking"],a:1,e:"so far และจำนวนครั้งที่ทำเสร็จแล้วใช้ Present Perfect"},
+ {q:"Listen! Someone ____ at the door.",o:["knocks","is knocking","has knocked"],a:1,e:"Listen! บอกว่ากำลังเกิดขึ้นขณะพูด ใช้ Present Continuous"},
+ {q:"She ____ not eat meat because she is vegetarian.",o:["do","does","is"],a:1,e:"นิสัย/ข้อเท็จจริงของประธานเอกพจน์ she ใช้ does not"},
+ {q:"How long ____ you been learning English?",o:["have","are","do"],a:0,e:"How long + have/has + S + been + V-ing"},
+ {q:"I haven't finished reading the report ____.",o:["yet","already","just"],a:0,e:"yet ใช้ท้ายประโยคปฏิเสธและคำถามใน Present Perfect"},
+ {q:"The earth ____ around the sun.",o:["goes","is going","has gone"],a:0,e:"ความจริงทางธรรมชาติใช้ Present Simple"},
+ {q:"Why are your hands dirty? — I ____ in the garden.",o:["worked","have been working","work"],a:1,e:"เพิ่งหยุดทำและยังเห็นร่องรอยผลลัพธ์ในปัจจุบัน ใช้ Present Perfect Continuous"},
+ {q:"They ____ to Paris next week; they already have the tickets.",o:["fly","are flying","flew"],a:1,e:"แผนการในอนาคตอันใกล้ที่เตรียมการไว้เรียบร้อยแล้วใช้ Present Continuous"}
+];
+
 Q.tpast=[
  {q:"I ____ to Phuket last year.",o:["go","went","have gone"],a:1,e:"last year ระบุเวลาในอดีต ใช้ Past Simple"},
  {q:"She did not ____ the news.",o:["watched","watch","watches"],a:1,e:"หลัง did not ใช้ V1"},
@@ -606,7 +777,21 @@ Q.tpast=[
  {q:"By the time we got there, the film ____.",o:["already started","had already started","has already started"],a:1,e:"by the time + Past Simple คู่กับ Past Perfect"},
  {q:"He was tired because he ____ all day.",o:["worked","had been working","has worked"],a:1,e:"ทำต่อเนื่องก่อนเหตุการณ์ในอดีต ใช้ had been + V-ing"},
  {q:"I ____ for an hour when she arrived.",o:["waited","had been waiting","was wait"],a:1,e:"เน้นระยะเวลาที่รอก่อนเธอมาถึง ใช้ Past Perfect Continuous"},
- {q:"ประโยคไหนใช้ Past Perfect Continuous ถูกต้อง?",o:["She had been running before it rained.","She has been running before it rained.","She is running before it rained."],a:0,e:"เล่าเรื่องในอดีตต้องใช้ had been + V-ing"}];
+ {q:"ประโยคไหนใช้ Past Perfect Continuous ถูกต้อง?",o:["She had been running before it rained.","She has been running before it rained.","She is running before it rained."],a:0,e:"เล่าเรื่องในอดีตต้องใช้ had been + V-ing"},
+ {q:"We ____ a great time at the party two days ago.",o:["have","had","were having"],a:1,e:"two days ago ระบุเวลาชัดเจนในอดีต ใช้ Past Simple (had)"},
+ {q:"What ____ you doing when the power went out?",o:["was","were","did"],a:1,e:"ประธาน you ใน Past Continuous ใช้ were"},
+ {q:"She couldn't enter the house because she ____ her keys.",o:["lost","had lost","loses"],a:1,e:"ทำกุญแจหายเกิดก่อนเข้าบ้านไม่ได้ ใช้ Past Perfect"},
+ {q:"As I ____ down the street, I saw an old friend.",o:["walked","was walking","had walked"],a:1,e:"ฉากที่กำลังดำเนินอยู่แล้วเจอเหตุการณ์แทรก ใช้ Past Continuous"},
+ {q:"They ____ in that house for ten years before they moved.",o:["had been living","have been living","live"],a:0,e:"ทำต่อเนื่องในอดีตจนถึงจุดที่ย้ายบ้าน ใช้ Past Perfect Continuous"},
+ {q:"Did he ____ his homework last night?",o:["finish","finished","finishes"],a:0,e:"หลัง Did ประธานตามด้วยกริยาช่อง 1 (finish)"},
+ {q:"The ground was wet because it ____ all night.",o:["had been raining","has been raining","rains"],a:0,e:"อธิบายสาเหตุของสภาพในอดีต (was wet) ใช้ had been raining"},
+ {q:"After they ____ dinner, they went for a walk.",o:["had eaten","eat","are eating"],a:0,e:"กินเสร็จก่อนแล้วค่อยออกไปเดิน เหตุการณ์แรกใช้ Past Perfect"},
+ {q:"When I was a child, I ____ cartoons every Saturday.",o:["watched","was watching","have watched"],a:0,e:"นิสัยในอดีตที่จบไปแล้วใช้ Past Simple"},
+ {q:"While the teacher was explaining, some students ____.",o:["talked","were talking","had talked"],a:1,e:"สองเหตุการณ์กำลังดำเนินไปพร้อมกันในอดีต ใช้ Past Continuous ทั้งคู่"},
+ {q:"I ____ never seen snow before I visited Japan.",o:["had","have","was"],a:0,e:"ประสบการณ์ก่อนจุดหนึ่งในอดีต ใช้ had + V3"},
+ {q:"He ____ his leg while he was playing football.",o:["broke","was breaking","had broken"],a:0,e:"เหตุการณ์สั้นที่เข้ามาแทรกขณะกำลังเล่นฟุตบอล ใช้ Past Simple"}
+];
+
 Q.tfuture=[
  {q:"I think it ____ rain tomorrow.",o:["will","has","was"],a:0,e:"คำทำนายใช้ will + V1"},
  {q:"I am thirsty. I ____ get some water.",o:["will","have","did"],a:0,e:"ตัดสินใจทันทีขณะพูด ใช้ will"},
@@ -619,7 +804,20 @@ Q.tfuture=[
  {q:"By the time you arrive, we ____.",o:["will leave","will have left","left"],a:1,e:"เราจะออกไปแล้วก่อนที่คุณมาถึง ใช้ will have + V3"},
  {q:"By June, I ____ here for five years.",o:["will work","will have been working","will be work"],a:1,e:"เน้นระยะเวลาสะสม ใช้ will have been + V-ing"},
  {q:"By 6 pm, she ____ for four hours.",o:["will have been driving","will drive","drives"],a:0,e:"by + เวลา และ for + ระยะเวลา คู่กับ Future Perfect Continuous"},
- {q:"ประโยคไหนถูกต้อง?",o:["He will have been waiting for an hour by then.","He will have waiting for an hour by then.","He will been waiting for an hour by then."],a:0,e:"โครงสร้างคือ will have been + V-ing"}];
+ {q:"ประโยคไหนถูกต้อง?",o:["He will have been waiting for an hour by then.","He will have waiting for an hour by then.","He will been waiting for an hour by then."],a:0,e:"โครงสร้างคือ will have been + V-ing"},
+ {q:"The phone is ringing. — I ____ answer it!",o:["will","will be","will have"],a:0,e:"ตัดสินใจทันทีที่เสียงโทรศัพท์ดัง ใช้ will + V1"},
+ {q:"At 10 a.m. tomorrow, she ____ a presentation.",o:["will give","will be giving","gives"],a:1,e:"ระบุเวลาเฉพาะเจาะจงในอนาคตว่ากำลังทำอยู่ ใช้ Future Continuous"},
+ {q:"We ____ finished decorating the room before the guests arrive.",o:["will have","will be","have"],a:0,e:"เสร็จก่อนอีกเหตุการณ์ในอนาคต ใช้ will have + V3"},
+ {q:"____ you help me carry these heavy boxes?",o:["Will","Are","Have"],a:0,e:"การขอร้องหรือขอความช่วยเหลืออย่างสุภาพใช้ Will you...?"},
+ {q:"Next month, they ____ married for 25 years.",o:["will have been","will be","are"],a:0,e:"ครบระยะเวลา 25 ปีในจุดเวลาอนาคต ใช้ Future Perfect"},
+ {q:"Don't worry, I ____ tell anyone your secret.",o:["won't","will","am not"],a:0,e:"คำสัญญาว่าจะไม่ทำ ใช้ will not (won't)"},
+ {q:"By the end of this year, he ____ English for six years.",o:["will have been studying","will study","is studying"],a:0,e:"เน้นความต่อเนื่องและระยะเวลาสะสมถึงจุดหนึ่งในอนาคต"},
+ {q:"This time next week, we ____ across the Pacific Ocean.",o:["will be flying","will fly","flew"],a:0,e:"This time next week บอกสภาพที่กำลังดำเนินอยู่ในอนาคต"},
+ {q:"She probably ____ come to the party tonight.",o:["won't","isn't","hasn't"],a:0,e:"การคาดเดาด้วย probably ใช้ will / won't"},
+ {q:"By 9 o'clock, I ____ three chapters of this book.",o:["will have read","will read","am reading"],a:0,e:"By + เวลาในอนาคต บอกผลสำเร็จก่อนเวลานั้น ใช้ will have + V3"},
+ {q:"Will you ____ using your laptop tonight?",o:["be","been","being"],a:0,e:"Will + S + be + V-ing ใช้ถามแผนของผู้อื่นอย่างสุภาพ"},
+ {q:"When he retires, he ____ at this company for 30 years.",o:["will have been working","will work","worked"],a:0,e:"ทำต่อเนื่องจนถึงจุดหนึ่งในอนาคต ใช้ Future Perfect Continuous"}
+];
 
 var IC={
  noun:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
@@ -654,7 +852,7 @@ var IC={
  academic:'<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
  nphrase:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5"/>'
 };
-function icon(n,s){return '<svg class="ico" width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||"")+'</svg>'}
+function icon(n,s){return '<svg class="ico" width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||"")+'</svg>'}
 
 var ADVN={
  noun:["Compound nouns: toothpaste, mother-in-law, bus stop","เจ้าของ: 's ใช้กับคน (the girl's bag) ส่วน of ใช้กับสิ่งของ (the leg of the table)","Zero article เมื่อพูดทั่วไป: Dogs are loyal. Water is essential.","Noun phrase ซ้อนกันในงานวิชาการ: the effect of urbanisation on biodiversity loss"],
@@ -682,7 +880,14 @@ Q.tadv=[
  {q:"I ____ him tomorrow. We have booked a table.",o:["will meet","am meeting","meet"],a:1,e:"นัดหมายที่ตกลงแล้ว ใช้ Present Continuous"},
  {q:"She said she ____ call me later.",o:["will","would","is"],a:1,e:"Reported speech ถอย will เป็น would"},
  {q:"I ____ about changing my job. (กำลังพิจารณา)",o:["think","am thinking","have thought"],a:1,e:"think ที่แปลว่าพิจารณาเป็น dynamic ใช้ continuous ได้"},
- {q:"As I ____ home, it started to rain.",o:["walked","was walking","had walked"],a:1,e:"ฉากพื้นหลังที่กำลังดำเนินอยู่แล้วถูกขัดจังหวะ ใช้ Past Continuous"}];
+ {q:"As I ____ home, it started to rain.",o:["walked","was walking","had walked"],a:1,e:"ฉากพื้นหลังที่กำลังดำเนินอยู่แล้วถูกขัดจังหวะ ใช้ Past Continuous"},
+ {q:"Please wait here until she ____ back.",o:["comes","will come","came"],a:0,e:"หลัง until ในความหมายอนาคตใช้ Present Simple"},
+ {q:"We ____ to leave when the phone rang. (กำลังจะออกพอดีในอดีต)",o:["were going","are going","will go"],a:0,e:"Future in the past ใช้ was/were going to"},
+ {q:"She ____ a headache today. (อาการชั่วคราว)",o:["is having","has","had"],a:0,e:"have เมื่อแปลว่าเผชิญอาการหรือรับประทานเป็น dynamic verb ใช้ continuous ได้"},
+ {q:"As soon as the rain ____, we will go outside.",o:["stops","will stop","stopped"],a:0,e:"หลัง as soon as ในความหมายอนาคตใช้ Present Simple"},
+ {q:"I realized I ____ my wallet at home.",o:["had left","left","have left"],a:0,e:"Narrative tenses: เหตุการณ์ที่เกิดย้อนหลังไปก่อนจุดเล่าเรื่องใช้ Past Perfect"},
+ {q:"He promised he ____ be late again.",o:["wouldn't","won't","isn't"],a:0,e:"Future in the past หลัง promised ใช้ would / wouldn't"}
+];
 TM.tadv={en:"Advanced tenses",th:"Tense ขั้นลึก"};
 
 var COL={tadv:"tpast"};
@@ -814,75 +1019,134 @@ ad("nphrase","lc2","Complex Noun Phrases","กลุ่มคำนามซั�
  ["หาหัวนามก่อนเพื่อให้กริยาสอดคล้อง: The results of the study are ...","ซ้อน noun phrase ทำให้กระชับ แต่ระวังอ่านยาก","whether ใช้เป็นประธานหรือหลังบุพบท ใช้ if ไม่ได้"],
  [["The reason is because prices rose.","The reason is that prices rose."],["Whether or not will it rain is unclear.","Whether it will rain is unclear."]]);
 
+/* ================= EXPANDED ADVANCED QUESTIONS (2x = 6 PER TOPIC) ================= */
 Q.cond=[
  {q:"If it ____ tomorrow, we will cancel the trip.",o:["rains","will rain","rained"],a:0,e:"ในส่วน if ของ First Conditional ใช้ Present Simple"},
  {q:"If I ____ you, I would apologise.",o:["am","were","would be"],a:1,e:"Second Conditional ใช้ were กับทุกประธาน"},
- {q:"If she ____ harder, she would have passed.",o:["studied","had studied","would study"],a:1,e:"Third Conditional ใช้ If + Past Perfect"}];
+ {q:"If she ____ harder, she would have passed.",o:["studied","had studied","would study"],a:1,e:"Third Conditional ใช้ If + Past Perfect"},
+ {q:"If I had taken that job, I ____ rich now. (Mixed Conditional)",o:["would be","would have been","will be"],a:0,e:"เหตุในอดีต (had taken) ส่งผลถึงปัจจุบัน (would be now)"},
+ {q:"____ you water plants regularly, they die.",o:["Unless","If","Provided"],a:0,e:"Unless = If ... not (ถ้าไม่รดน้ำ ต้นไม้ก็จะตาย)"},
+ {q:"If you heat ice to 0°C, it ____.",o:["melts","will melt","melted"],a:0,e:"Zero Conditional ใช้กับความจริงทางวิทยาศาสตร์ (Present Simple ทั้งคู่)"}
+];
 Q.passive=[
  {q:"The report ____ by Anna yesterday.",o:["wrote","was written","has written"],a:1,e:"ผู้ถูกกระทำเป็นประธาน ใช้ was + V3"},
  {q:"The form must ____ before Friday.",o:["sign","be signed","signed"],a:1,e:"modal + be + V3"},
- {q:"I ____ my teeth checked last week.",o:["had","did","made"],a:0,e:"have + object + V3 หมายถึงให้คนอื่นทำให้"}];
+ {q:"I ____ my teeth checked last week.",o:["had","did","made"],a:0,e:"have + object + V3 หมายถึงให้คนอื่นทำให้"},
+ {q:"The bridge ____ repaired yet.",o:["hasn't been","hasn't","wasn't"],a:0,e:"Present Perfect Passive ปฏิเสธ: hasn't been + V3"},
+ {q:"He is believed ____ the country last night.",o:["to have left","to leaving","left"],a:0,e:"Reporting passive อ้างอิงเหตุการณ์ที่จบไปแล้วในอดีตใช้ to have + V3"},
+ {q:"Which sentence CANNOT be made passive?",o:["The accident happened at noon.","Someone stole my bike.","They built this house in 1990."],a:0,e:"happen เป็นกริยาอกรรม (intransitive) ไม่มีกรรมมารองรับจึงทำเป็น passive ไม่ได้"}
+];
 Q.reported=[
  {q:"'I am tired,' she said. → She said she ____ tired.",o:["is","was","had been"],a:1,e:"Present ถอยเป็น Past ใน reported speech"},
  {q:"He asked me, 'Where do you live?' → He asked me where ____.",o:["I lived","did I live","do I live"],a:0,e:"คำถามที่รายงานเรียงเป็นประโยคบอกเล่าและถอย tense"},
- {q:"'Close the door,' he said. → He told me ____.",o:["close the door","to close the door","that close the door"],a:1,e:"คำสั่งรายงานด้วย tell + O + to V"}];
+ {q:"'Close the door,' he said. → He told me ____.",o:["close the door","to close the door","that close the door"],a:1,e:"คำสั่งรายงานด้วย tell + O + to V"},
+ {q:"She admitted ____ the confidential file.",o:["deleting","to delete","deleted"],a:0,e:"reporting verb 'admit' ตามด้วย V-ing"},
+ {q:"He said, 'I will see you tomorrow.' → He said he would see me ____.",o:["the next day","tomorrow","yesterday"],a:0,e:"tomorrow เปลี่ยนเป็น the next day / the following day"},
+ {q:"She asked me ____ I liked green tea.",o:["whether","what","that"],a:0,e:"Yes/No question ที่รายงานใช้ if หรือ whether เชื่อม"}
+];
 Q.relative=[
  {q:"My brother, ____ lives in Rome, is a chef.",o:["that","who","whom"],a:1,e:"non-defining clause ใช้ who ไม่ใช้ that"},
  {q:"The man ____ car was stolen called the police.",o:["who","whose","which"],a:1,e:"whose บอกความเป็นเจ้าของ"},
- {q:"ประโยคไหนถูกต้อง?",o:["My car, that is red, is new.","My car, which is red, is new.","My car which, is red, is new."],a:1,e:"non-defining clause ใช้ which และ comma"}];
+ {q:"ประโยคไหนถูกต้อง?",o:["My car, that is red, is new.","My car, which is red, is new.","My car which, is red, is new."],a:1,e:"non-defining clause ใช้ which และ comma"},
+ {q:"The hotel ____ we stayed was near the beach.",o:["where","which","who"],a:0,e:"where ใช้ขยายสถานที่ (= in which)"},
+ {q:"He failed the exam, ____ surprised everyone.",o:["which","that","what"],a:0,e:"sentence relative ใช้ , which ขยายเหตุการณ์ทั้งประโยคข้างหน้า"},
+ {q:"The person to ____ I spoke was very helpful.",o:["whom","who","that"],a:0,e:"หลังบุพบท (to) ในภาษาทางการใช้ whom"}
+];
 Q.gerinf=[
  {q:"I look forward to ____ you.",o:["meet","meeting","met"],a:1,e:"to ในที่นี้เป็นบุพบท ตามด้วย V-ing"},
  {q:"She suggested ____ a taxi.",o:["to take","taking","take"],a:1,e:"suggest ตามด้วย V-ing"},
- {q:"I remember ____ the door; it was locked. (จำได้ว่าเคยล็อก)",o:["locking","to lock","lock"],a:0,e:"remember + V-ing = จำได้ว่าเคยทำ"}];
+ {q:"I remember ____ the door; it was locked. (จำได้ว่าเคยล็อก)",o:["locking","to lock","lock"],a:0,e:"remember + V-ing = จำได้ว่าเคยทำ"},
+ {q:"He stopped ____ a phone call on his way home. (หยุดเดินเพื่อโทร)",o:["to make","making","make"],a:0,e:"stop + to V = หยุดสิ่งหนึ่งเพื่อไปทำอีกสิ่งหนึ่ง"},
+ {q:"The teacher made us ____ after class.",o:["stay","to stay","staying"],a:0,e:"make + object + bare infinitive (V1 ไม่มี to)"},
+ {q:"She avoided ____ eye contact during the meeting.",o:["making","to make","make"],a:0,e:"avoid ตามด้วย V-ing เสมอ"}
+];
 Q.modal=[
  {q:"The lights are off. He ____ be asleep.",o:["must","must have","should have"],a:0,e:"การคาดเดาเรื่องปัจจุบันใช้ must + V1"},
  {q:"I am sure she did not take it. She ____ it.",o:["can't have taken","mustn't take","couldn't to take"],a:0,e:"คาดเดาอดีตว่าเป็นไปไม่ได้ ใช้ can't have + V3"},
- {q:"You ____ me earlier. Now it is too late.",o:["should have told","should tell","must tell"],a:0,e:"วิจารณ์สิ่งที่ไม่ได้ทำในอดีต ใช้ should have + V3"}];
+ {q:"You ____ me earlier. Now it is too late.",o:["should have told","should tell","must tell"],a:0,e:"วิจารณ์สิ่งที่ไม่ได้ทำในอดีต ใช้ should have + V3"},
+ {q:"You ____ brought food; we already ordered plenty!",o:["needn't have","didn't need","mustn't have"],a:0,e:"needn't have + V3 = ทำไปแล้วทั้งที่ไม่จำเป็น"},
+ {q:"I don't know where Tom is. He ____ missed the train.",o:["might have","can't have","should"],a:0,e:"คาดเดาอดีตแบบไม่มั่นใจใช้ might / may have + V3"},
+ {q:"I ____ won the race, but I tripped near the finish line.",o:["could have","must have","needn't have"],a:0,e:"โอกาสในอดีตที่ทำได้แต่ไม่ได้เกิดขึ้นจริงใช้ could have + V3"}
+];
 Q.wish=[
  {q:"I wish I ____ a car. (ตอนนี้ไม่มี)",o:["have","had","would have"],a:1,e:"wish เรื่องปัจจุบันใช้ Past Simple"},
  {q:"I wish I ____ harder last year.",o:["studied","had studied","would study"],a:1,e:"เสียดายอดีตใช้ wish + Past Perfect"},
- {q:"It is high time we ____.",o:["leave","left","will leave"],a:1,e:"It is time + S + Past Simple"}];
+ {q:"It is high time we ____.",o:["leave","left","will leave"],a:1,e:"It is time + S + Past Simple"},
+ {q:"I wish it ____ stop raining so we could go out.",o:["would","will","had"],a:0,e:"อยากให้สถานการณ์ภายนอกเปลี่ยนแปลงใช้ wish + would"},
+ {q:"I would rather you ____ tell anyone about this.",o:["didn't","don't","won't"],a:0,e:"would rather + ประธานคนอื่น ใช้รูปอดีต (Past Simple)"},
+ {q:"If only I ____ his phone number right now!",o:["knew","know","had known"],a:0,e:"If only สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน ใช้ Past Simple"}
+];
 Q.subj=[
  {q:"She insisted that he ____ on time.",o:["arrives","arrive","arrived"],a:1,e:"Subjunctive ใช้ V1 ไม่เติม s"},
  {q:"It is vital that every student ____ the rules.",o:["follows","follow","followed"],a:1,e:"vital that + S + V1"},
- {q:"I suggest that he ____ go alone.",o:["not","doesn't","won't"],a:0,e:"ปฏิเสธ subjunctive ใช้ not + V1"}];
+ {q:"I suggest that he ____ go alone.",o:["not","doesn't","won't"],a:0,e:"ปฏิเสธ subjunctive ใช้ not + V1"},
+ {q:"The committee recommended that the proposal ____ approved.",o:["be","is","was"],a:0,e:"Passive subjunctive ใช้ be + V3 กับทุกประธาน"},
+ {q:"He acts as if he ____ the owner of the company.",o:["were","is","was being"],a:0,e:"หลัง as if ที่ไม่เป็นความจริงใช้ were"},
+ {q:"The doctor demanded that she ____ resting immediately.",o:["start","starts","started"],a:0,e:"หลัง demand that ใช้กริยารูปฐาน V1 (start)"}
+];
 Q.inversion=[
  {q:"Never ____ such a beautiful view.",o:["I have seen","have I seen","I saw"],a:1,e:"Never นำประโยคต้องสลับกริยาช่วยมาก่อนประธาน"},
  {q:"Not only ____ the exam, but she also got a scholarship.",o:["she passed","did she pass","she did pass"],a:1,e:"Not only นำประโยคต้องสลับที่ และใช้ did + V1"},
- {q:"____ I known, I would have helped.",o:["If","Had","Would"],a:1,e:"Inversion แทน If I had known"}];
+ {q:"____ I known, I would have helped.",o:["If","Had","Would"],a:1,e:"Inversion แทน If I had known"},
+ {q:"No sooner ____ we arrived than it started pouring.",o:["had","did","have"],a:0,e:"No sooner + had + S + V3 + than ..."},
+ {q:"Seldom ____ we see such dedication nowadays.",o:["do","are","have"],a:0,e:"Seldom ขึ้นต้นประโยค Present Simple เติม do หน้าประธาน"},
+ {q:"____ you need any assistance, please contact reception.",o:["Should","Had","Were"],a:0,e:"Conditional inversion แทน If you should need..."}
+];
 Q.cleft=[
  {q:"____ I need is some rest.",o:["That","What","Which"],a:1,e:"Wh-cleft เริ่มด้วย What"},
  {q:"It was in 2010 ____ we first met.",o:["when","that","which"],a:1,e:"It-cleft ใช้ that ตามหลังส่วนที่เน้น"},
- {q:"What I want is ____ the world.",o:["travel","to travel","travelling"],a:1,e:"หลัง What I want is ใช้ to-infinitive"}];
+ {q:"What I want is ____ the world.",o:["travel","to travel","travelling"],a:1,e:"หลัง What I want is ใช้ to-infinitive"},
+ {q:"It was ____ who broke the window, not me!",o:["him","he","his"],a:1,e:"ในภาษาทางการหลัง It is/was ใช้ subject pronoun (he)"},
+ {q:"____ I want for my birthday is a quiet dinner.",o:["All","What that","Which"],a:0,e:"All (that) + S + V + is ... ใช้เน้นสิ่งเดียวที่ต้องการ"},
+ {q:"A good night's sleep is ____ you really need.",o:["what","that","which"],a:0,e:"Reverse wh-cleft: Focus + is what + S + V"}
+];
 Q.participle=[
  {q:"____ the report, she went home.",o:["Finished","Having finished","Finish"],a:1,e:"เหตุการณ์ที่เกิดก่อนใช้ having + V3"},
  {q:"ประโยคไหนมี dangling participle?",o:["Walking home, I met a friend.","Walking home, the rain started.","Having eaten, we left."],a:1,e:"ฝนไม่ได้เป็นคนเดินกลับบ้าน ประธานไม่ตรงกัน"},
- {q:"The man ____ by the door is my uncle.",o:["stands","standing","stand"],a:1,e:"ย่อจาก who is standing เหลือ standing"}];
+ {q:"The man ____ by the door is my uncle.",o:["stands","standing","stand"],a:1,e:"ย่อจาก who is standing เหลือ standing"},
+ {q:"____ in 1850, the novel remains popular today.",o:["Written","Writing","Wrote"],a:0,e:"ความหมาย passive (ถูกเขียนขึ้น) ใช้ Past Participle (V3)"},
+ {q:"____ tired, he decided to go to bed early.",o:["Feeling","Felt","To feel"],a:0,e:"บอกเหตุผลที่ประธานทำเอง (active) ใช้ Present Participle (V-ing)"},
+ {q:"Before ____ the room, please turn off the lights.",o:["leaving","left","leave"],a:0,e:"หลัง conjunction (before/after/while) ใช้ V-ing"}
+];
 Q.parallel=[
  {q:"She likes swimming, hiking, and ____.",o:["read","reading","to read"],a:1,e:"รายการต้องเป็น V-ing เหมือนกันหมด"},
  {q:"The number of students ____ rising.",o:["is","are","were"],a:0,e:"The number of ใช้กริยาเอกพจน์"},
- {q:"The teacher, along with the students, ____ late.",o:["were","was","are"],a:1,e:"along with ไม่ใช่ประธาน ประธานคือ the teacher"}];
+ {q:"The teacher, along with the students, ____ late.",o:["were","was","are"],a:1,e:"along with ไม่ใช่ประธาน ประธานคือ the teacher"},
+ {q:"Neither the manager nor the employees ____ aware of the change.",o:["were","was","is"],a:0,e:"Neither...nor กริยาผันตามนามที่อยู่ใกล้ที่สุด (employees = พหูพจน์)"},
+ {q:"A number of researchers ____ working on this project.",o:["are","is","was"],a:0,e:"A number of + นามพหูพจน์ ใช้กริยาพหูพจน์ (are)"},
+ {q:"Economics ____ an important subject for policymakers.",o:["is","are","were"],a:0,e:"ชื่อวิชาที่ลงท้ายด้วย -s (economics, physics) เป็นเอกพจน์"}
+];
 Q.academic=[
  {q:"ข้อใดเหมาะกับงานวิชาการ?",o:["This proves the theory is always right.","This suggests the theory is generally valid.","Obviously the theory is right."],a:1,e:"ใช้ hedging และเลี่ยงคำเด็ดขาด"},
  {q:"The first group improved; ____ the second did not.",o:["whereas","because","so"],a:0,e:"whereas แสดงความต่างระหว่างสองสิ่ง"},
- {q:"ข้อใดเป็น nominalisation ของ 'The company expanded quickly'?",o:["The company's rapid expansion","The company expanding","The company is quick"],a:0,e:"เปลี่ยนกริยา expand เป็นนาม expansion และ adverb เป็นคุณศัพท์ rapid"}];
+ {q:"ข้อใดเป็น nominalisation ของ 'The company expanded quickly'?",o:["The company's rapid expansion","The company expanding","The company is quick"],a:0,e:"เปลี่ยนกริยา expand เป็นนาม expansion และ adverb เป็นคุณศัพท์ rapid"},
+ {q:"คำเชื่อมใดแสดงผลลัพธ์ในงานเขียนวิชาการ?",o:["Consequently,","Nevertheless,","Whereas,"],a:0,e:"Consequently = ดังนั้น/ผลที่ตามมา"},
+ {q:"ข้อใดใช้ hedging ได้เหมาะสมที่สุด?",o:["The findings appear to indicate a correlation.","The findings definitely prove a correlation.","Everyone knows there is a correlation."],a:0,e:"appear to indicate ลดความเด็ดขาดตามหลักวิชาการ"},
+ {q:"ข้อใดหลีกเลี่ยงรูปย่อ (contractions) ตามหลักงานเขียนทางการ?",o:["The results do not support the hypothesis.","The results don't support the hypothesis.","The results aren't supporting it."],a:0,e:"งานวิชาการเขียนรูปเต็ม do not แทน don't"}
+];
 Q.nphrase=[
  {q:"The reason is ____ prices rose.",o:["because","that","why"],a:1,e:"The reason is that + clause"},
  {q:"____ it will rain is unclear.",o:["Whether","If","That will"],a:0,e:"เป็นประธานของประโยค ใช้ whether ไม่ใช้ if"},
- {q:"In 'Dr Lee, a leading economist, spoke', 'a leading economist' คืออะไร?",o:["apposition","relative clause","verb phrase"],a:0,e:"นามที่วางต่อท้ายนามอื่นเพื่ออธิบายเพิ่ม เรียกว่า apposition"}];
+ {q:"In 'Dr Lee, a leading economist, spoke', 'a leading economist' คืออะไร?",o:["apposition","relative clause","verb phrase"],a:0,e:"นามที่วางต่อท้ายนามอื่นเพื่ออธิบายเพิ่ม เรียกว่า apposition"},
+ {q:"The results of the recent clinical trials ____ promising.",o:["are","is","was"],a:0,e:"หัวนามคือ The results (พหูพจน์) กริยาจึงต้องเป็น are"},
+ {q:"____ the data show is a significant decline in emissions.",o:["What","That","Which"],a:0,e:"Noun clause ทำหน้าที่เป็นประธาน แปลว่า 'สิ่งที่ข้อมูลแสดงให้เห็น' ใช้ What"},
+ {q:"____ global temperatures are rising is widely accepted.",o:["The fact that","The fact which","Because"],a:0,e:"The fact that + clause ใช้เป็นประธานของประโยคได้อย่างเป็นทางการ"}
+];
 
 function timeline(t){
   var asp=t.id.indexOf("perf-cont")>-1?"pc":t.id.indexOf("perf")>-1?"p":t.id.indexOf("cont")>-1?"c":"s";
   var tm=t.id.split("-")[0],R={pres:200,past:105,fut:295}[tm];
   var F='style="fill:var(--c)"',S='style="stroke:var(--c)"';
-  var s='<svg class="tl" style="'+cv(t.g)+'" viewBox="0 0 400 124" role="img" aria-label="เส้นเวลาของ '+t.en+'">';
-  s+='<line x1="16" y1="64" x2="384" y2="64" stroke-width="4" stroke-linecap="round" style="stroke:var(--line)"/>';
-  s+='<line x1="200" y1="34" x2="200" y2="94" stroke-width="1.5" stroke-dasharray="3 4" style="stroke:var(--muted)"/>';
-  s+='<text class="tlt" x="40" y="116" text-anchor="middle">PAST</text><text class="tlt" x="200" y="116" text-anchor="middle">NOW</text><text class="tlt" x="360" y="116" text-anchor="middle">FUTURE</text>';
-  if(asp==="s"){s+='<circle class="dot" cx="'+R+'" cy="64" r="9" '+F+'/>'}
+  var s='<svg class="tl" style="'+cv(t.g)+'" viewBox="0 0 400 126" role="img" aria-label="เส้นเวลาของ '+t.en+'">';
+  s+='<rect x="14" y="54" width="372" height="20" rx="10" fill="var(--c)" opacity=".09"/>';
+  s+='<line x1="20" y1="64" x2="380" y2="64" stroke-width="4" stroke-linecap="round" style="stroke:var(--line)"/>';
+  s+='<line x1="200" y1="28" x2="200" y2="96" stroke-width="1.6" stroke-dasharray="3 4" style="stroke:var(--muted)"/>';
+  s+='<circle cx="200" cy="64" r="4" fill="var(--muted)" opacity=".5"/>';
+  s+='<text class="tlt" x="44" y="116" text-anchor="middle">PAST</text><text class="tlt" x="200" y="116" text-anchor="middle">NOW</text><text class="tlt" x="356" y="116" text-anchor="middle">FUTURE</text>';
+  if(asp==="s"){s+='<circle cx="'+R+'" cy="64" r="15" fill="var(--c)" opacity=".18"/><circle class="dot" cx="'+R+'" cy="64" r="9" '+F+'/>'}
   else if(asp==="c"){s+='<line class="bar" x1="'+(R-38)+'" y1="64" x2="'+(R+38)+'" y2="64" stroke-width="12" stroke-linecap="round" '+S+'/>'}
-  else if(asp==="p"){s+='<line class="flow" x1="'+(R-50)+'" y1="64" x2="'+(R-13)+'" y2="64" stroke-width="2.5" '+S+'/><circle class="dot" cx="'+(R-60)+'" cy="64" r="8" '+F+'/><circle cx="'+R+'" cy="64" r="9" fill="none" stroke-width="3" '+S+'/>'}
-  else{s+='<line class="bar" x1="'+(R-80)+'" y1="64" x2="'+(R-10)+'" y2="64" stroke-width="12" stroke-linecap="round" '+S+'/><circle cx="'+R+'" cy="64" r="9" fill="none" stroke-width="3" '+S+'/>'}
+  else if(asp==="p"){s+='<line class="flow" x1="'+(R-50)+'" y1="64" x2="'+(R-13)+'" y2="64" stroke-width="2.8" '+S+'/><circle class="dot" cx="'+(R-60)+'" cy="64" r="8" '+F+'/><circle cx="'+R+'" cy="64" r="9.5" fill="var(--surface)" stroke-width="3" '+S+'/>'}
+  else{s+='<line class="bar" x1="'+(R-80)+'" y1="64" x2="'+(R-10)+'" y2="64" stroke-width="12" stroke-linecap="round" '+S+'/><circle cx="'+R+'" cy="64" r="9.5" fill="var(--surface)" stroke-width="3" '+S+'/>'}
   var cap={s:"เหตุการณ์เป็นจุดเดียวหรือเป็นกิจวัตร ณ เวลานั้น",c:"กำลังดำเนินอยู่ ณ เวลานั้น",p:"เหตุการณ์ (จุดทึบ) เสร็จก่อนจุดอ้างอิง (วงกลม) แต่ผลยังเกี่ยวข้อง",pc:"ทำต่อเนื่องมาจนถึงจุดอ้างอิง (วงกลม) เน้นระยะเวลา"}[asp];
   return s+'</svg><p class="hint" style="margin:6px 0 0">'+cap+'</p>';
 }
@@ -902,8 +1166,24 @@ sndBtn.addEventListener("click",function(){
   updateSoundBtn();
 });
 
+/* ================= STORAGE: BEST SCORES & PASSED STATE ================= */
 function load(){try{return JSON.parse(localStorage.getItem("gm-best")||"{}")}catch(e){return {}}}
 function save(o){try{localStorage.setItem("gm-best",JSON.stringify(o))}catch(e){}}
+function loadPassed(){try{return JSON.parse(localStorage.getItem("gm-passed")||"{}")}catch(e){return {}}}
+function savePassed(o){try{localStorage.setItem("gm-passed",JSON.stringify(o))}catch(e){}}
+
+function resetSection(id){
+  var b=load(), p=loadPassed();
+  delete b[id];
+  delete p[id];
+  save(b);
+  savePassed(p);
+}
+function resetAllSections(){
+  save({});
+  savePassed({});
+}
+
 function fmt(s){return s.replace(/\*(.+?)\*/g,'<b class="hl">$1</b>')}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -915,28 +1195,42 @@ function renderNav(){
 }
 
 function renderLearn(){
-  if(st.detail){var t=TM[st.detail];
+  var best=load(), passed=loadPassed();
+  if(st.detail){var t=TM[st.detail], isP=!!passed[t.id];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="back">← กลับไปทุกประเภท</button>';
-    h+='<div class="hero" style="'+cv(t.id)+'"><div class="hrow"><div class="bigico">'+icon(t.id)+'</div><div><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div></div></div><p>'+t.def+'</p><p class="hint">'+t.role+'</p></div>';
+    h+='<div class="hero" style="'+cv(t.id)+'"><div class="hrow"><div class="bigico">'+icon(t.id)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+t.def+'</p><p class="hint">'+t.role+'</p></div>';
     h+=renderScene(getScene(t,"learn"),cv(t.id));
     h+='<div class="sec"><h3>ชนิดย่อยและตัวอย่าง</h3><div class="subs" style="'+cv(t.id)+'">'+t.subs.map(function(s){return '<div class="sub"><b>'+s.n+'</b><span class="t">'+s.t+'</span><span class="ex">'+fmt(s.ex)+'</span></div>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+t.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+t.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+esc(m[1])+'</span></div>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>ขั้นสูง · Advanced notes</h3><ul class="tips">'+ADVN[t.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
-    h+='<div class="row"><button class="btn" data-act="drill" data-id="'+t.id+'">ฝึกทำข้อสอบ '+t.en+'</button></div></div>';
+    h+='<div class="row"><button class="btn" data-act="drill" data-id="'+t.id+'">ฝึกทำข้อสอบ '+t.en+' ('+Q[t.id].length+' ข้อ)</button>';
+    if(isP || best[t.id]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+t.id+'">↺ Reset คะแนน</button>';
+    h+='</div></div>';
     app.innerHTML=h;return;
   }
-  var best=load();
   app.innerHTML='<div class="grid">'+T.map(function(t,i){
-    var b=best[t.id];
-    return '<button class="card" style="'+cv(t.id)+';--i:'+i+'" data-act="open" data-id="'+t.id+'"><span class="chipico">'+icon(t.id,20)+'</span><span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+t.sh+'</span><span class="best">'+(b!=null?'คะแนนสูงสุด '+b+'/'+Q[t.id].length:'ยังไม่ได้ทำข้อสอบ')+'</span></button>';
+    var b=best[t.id], isP=!!passed[t.id];
+    return '<div class="card'+(isP?' is-passed':'')+'" style="'+cv(t.id)+';--i:'+i+'" data-act="open" data-id="'+t.id+'" role="button" tabindex="0">'
+      +'<div class="card-top"><span class="chipico">'+icon(t.id,20)+'</span>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>'
+      +'<span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+t.sh+'</span>'
+      +'<div class="best"><span>'+(b!=null?'สูงสุด '+b+'/'+Q[t.id].length:'ยังไม่ทำ ('+Q[t.id].length+' ข้อ)')+'</span>'
+      +((isP||b!=null)?'<button type="button" class="rst-mini" data-act="reset-one" data-id="'+t.id+'" title="รีเซ็ตเพื่อทำใหม่">↺ Reset</button>':'')
+      +'</div></div>';
   }).join("")+'</div>';
 }
 
 function renderQuizSetup(){
-  var n=0;T.forEach(function(t){if(st.scope[t.id])n+=Q[t.id].length});
-  var h='<div class="panel"><h2>เลือกประเภทที่ต้องการฝึก</h2><div class="row">';
-  h+=T.map(function(t){return '<button class="chip" style="'+cv(t.id)+'" aria-pressed="'+!!st.scope[t.id]+'" data-act="scope" data-id="'+t.id+'">'+t.th+'</button>'}).join("");
+  var passed=loadPassed(), best=load();
+  var n=0, hasAnyRecord=Object.keys(passed).length>0 || Object.keys(best).length>0;
+  T.forEach(function(t){if(st.scope[t.id])n+=Q[t.id].length});
+  var h='<div class="panel"><div class="gh"><h2>เลือกประเภทที่ต้องการฝึก</h2>';
+  if(hasAnyRecord) h+='<button class="btn danger" data-act="reset-all">↺ Reset ประวัติทั้งหมด</button>';
+  h+='</div><div class="row">';
+  h+=T.map(function(t){
+    var isP=!!passed[t.id];
+    return '<button class="chip" style="'+cv(t.id)+'" aria-pressed="'+!!st.scope[t.id]+'" data-act="scope" data-id="'+t.id+'">'+t.th+(isP?' ✓':'')+'</button>';
+  }).join("");
   h+='</div><div class="row"><button class="btn ghost" data-act="all">เลือกทั้งหมด</button><button class="btn" data-act="start"'+(n?'':' disabled')+'>เริ่มทำข้อสอบ ('+n+' ข้อ)</button></div></div>';
   app.innerHTML=h;
 }
@@ -957,11 +1251,17 @@ function renderQuiz(){
     var passed80=pct>80;
     var h='<div class="panel"><h2>สรุปผลคะแนน ('+pct+'%)</h2><div class="big">'+z.score+'/'+z.list.length+'</div>';
     if(passed80){
-      h+='<div class="celebrate-banner">🎉 ยอดเยี่ยมมาก! คุณทำคะแนนได้เกิน 80% ('+pct+'%)</div>';
+      h+='<div class="celebrate-banner">🎉 ยอดเยี่ยมมาก! คุณทำคะแนนได้เกิน 80% ('+pct+'%) — บันทึกสถานะ PASSED แล้ว</div>';
+    }else{
+      h+='<p class="hint" style="margin:0">ทำคะแนนให้เกิน 80% ของชุดข้อสอบเพื่อรับเครื่องหมาย <b>PASSED</b></p>';
     }
     h+='<div class="res">';
-    Object.keys(z.by).forEach(function(k){h+='<div style="'+cv(k)+'"><b>'+TM[k].en+'</b><br>'+z.by[k][0]+'/'+z.by[k][1]+'</div>'});
-    h+='</div><div class="row"><button class="btn" data-act="again">ทำอีกครั้ง</button><button class="btn ghost" data-act="setup">เลือกประเภทใหม่</button></div></div>';
+    Object.keys(z.by).forEach(function(k){
+      var sc=z.by[k][0], tot=z.by[k][1], secPct=Math.round((sc/tot)*100);
+      var secPassed=(tot===Q[k].length && (sc/tot)>0.8);
+      h+='<div style="'+cv(k)+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px"><b>'+TM[k].en+'</b>'+(secPassed?'<span class="pass-badge">✓ PASSED</span>':'')+'</div><span>'+sc+'/'+tot+' ('+secPct+'%)</span></div>';
+    });
+    h+='</div><div class="row"><button class="btn" data-act="again">ทำอีกครั้ง</button><button class="btn ghost" data-act="setup">เลือกประเภทใหม่</button><button class="btn danger" data-act="reset-current">↺ Reset ชุดนี้</button></div></div>';
     app.innerHTML=h;return;
   }
   var q=z.list[z.i],a=z.picked!==null;
@@ -999,9 +1299,16 @@ function pick(i){
 function nextQ(){
   var z=st.quiz;z.i++;z.picked=null;
   if(z.i>=z.list.length){
-    z.done=true;var b=load();
-    Object.keys(z.by).forEach(function(k){if(z.by[k][1]===Q[k].length&&(b[k]==null||z.by[k][0]>b[k]))b[k]=z.by[k][0]});
+    z.done=true;
+    var b=load(), p=loadPassed();
+    Object.keys(z.by).forEach(function(k){
+      if(z.by[k][1]===Q[k].length){
+        if(b[k]==null||z.by[k][0]>b[k]) b[k]=z.by[k][0];
+        if((z.by[k][0]/z.by[k][1])>0.8) p[k]=true;
+      }
+    });
     save(b);
+    savePassed(p);
     if((z.score/z.list.length)>0.8){
       SFX.applause(2.2);
       FX.fireworks(true);
@@ -1034,12 +1341,13 @@ function renderLab(){
 }
 
 function renderTenses(){
-  var best=load();
+  var best=load(), passed=loadPassed();
   if(st.tdetail){
     var t=TN.filter(function(x){return x.id===st.tdetail})[0];
+    var isP=!!passed[t.g];
     var rows=[["บอกเล่า (+)",0],["ปฏิเสธ (−)",1],["คำถาม (?)",2]];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="tback">← กลับไปทุก Tense</button>';
-    h+='<div class="hero" style="'+cv(t.g)+'"><div class="hrow"><div class="bigico">'+icon(t.g)+'</div><div><div class="en">'+t.en+'</div><div class="th">'+t.th+'</div></div></div><p>'+esc(t.use[0])+'</p></div>';
+    h+='<div class="hero" style="'+cv(t.g)+'"><div class="hrow"><div class="bigico">'+icon(t.g)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+esc(t.use[0])+'</p></div>';
     h+=renderScene(getScene(t,"tense"),cv(t.g));
     h+='<div class="sec"><h3>เส้นเวลา</h3>'+timeline(t)+'</div>';
     h+='<div class="sec"><h3>โครงสร้างประโยค</h3><div class="subs" style="'+cv(t.g)+'">'+rows.map(function(r){return '<div class="sub"><b>'+r[0]+'</b><span class="formula">'+esc(t.f[r[1]])+'</span><span class="ex">'+fmt(t.ex[r[1]])+'</span></div>'}).join("")+'</div></div>';
@@ -1047,38 +1355,56 @@ function renderTenses(){
     h+='<div class="sec"><h3>คำบอกใบ้ (signal words)</h3><div class="row">'+t.sig.map(function(s){return '<span class="sig">'+esc(s)+'</span>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips"><li>'+esc(t.tip)+'</li></ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist"><div><span class="w">'+esc(t.mist[0])+'</span><span class="r">'+esc(t.mist[1])+'</span></div></div></div>';
-    h+='<div class="row"><button class="btn" data-act="tdrill" data-id="'+t.g+'">ฝึกทำข้อสอบ '+TM[t.g].en+'</button></div></div>';
+    h+='<div class="row"><button class="btn" data-act="tdrill" data-id="'+t.g+'">ฝึกทำข้อสอบ '+TM[t.g].en+' ('+Q[t.g].length+' ข้อ)</button>';
+    if(isP || best[t.g]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+t.g+'">↺ Reset คะแนนกลุ่มนี้</button>';
+    h+='</div></div>';
     app.innerHTML=h;return;
   }
-  var h='<div class="stack"><div class="panel"><div class="gh"><h2>12 Tenses ในภาษาอังกฤษ</h2><button class="btn" data-act="tdrill" data-id="all">ฝึกทั้งหมด (36 ข้อ)</button></div><p class="hint" style="margin:0">เลือกดูแต่ละ tense หรือฝึกทำข้อสอบแยกตามเวลา</p></div>';
+  var totalT=Q.tpresent.length+Q.tpast.length+Q.tfuture.length;
+  var h='<div class="stack"><div class="panel"><div class="gh"><h2>12 Tenses ในภาษาอังกฤษ</h2><button class="btn" data-act="tdrill" data-id="all">ฝึกทั้งหมด ('+totalT+' ข้อ)</button></div><p class="hint" style="margin:0">เลือกดูแต่ละ tense หรือฝึกทำข้อสอบแยกตามเวลา</p></div>';
   ["tpresent","tpast","tfuture"].forEach(function(g){
-    var b=best[g];
-    h+='<div class="panel"><div class="gh"><h3 style="color:var(--c-'+g+')">'+TM[g].en+' · '+TM[g].th+'</h3><button class="btn ghost" data-act="tdrill" data-id="'+g+'">ฝึก 12 ข้อ'+(b!=null?' (ดีที่สุด '+b+'/12)':'')+'</button></div><div class="grid w2">';
-    h+=TN.filter(function(t){return t.g===g}).map(function(t){return '<button class="card" style="'+cv(g)+'" data-act="topen" data-id="'+t.id+'"><span class="chipico">'+icon(g,20)+'</span><span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+esc(t.f[0])+'</span></button>'}).join("");
+    var b=best[g], isP=!!passed[g], tot=Q[g].length;
+    h+='<div class="panel"><div class="gh"><div class="row"><h3 style="color:var(--c-'+g+')">'+TM[g].en+' · '+TM[g].th+'</h3>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="row"><button class="btn ghost" data-act="tdrill" data-id="'+g+'">ฝึก '+tot+' ข้อ'+(b!=null?' (ดีที่สุด '+b+'/'+tot+')':'')+'</button>'
+      +((isP||b!=null)?'<button class="btn danger" data-act="reset-one" data-id="'+g+'">↺ Reset</button>':'')+'</div></div><div class="grid w2">';
+    h+=TN.filter(function(t){return t.g===g}).map(function(t,idx){return '<div class="card'+(isP?' is-passed':'')+'" style="'+cv(g)+';--i:'+idx+'" data-act="topen" data-id="'+t.id+'" role="button" tabindex="0"><div class="card-top"><span class="chipico">'+icon(g,20)+'</span>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div><span class="en">'+t.en+'</span><span class="th">'+t.th+'</span><span class="sh">'+esc(t.f[0])+'</span></div>'}).join("");
     h+='</div></div>';
   });
-  h+='<div class="panel"><div class="gh"><h3>Tense ขั้นลึก · University</h3><button class="btn ghost" data-act="tdrill" data-id="tadv">ฝึก 6 ข้อ'+(best.tadv!=null?' (ดีที่สุด '+best.tadv+'/6)':'')+'</button></div><div class="subs">'+ADVT.map(function(x){return '<div class="sub"><b>'+x[0]+'</b><span class="t">'+x[1]+'</span><span class="ex">'+fmt(x[2])+'</span></div>'}).join("")+'</div></div>';
+  var bAdv=best.tadv, isPAdv=!!passed.tadv, totAdv=Q.tadv.length;
+  h+='<div class="panel"><div class="gh"><div class="row"><h3>Tense ขั้นลึก · University</h3>'+(isPAdv?'<span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="row"><button class="btn ghost" data-act="tdrill" data-id="tadv">ฝึก '+totAdv+' ข้อ'+(bAdv!=null?' (ดีที่สุด '+bAdv+'/'+totAdv+')':'')+'</button>'
+    +((isPAdv||bAdv!=null)?'<button class="btn danger" data-act="reset-one" data-id="tadv">↺ Reset</button>':'')+'</div></div><div class="subs">'+ADVT.map(function(x){return '<div class="sub"><b>'+x[0]+'</b><span class="t">'+x[1]+'</span><span class="ex">'+fmt(x[2])+'</span></div>'}).join("")+'</div></div>';
   app.innerHTML=h+'</div>';
 }
 function renderAdv(){
-  var best=load();
+  var best=load(), passed=loadPassed();
   if(st.adetail){
-    var a=AD.filter(function(x){return x.id===st.adetail})[0];
+    var a=AD.filter(function(x){return x.id===st.adetail})[0], isP=!!passed[a.id];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="aback">← กลับไปทุกหัวข้อ</button>';
-    h+='<div class="hero" style="'+cv(a.id)+'"><div class="hrow"><div class="bigico">'+icon(a.ic)+'</div><div><span class="lvl">'+LV[a.lvl].b+'</span><div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+a.intro+'</p></div>';
+    h+='<div class="hero" style="'+cv(a.id)+'"><div class="hrow"><div class="bigico">'+icon(a.ic)+'</div><div><span class="lvl">'+LV[a.lvl].b+'</span>'+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'<div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+a.intro+'</p></div>';
     h+=renderScene(getScene(a,"adv"),cv(a.id));
     h+='<div class="sec"><h3>โครงสร้างและการใช้</h3><div class="subs" style="'+cv(a.id)+'">'+a.pts.map(function(p){return '<div class="sub"><b>'+p[0]+'</b><span class="formula">'+esc(p[1])+'</span><span class="ex">'+fmt(p[2])+'</span></div>'}).join("")+'</div></div>';
     if(a.chips)h+='<div class="sec"><h3>สำนวนที่ใช้บ่อย</h3><div class="row">'+a.chips.map(function(c){return '<span class="sig">'+esc(c)+'</span>'}).join("")+'</div></div>';
     h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+a.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+a.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+esc(m[1])+'</span></div>'}).join("")+'</div></div>';
-    h+='<div class="row"><button class="btn" data-act="adrill" data-id="'+a.id+'">ฝึกทำข้อสอบ '+a.en+'</button></div></div>';
+    h+='<div class="row"><button class="btn" data-act="adrill" data-id="'+a.id+'">ฝึกทำข้อสอบ '+a.en+' ('+Q[a.id].length+' ข้อ)</button>';
+    if(isP || best[a.id]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+a.id+'">↺ Reset คะแนน</button>';
+    h+='</div></div>';
     app.innerHTML=h;return;
   }
-  var h='<div class="stack"><div class="panel"><div class="gh"><h2>ไวยากรณ์ขั้นสูง B2 – C2</h2><button class="btn" data-act="adrill" data-id="all">ฝึกทั้งหมด ('+AD.length*3+' ข้อ)</button></div><p class="hint" style="margin:0">เนื้อหาระดับมหาวิทยาลัย: เงื่อนไข กรรมวาจก คำพูดทางอ้อม การสลับที่ ประโยคเน้น และภาษาวิชาการ</p></div>';
+  var totalAdv=AD.reduce(function(sum,a){return sum+Q[a.id].length},0);
+  var h='<div class="stack"><div class="panel"><div class="gh"><h2>ไวยากรณ์ขั้นสูง B2 – C2</h2><button class="btn" data-act="adrill" data-id="all">ฝึกทั้งหมด ('+totalAdv+' ข้อ)</button></div><p class="hint" style="margin:0">เนื้อหาระดับมหาวิทยาลัย: เงื่อนไข กรรมวาจก คำพูดทางอ้อม การสลับที่ ประโยคเน้น และภาษาวิชาการ</p></div>';
   ["lb2","lc1","lc2"].forEach(function(l){
     var list=AD.filter(function(a){return a.lvl===l});
-    h+='<div class="panel"><div class="gh"><h3 style="color:var(--c-'+l+')">'+LV[l].b+' · '+LV[l].t+'</h3><button class="btn ghost" data-act="adrill" data-id="'+l+'">ฝึก '+list.length*3+' ข้อ</button></div><div class="grid w2">';
-    h+=list.map(function(a,i){var b=best[a.id];return '<button class="card" style="'+cv(a.id)+';--i:'+i+'" data-act="aopen" data-id="'+a.id+'"><span class="chipico">'+icon(a.ic,20)+'</span><span class="en">'+a.en+'</span><span class="th">'+a.th+'</span><span class="sh">'+esc(a.pts[0][1])+'</span><span class="best">'+(b!=null?'ดีที่สุด '+b+'/3':'ยังไม่ได้ทำ')+'</span></button>'}).join("");
+    var lvlTot=list.reduce(function(sum,a){return sum+Q[a.id].length},0);
+    h+='<div class="panel"><div class="gh"><h3 style="color:var(--c-'+l+')">'+LV[l].b+' · '+LV[l].t+'</h3><button class="btn ghost" data-act="adrill" data-id="'+l+'">ฝึก '+lvlTot+' ข้อ</button></div><div class="grid w2">';
+    h+=list.map(function(a,i){
+      var b=best[a.id], isP=!!passed[a.id], tot=Q[a.id].length;
+      return '<div class="card'+(isP?' is-passed':'')+'" style="'+cv(a.id)+';--i:'+i+'" data-act="aopen" data-id="'+a.id+'" role="button" tabindex="0">'
+        +'<div class="card-top"><span class="chipico">'+icon(a.ic,20)+'</span>'+(isP?'<span class="pass-badge">✓ PASSED</span>':'')+'</div>'
+        +'<span class="en">'+a.en+'</span><span class="th">'+a.th+'</span><span class="sh">'+esc(a.pts[0][1])+'</span>'
+        +'<div class="best"><span>'+(b!=null?'ดีที่สุด '+b+'/'+tot:'ยังไม่ทำ ('+tot+' ข้อ)')+'</span>'
+        +((isP||b!=null)?'<button type="button" class="rst-mini" data-act="reset-one" data-id="'+a.id+'" title="รีเซ็ตเพื่อทำใหม่">↺ Reset</button>':'')
+        +'</div></div>';
+    }).join("");
     h+='</div></div>';
   });
   app.innerHTML=h+'</div>';
@@ -1094,7 +1420,10 @@ document.addEventListener("click",function(e){
   var el=e.target.closest("[data-act]");if(!el)return;
   var act=el.getAttribute("data-act"),id=el.getAttribute("data-id"),i=+el.getAttribute("data-i");
   if(act!=="pick") SFX.click();
-  if(act==="open"){st.detail=id;render();window.scrollTo(0,0)}
+  if(act==="reset-one"){e.stopPropagation();resetSection(id);render();return}
+  else if(act==="reset-all"){resetAllSections();render();return}
+  else if(act==="reset-current"){if(st.qids){st.qids.forEach(resetSection);startQuiz(st.qids)}return}
+  else if(act==="open"){st.detail=id;render();window.scrollTo(0,0)}
   else if(act==="back"){st.detail=null;render()}
   else if(act==="drill"){T.forEach(function(t){st.scope[t.id]=(t.id===id)});st.tab="quiz";startQuiz();renderNav();window.scrollTo(0,0)}
   else if(act==="scope"){st.scope[id]=!st.scope[id];renderQuizSetup()}
