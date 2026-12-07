@@ -1,4 +1,4 @@
-const CACHE_NAME = "grammar-map-v2";
+const CACHE_NAME = "grammar-map-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
