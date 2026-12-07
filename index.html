@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="th">
-<head><!-- ใส่ใน <head> -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grammar Map — Deep Edition</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2563eb">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Grammar Map</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{
@@ -33,14 +33,14 @@
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
-  margin:0;color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  margin:0;color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
   background:
     radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--c-noun) 11%,transparent), transparent 36%),
     radial-gradient(circle at 88% 14%, color-mix(in srgb,var(--c-conjunction) 10%,transparent), transparent 38%),
     radial-gradient(circle at 50% 95%, color-mix(in srgb,var(--c-adjective) 9%,transparent), transparent 42%),
     var(--bg);
   min-height:100dvh;
-  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(52px + env(safe-area-inset-bottom,0px));
+  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(68px + env(safe-area-inset-bottom,0px));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
@@ -50,17 +50,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c-noun);outline-offset:2px}
 
 header{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
-.htop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{
   font-size:clamp(1.75rem,5vw,2.5rem);letter-spacing:-.02em;
   background:linear-gradient(125deg,var(--fg) 30%,var(--c-noun) 75%,var(--c-conjunction));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:0;color:var(--muted);max-width:65ch}
+header p{margin:0;color:var(--muted);max-width:68ch}
 
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .snd-btn{
   display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
   background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);
-  border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;flex:none;box-shadow:var(--shadow)}
+  border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;flex:none;box-shadow:var(--shadow)}
 .snd-btn[aria-pressed="true"]{border-color:color-mix(in srgb,var(--c-noun) 55%,var(--line));background:color-mix(in srgb,var(--c-noun) 14%,var(--surface));color:var(--c-noun)}
 
 nav{
@@ -114,7 +115,7 @@ nav button[aria-selected="true"]{
   display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
 .hero .en{font-family:var(--f-display);font-weight:700;font-size:clamp(1.85rem,6vw,2.65rem);color:var(--c);line-height:1.1;letter-spacing:-.02em}
 .hero .th{font-size:1.15rem;font-weight:700}
-.hero p{margin:4px 0 0;max-width:64ch}
+.hero p{margin:4px 0 0;max-width:68ch}
 .back{
   align-self:flex-start;border:1px solid var(--line);background:var(--surface);
   border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
@@ -124,15 +125,40 @@ nav button[aria-selected="true"]{
 .sec h3::before{content:"";width:4px;height:16px;border-radius:99px;background:var(--c,var(--c-noun));display:inline-block}
 .subs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .sub{
-  border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0;display:flex;flex-direction:column;gap:3px;
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0;display:flex;flex-direction:column;gap:4px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--c-noun)) 5%,var(--surface)),var(--surface))}
 .sub b{font-family:var(--f-display);font-size:1rem}
 .sub .t{color:var(--muted);font-size:.9rem}
 .ex{font-size:.96rem;margin-top:4px}
+.ex-list{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.ex-item{font-size:.94rem;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--c,var(--c-noun)) 45%,var(--line))}
 .hl{
   color:var(--c,var(--c-noun));font-weight:700;
   background:color-mix(in srgb,var(--c,var(--c-noun)) 13%,transparent);
   padding:0 5px;border-radius:6px;border-bottom:2px solid color-mix(in srgb,var(--c,var(--c-noun)) 55%,transparent)}
+
+.vw{
+  display:inline;border:0;background:color-mix(in srgb,var(--c-pronoun) 10%,transparent);
+  color:inherit;font:inherit;font-weight:600;padding:0 3px;border-radius:5px;
+  border-bottom:1.5px dotted var(--c-pronoun);cursor:pointer}
+.vw:hover{background:color-mix(in srgb,var(--c-pronoun) 20%,transparent);color:var(--c-pronoun)}
+
+.vocab-pop{
+  position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  width:min(520px,calc(100vw - 24px));z-index:10000;
+  background:color-mix(in srgb,var(--surface) 97%,transparent);backdrop-filter:blur(14px);
+  border:1.5px solid color-mix(in srgb,var(--c-pronoun) 55%,var(--line));
+  border-radius:18px;padding:15px 17px;box-shadow:0 20px 44px -10px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;gap:6px;animation:rise .22s ease both}
+.vp-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vp-word{font-family:var(--f-display);font-size:1.18rem;font-weight:700;color:var(--c-pronoun)}
+.vp-pos{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c-pronoun) 14%,var(--surface));color:var(--c-pronoun)}
+.vp-close{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.vp-close:hover{color:var(--fg);border-color:var(--fg)}
+.vp-th{font-size:1.04rem;font-weight:700}
+.vp-def{font-size:.9rem;color:var(--muted);line-height:1.45}
+.vp-ex{font-size:.88rem;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--c-pronoun) 7%,var(--surface));border-left:3px solid var(--c-pronoun)}
+
 ul.tips{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
 ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
 .mist{display:grid;gap:8px}
@@ -161,7 +187,7 @@ ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
   --c:var(--c-noun);align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--c);
   background:color-mix(in srgb,var(--c) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
   padding:4px 12px;border-radius:999px;font-family:var(--f-display)}
-.q{font-size:1.22rem;font-weight:700;line-height:1.5}
+.q{font-size:1.2rem;font-weight:700;line-height:1.5}
 .opts{display:grid;gap:10px}
 .opt{
   text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 16px;
@@ -174,7 +200,7 @@ ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
 .fb b.ok{color:var(--ok)} .fb b.no{color:var(--bad)}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;padding:1px}
 .prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c-noun),var(--c-conjunction),var(--c-adjective));transition:width .35s cubic-bezier(.22,1,.36,1)}
-.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;gap:8px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem;gap:8px;flex-wrap:wrap}
 .big{
   font-family:var(--f-display);font-size:3.2rem;font-weight:700;line-height:1.05;
   background:linear-gradient(120deg,var(--fg),var(--c-noun));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -227,7 +253,6 @@ ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
 .tlt{fill:var(--muted);font:700 10.5px var(--f-display);letter-spacing:.04em}
 .tl .flow{stroke-dasharray:6 5}
 
-/* Modern Story Scene Card */
 .scene-box{
   --c:var(--c-noun);border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));border-radius:18px;overflow:hidden;
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--surface)),var(--surface));box-shadow:var(--shadow)}
@@ -238,7 +263,6 @@ ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
 .scene-cap .en-s{font-family:var(--f-display);font-weight:700;color:var(--fg);font-size:1.02rem}
 .scene-cap .th-s{color:var(--muted);font-size:.9rem}
 
-/* Quiz Effects & Fail Screen */
 #fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 .fail-screen{
   border:2px solid color-mix(in srgb,var(--bad) 75%,transparent);
@@ -281,15 +305,56 @@ ul.tips li::marker{color:var(--c,var(--c-noun));font-weight:700}
   <header>
     <div class="htop">
       <h1>Grammar Map</h1>
-      <button type="button" class="snd-btn" id="snd-toggle" aria-pressed="true">🔊 เปิดเสียง</button>
+      <div class="hbtns">
+        <button type="button" class="snd-btn" id="vocab-tip-btn">📖 คำศัพท์เส้นประ: กดดูคำแปลได้</button>
+        <button type="button" class="snd-btn" id="snd-toggle" aria-pressed="true">🔊 เปิดเสียง</button>
+      </div>
     </div>
-    <p>ไวยากรณ์อังกฤษตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ ไปจนถึงไวยากรณ์ขั้นสูงระดับมหาวิทยาลัย พร้อมฉากเล่าเรื่อง เส้นเวลา และแบบฝึกหัด</p>
+    <p>ไวยากรณ์อังกฤษเจาะลึกตั้งแต่ชนิดของคำ 9 ประเภท Tenses 12 แบบ จนถึงไวยากรณ์ขั้นสูง B2–C2 พร้อมตัวอย่างเพิ่ม 200% แบบฝึกหัด และคำแปลศัพท์ยากแบบกดดูได้ทันที</p>
   </header>
   <nav role="tablist" id="nav"></nav>
   <main id="app"></main>
 </div>
 
+<div class="vocab-pop" id="vocab-pop" hidden role="dialog" aria-label="คำแปลคำศัพท์">
+  <div class="vp-top">
+    <div><span class="vp-word" id="vp-word"></span> <span class="vp-pos" id="vp-pos"></span></div>
+    <button type="button" class="vp-close" id="vp-close">✕ ปิด</button>
+  </div>
+  <div class="vp-th" id="vp-th"></div>
+  <div class="vp-def" id="vp-def"></div>
+  <div class="vp-ex" id="vp-ex"></div>
+</div>
+
 <script>
+/* ================= DIFFICULT VOCABULARY DICTIONARY ================= */
+var VOCAB={
+  "urbanisation":{pos:"Noun",th:"การขยายตัวของเมือง / ความเป็นเมือง",def:"กระบวนการที่ประชากรย้ายเข้าสู่เขตเมืองและเมืองขยายตัวใหญ่ขึ้น",ex:"Rapid urbanisation puts pressure on public transport."},
+  "biodiversity":{pos:"Noun",th:"ความหลากหลายทางชีวภาพ",def:"ความหลากหลายของสิ่งมีชีวิตและระบบนิเวศในพื้นที่หนึ่ง",ex:"Deforestation threatens local biodiversity."},
+  "corroborate":{pos:"Verb",th:"ยืนยัน / สนับสนุนหลักฐาน",def:"ให้ข้อมูลหรือหลักฐานเพิ่มเติมเพื่อสนับสนุนข้อกล่าวอ้างหรือข้อค้นพบ",ex:"Later studies corroborated the initial findings."},
+  "unprecedented":{pos:"Adjective",th:"ที่ไม่เคยเกิดขึ้นมาก่อน",def:"แปลกใหม่หรือรุนแรงในระดับที่ไม่เคยมีบันทึกหรือประสบการณ์มาก่อน",ex:"The team achieved an unprecedented production output."},
+  "hypothetical":{pos:"Adjective",th:"ที่เป็นสมมติฐาน / สมมติขึ้น",def:"ตั้งอยู่บนสมมติฐานหรือสถานการณ์จินตนาการ ไม่ใช่ข้อเท็จจริงที่เกิดจริง",ex:"Let us examine a hypothetical scenario first."},
+  "ambiguous":{pos:"Adjective",th:"กำกวม / ตีความได้หลายทาง",def:"มีความหมายไม่ชัดเจนหรือสามารถเข้าใจได้มากกว่าหนึ่งแบบ",ex:"Avoid ambiguous wording in formal contracts."},
+  "feasible":{pos:"Adjective",th:"เป็นไปได้ในทางปฏิบัติ",def:"สามารถทำได้จริงเมื่อพิจารณาทรัพยากร เวลา และต้นทุน",ex:"Reducing downtime by 20% this quarter is feasible."},
+  "meticulous":{pos:"Adjective",th:"พิถีพิถัน / ละเอียดรอบคอบมาก",def:"ใส่ใจในทุกรายละเอียดอย่างระมัดระวังและแม่นยำ",ex:"She kept meticulous maintenance records."},
+  "nevertheless":{pos:"Adverb / Conj.",th:"กระนั้นก็ตาม / ถึงแม้เช่นนั้น",def:"ใช้เชื่อมความคิดที่ขัดแย้งกันในระดับที่เป็นทางการ",ex:"Costs rose; nevertheless, demand remained strong."},
+  "consequently":{pos:"Adverb",th:"ด้วยเหตุนี้ / ดังนั้น (ผลลัพธ์)",def:"แสดงผลที่ตามมาจากเหตุการณ์หรือสาเหตุที่กล่าวถึงก่อนหน้า",ex:"The line stopped unexpectedly; consequently, the schedule shifted."},
+  "whereas":{pos:"Conjunction",th:"ในขณะที่ / แต่ตรงกันข้ามกับ",def:"ใช้เปรียบเทียบความแตกต่างระหว่างสองข้อเท็จจริงหรือสองกลุ่มชัดเจน",ex:"Group A improved steadily, whereas Group B fluctuated."},
+  "notwithstanding":{pos:"Preposition / Adv.",th:"แม้จะมี / ถึงแม้ว่า (ทางการ)",def:"ใช้แสดงความขัดแย้งหรือข้อยกเว้นในภาษาเขียนระดับสูง",ex:"Notwithstanding the delay, the project finished on time."},
+  "thereby":{pos:"Adverb",th:"จึงทำให้ / โดยวิธีนั้น",def:"ใช้บอกผลลัพธ์ที่เกิดขึ้นโดยตรงจากการกระทำหรือกระบวนการก่อนหน้า",ex:"They upgraded the conveyor, thereby cutting transfer time."},
+  "hence":{pos:"Adverb",th:"ฉะนั้น / ดังนั้น (ทางการ)",def:"ใช้สรุปผลลัพธ์ทางตรรกะในงานเขียนวิชาการหรือรายงาน",ex:"Demand exceeded forecast; hence, lot sizes were increased."},
+  "albeit":{pos:"Conjunction",th:"แม้ว่าจะเป็น / ถึงแม้จะ (ย่อ)",def:"ใช้ขยายคำคุณศัพท์หรือวลีสั้น ๆ เพื่อลดความเด็ดขาดหรือบอกข้อยกเว้น",ex:"The solution was effective, albeit expensive."},
+  "nominalisation":{pos:"Noun",th:"การเปลี่ยนคำเป็นคำนาม",def:"การเปลี่ยนกริยาหรือคุณศัพท์ให้เป็นคำนามเพื่อให้ภาษาเขียนกระชับและเป็นทางการ",ex:"Changing 'expand' to 'expansion' is an example of nominalisation."},
+  "hedging":{pos:"Noun",th:"การลดความมั่นใจ / การใช้ภาษาถนอมข้อสรุป",def:"การใช้คำเช่น tend to, appear to, suggest เพื่อไม่สรุปเกินหลักฐาน",ex:"Academic writers use hedging to avoid overgeneralisation."},
+  "apposition":{pos:"Noun",th:"การวางนามซ้อนเพื่อขยาย",def:"การวางคำนามหรือกลุ่มคำนามไว้ข้างคำนามอื่นเพื่อบอกชื่อหรือรายละเอียดเพิ่มเติม",ex:"Dr Lee, a senior analyst, presented the report."},
+  "dangling":{pos:"Adjective",th:"ที่ห้อยลอย / ประธานไม่ตรงกัน",def:"ใช้เรียก participle clause ที่ประธานไม่ตรงกับประธานของประโยคหลัก",ex:"Walking home, the rain started is a dangling participle."},
+  "fluctuate":{pos:"Verb",th:"ขึ้น ๆ ลง ๆ / ผันผวน",def:"เปลี่ยนแปลงไม่คงที่ สูงขึ้นและต่ำลงสลับกันไป",ex:"Raw material prices fluctuate throughout the year."},
+  "mitigate":{pos:"Verb",th:"บรรเทา / ลดความรุนแรง",def:"ทำให้ผลกระทบเชิงลบหรือความเสี่ยงลดน้อยลง",ex:"Preventive maintenance helps mitigate unexpected breakdowns."},
+  "subsequent":{pos:"Adjective",th:"ที่เกิดขึ้นตามมา / ภายหลัง",def:"เกิดขึ้นตามหลังเหตุการณ์หรือช่วงเวลาที่กล่าวถึง",ex:"Subsequent trials confirmed the safety of the method."},
+  "preliminary":{pos:"Adjective",th:"เบื้องต้น / ชั้นต้น",def:"เกิดขึ้นก่อนหรือใช้เป็นการเตรียมการขั้นแรกก่อนสรุปผล",ex:"Preliminary results look promising."},
+  "stringent":{pos:"Adjective",th:"เข้มงวด / รัดกุมมาก",def:"มีกฎเกณฑ์หรือมาตรฐานที่เคร่งครัดและบังคับใช้อย่างจริงจัง",ex:"Export orders require stringent quality checks."}
+};
+
 /* ================= SOUND ENGINE (Web Audio API) ================= */
 var SFX=(function(){
   var ctx=null, on=true;
@@ -471,109 +536,109 @@ function renderScene(sc,styleCv){
   return '<div class="sec"><h3>ฉากเล่าเรื่อง · Story Scene</h3><div class="scene-box" style="'+styleCv+'"><svg class="scene-svg" viewBox="0 0 560 172" role="img" aria-label="'+esc(sc.th)+'">'+sc.svg+'</svg><div class="scene-cap"><span class="en-s">'+fmt(sc.en)+'</span><span class="th-s">'+esc(sc.th)+'</span></div></div></div>';
 }
 
-/* ================= GRAMMAR DATA ================= */
+/* ================= EXPANDED GRAMMAR DATA (+200% DEPTH & EXAMPLES) ================= */
 var T=[
-{id:"noun",en:"Noun",th:"คำนาม",sh:"ชื่อคน สัตว์ สิ่งของ สถานที่ ความคิด",
- def:"คำที่ใช้เรียกชื่อของคน สัตว์ สิ่งของ สถานที่ หรือสิ่งที่เป็นนามธรรม ทำหน้าที่เป็นประธาน กรรม หรือส่วนเติมเต็มในประโยค",
- role:"มักอยู่หลัง a / an / the / my และหลังคุณศัพท์",
+{id:"noun",en:"Noun",th:"คำนาม",sh:"ชื่อคน สัตว์ สิ่งของ สถานที่ ความคิด และสภาวะ",
+ def:"คำที่ใช้เรียกชื่อของคน สัตว์ สิ่งของ สถานที่ ปรากฏการณ์ หรือสิ่งที่เป็นนามธรรม ทำหน้าที่เป็นประธาน กรรม กรรมรอง ส่วนเติมเต็ม หรือตามหลังคำบุพบทในประโยค",
+ role:"มักอยู่หลัง a / an / the / my / this หรือหลังคำคุณศัพท์ และผันรูปตามจำนวน (เอกพจน์ / พหูพจน์)",
  subs:[
-  {n:"Common noun",t:"นามทั่วไป",ex:"The *dog* ran to the *park*."},
-  {n:"Proper noun",t:"ชื่อเฉพาะ ขึ้นต้นด้วยตัวใหญ่เสมอ",ex:"*Anna* lives in *Bangkok*."},
-  {n:"Countable",t:"นับได้ เติม s ได้",ex:"two *books*, three *chairs*"},
-  {n:"Uncountable",t:"นับไม่ได้ ไม่เติม s",ex:"some *water*, good *advice*"},
-  {n:"Collective",t:"นามกลุ่ม",ex:"The *team* is ready."},
-  {n:"Abstract",t:"นามธรรม จับต้องไม่ได้",ex:"*Freedom* matters to everyone."}],
- tips:["คำลงท้ายที่มักเป็นนาม: -tion, -ness, -ment, -ity, -er, -ship","Information, advice, furniture, news, homework เป็นนามนับไม่ได้ ใช้ a/an และเติม s ไม่ได้","นามนับได้เอกพจน์ต้องมี a / an / the หรือ my นำหน้า"],
- mist:[["I need some informations.","I need some information."],["I live in bangkok.","I live in Bangkok."]]},
-{id:"pronoun",en:"Pronoun",th:"คำสรรพนาม",sh:"คำที่ใช้แทนคำนาม",
- def:"คำที่ใช้แทนคำนาม เพื่อไม่ต้องพูดซ้ำ เช่น แทน Anna ด้วย she",
- role:"ทำหน้าที่เหมือนคำนาม เป็นประธานหรือกรรมได้",
+  {n:"Common noun",t:"นามทั่วไป ใช้เรียกสิ่งเดียวกันทั่วไป",ex:"The *dog* ran to the *park*.",exs:["A *train* arrives every 15 minutes.","The *factory* upgraded its *equipment*."]},
+  {n:"Proper noun",t:"ชื่อเฉพาะ ชื่อคน สถานที่ เดือน วัน ขึ้นต้นตัวใหญ่เสมอ",ex:"*Anna* lives in *Bangkok*.",exs:["*Khon Kaen* is growing rapidly.","We visited *Japan* in *October*."]},
+  {n:"Countable",t:"นับได้ มีรูปเอกพจน์และพหูพจน์ เติม -s/-es หรือเปลี่ยนรูปได้",ex:"two *books*, three *chairs*",exs:["one *child* → two *children*","a *decision* → several *decisions*"]},
+  {n:"Uncountable",t:"นับไม่ได้ มองเป็นมวลรวมหรือสภาวะ ไม่เติม -s",ex:"some *water*, good *advice*",exs:["We need accurate *information* and *data*.","She has extensive *experience* in logistics."]},
+  {n:"Collective",t:"นามกลุ่ม บอกกลุ่มคนหรือสิ่งของรวมกัน",ex:"The *team* is ready.",exs:["The *committee* meets every Monday.","The *crew* completed the shift safely."]},
+  {n:"Abstract",t:"นามธรรม ความคิด อารมณ์ คุณสมบัติ จับต้องไม่ได้",ex:"*Freedom* matters to everyone.",exs:["*Patience* and *precision* save time.","*Efficiency* improved after the upgrade."]}],
+ tips:["คำลงท้ายที่มักเป็นนาม: -tion/-sion (decision), -ness (happiness), -ment (improvement), -ity (quality), -er/-or (operator), -ship (leadership)","Information, advice, furniture, news, luggage, homework เป็นนามนับไม่ได้ ใช้ a/an และเติม -s ไม่ได้โดยตรง","นามนับได้เอกพจน์ทั่วไปต้องมี determiner นำหน้า เช่น a book, the report, my car"],
+ mist:[["I need some informations.","I need some information."],["I live in bangkok.","I live in Bangkok."],["She gave me a good advice.","She gave me some good advice."]]},
+{id:"pronoun",en:"Pronoun",th:"คำสรรพนาม",sh:"คำที่ใช้แทนคำนามเพื่อลดการซ้ำซ้อนและเชื่อมความ",
+ def:"คำที่ใช้แทนคำนามหรือกลุ่มคำนาม เพื่อไม่ต้องพูดหรือเขียนคำเดิมซ้ำ ช่วยให้ประโยคลื่นไหลและชัดเจนขึ้น",
+ role:"ทำหน้าที่เหมือนคำนาม เป็นประธาน กรรม หรือส่วนเติมเต็มได้ แต่ไม่วางหน้าคำนามเหมือน determiner",
  subs:[
-  {n:"Subject",t:"ประธาน",ex:"*I, you, he, she, it, we, they*"},
-  {n:"Object",t:"กรรม",ex:"*me, you, him, her, it, us, them*"},
-  {n:"Possessive",t:"แสดงความเป็นเจ้าของ (ไม่มีนามตามหลัง)",ex:"*mine, yours, his, hers, ours, theirs*"},
-  {n:"Reflexive",t:"สะท้อนกลับ",ex:"*myself, himself, themselves*"},
-  {n:"Demonstrative",t:"ชี้เฉพาะ",ex:"*This* is mine. *Those* are yours."},
-  {n:"Relative",t:"เชื่อมประโยคย่อย",ex:"The girl *who* sings is my sister."},
-  {n:"Indefinite",t:"ไม่เจาะจง",ex:"*Someone* called. *Everyone* left."}],
- tips:["Subject ใช้ก่อนกริยา Object ใช้หลังกริยาหรือบุพบท","my + นาม แต่ mine ตามด้วยนามไม่ได้: my book = mine","ประธานกับกรรมเป็นคนเดียวกัน ใช้ reflexive: He cut himself."],
- mist:[["Me and him went home.","He and I went home."],["This book is my.","This book is mine."]]},
-{id:"verb",en:"Verb",th:"คำกริยา",sh:"การกระทำ สภาวะ และช่วยกริยา",
- def:"คำที่บอกการกระทำ สภาวะ หรือการเป็นอยู่ เป็นหัวใจของประโยค ทุกประโยคต้องมีกริยา",
- role:"ตามหลังประธาน บอกเวลา (tense) ผ่านรูปของกริยา",
+  {n:"Subject",t:"ประธานของกริยา",ex:"*I, you, he, she, it, we, they*",exs:["*She* manages the morning shift.","*They* reviewed the proposal yesterday."]},
+  {n:"Object",t:"กรรมของกริยาหรือบุพบท",ex:"*me, you, him, her, it, us, them*",exs:["The manager called *us* into the room.","Please send the file to *her*."]},
+  {n:"Possessive",t:"แสดงความเป็นเจ้าของโดยไม่มีนามตามหลัง",ex:"*mine, yours, his, hers, ours, theirs*",exs:["That tablet is *mine*, not *yours*.","The higher score is *theirs*."]},
+  {n:"Reflexive",t:"สะท้อนกลับ ผู้ทำและผู้ถูกกระทำเป็นคนเดียวกัน หรือเน้นย้ำ",ex:"*myself, himself, themselves*",exs:["He injured *himself* while lifting the box.","We solved the issue *ourselves*."]},
+  {n:"Demonstrative",t:"ชี้เฉพาะใกล้-ไกล และเอกพจน์-พหูพจน์",ex:"*This* is mine. *Those* are yours.",exs:["*These* are the updated guidelines.","*That* explains why the alarm rang."]},
+  {n:"Relative",t:"เชื่อมอนุประโยคขยายนาม",ex:"The girl *who* sings is my sister.",exs:["The tool *which* you chose works well.","The engineer *whose* idea won is here."]},
+  {n:"Indefinite",t:"ไม่เจาะจงบุคคลหรือสิ่งของ",ex:"*Someone* called. *Everyone* left.",exs:["*Everybody* agreed on the new plan.","*Nothing* changed after the test."]}],
+ tips:["Subject ใช้หน้ากริยา Object ใช้หลังกริยาหรือบุพบท: between you and me","my/your/their + นาม แต่ mine/yours/theirs ยืนเดี่ยวแทนกลุ่มนามได้","Everyone / somebody / no one ใช้กริยาเอกพจน์ (is/has) แต่ในภาษาพูดนิยมใช้ they แทนสรรพนาม"],
+ mist:[["Me and him went home.","He and I went home."],["This book is my.","This book is mine."],["Between you and I, it is risky.","Between you and me, it is risky."]]},
+{id:"verb",en:"Verb",th:"คำกริยา",sh:"การกระทำ สภาวะ การเปลี่ยนแปลง และกริยาช่วย",
+ def:"คำที่บอกการกระทำ สภาวะ หรือการเป็นอยู่ เป็นหัวใจของประโยค ทุกประโยคสมบูรณ์ต้องมีกริยาแท้ (finite verb)",
+ role:"วางหลังประธาน ผันตาม tense, ประธาน และ voice (Active / Passive)",
  subs:[
-  {n:"Action verb",t:"กริยาแสดงการกระทำ",ex:"She *runs* every morning."},
-  {n:"Linking verb",t:"กริยาเชื่อม be, seem, become, look",ex:"The soup *tastes* good. He *is* a doctor."},
-  {n:"Auxiliary",t:"กริยาช่วย do, have, be",ex:"I *have* finished. She *is* reading."},
-  {n:"Modal",t:"กริยาช่วยแสดงความเป็นไปได้ can, must, will",ex:"You *must* rest. We *can* swim."}],
- tips:["5 รูปของกริยา: base (go), -s (goes), past (went), past participle (gone), -ing (going)","ประธานเอกพจน์ที่ 3 ใน Present Simple ต้องเติม -s/-es: He works.","กริยาแสดงสภาวะ เช่น know, love, want, believe ไม่ใช้ -ing ใน Present Continuous"],
- mist:[["I am knowing the answer.","I know the answer."],["She go to school.","She goes to school."]]},
-{id:"adjective",en:"Adjective",th:"คำคุณศัพท์",sh:"ขยายคำนาม บอกลักษณะ",
- def:"คำที่ขยายคำนามหรือสรรพนาม บอกว่าเป็นอย่างไร ขนาดเท่าไร สีอะไร รู้สึกอย่างไร",
- role:"อยู่หน้านาม (a *red* car) หรือหลังกริยาเชื่อม (The car is *red*)",
+  {n:"Action verb",t:"กริยาแสดงการกระทำทั้งกายภาพและทางความคิด",ex:"She *runs* every morning.",exs:["They *inspect* the line every two hours.","We *analysed* the monthly report."]},
+  {n:"Linking verb",t:"เชื่อมประธานกับคำคุณศัพท์หรือคำนามบอกสภาพ be, seem, become, feel, look, taste, smell, sound",ex:"The soup *tastes* good. He *is* a doctor.",exs:["The system *seems* stable now.","The weather *became* colder at night."]},
+  {n:"Auxiliary",t:"กริยาช่วยสร้าง tense, คำถาม และปฏิเสธ do, have, be",ex:"I *have* finished. She *is* reading.",exs:["*Did* you check the calibration?","They *have not* confirmed the time."]},
+  {n:"Modal",t:"กริยาช่วยแสดงความเป็นไปได้ ความสามารถ ความจำเป็น คำแนะนำ can, could, may, might, must, should, will, would",ex:"You *must* rest. We *can* swim.",exs:["We *should* verify the numbers first.","It *might* rain later this afternoon."]}],
+ tips:["5 รูปของกริยา: base/V1 (go), -s (goes), past/V2 (went), past participle/V3 (gone), -ing (going)","ประธานเอกพจน์ที่ 3 ใน Present Simple เติม -s/-es: He works, She watches, It runs","กริยาเชื่อมตามด้วย adjective ไม่ใช่ adverb: I feel good (ไม่ใช่ I feel well ในความหมายอารมณ์ดี)"],
+ mist:[["I am knowing the answer.","I know the answer."],["She go to school.","She goes to school."],["Does she works here?","Does she work here?"]]},
+{id:"adjective",en:"Adjective",th:"คำคุณศัพท์",sh:"ขยายคำนาม บอกลักษณะ ขนาด คุณภาพ และความรู้สึก",
+ def:"คำที่ขยายคำนามหรือสรรพนาม เพื่อบอกลักษณะ ขนาด สี คุณภาพ ปริมาณ หรือสถานะของสิ่งนั้นให้ชัดเจนขึ้น",
+ role:"วางหน้านาม (a *clear* explanation) หรือวางหลัง linking verb (The plan is *feasible*)",
  subs:[
-  {n:"Descriptive",t:"บอกลักษณะ",ex:"a *beautiful* garden, a *tall* man"},
-  {n:"Comparative",t:"เปรียบเทียบสอง",ex:"taller, *more* interesting"},
-  {n:"Superlative",t:"ระดับสูงสุด",ex:"tallest, *the most* interesting"},
-  {n:"-ed / -ing",t:"-ed รู้สึก / -ing เป็นสาเหตุ",ex:"I am *bored*. The film is *boring*."}],
- tips:["ลำดับคุณศัพท์: ความเห็น → ขนาด → อายุ → รูปร่าง → สี → ที่มา → วัสดุ → a lovely small old round red Thai wooden box","คำสั้น 1 พยางค์เติม -er/-est (big → bigger). คำยาวใช้ more/most","คุณศัพท์ไม่เติม s ตามนาม: two red cars"],
- mist:[["She is a boring because nothing happens.","The film is boring."],["He is more tall than me.","He is taller than me."]]},
-{id:"adverb",en:"Adverb",th:"คำกริยาวิเศษณ์",sh:"ขยายกริยา คุณศัพท์ หรือคำวิเศษณ์",
- def:"คำที่ขยายกริยา คุณศัพท์ คำวิเศษณ์อื่น หรือทั้งประโยค บอกว่าอย่างไร เมื่อไร ที่ไหน บ่อยแค่ไหน มากเพียงใด",
- role:"หลายคำเกิดจากคุณศัพท์ + -ly (quick → quickly)",
+  {n:"Descriptive",t:"บอกลักษณะ คุณภาพ หรือคุณสมบัติ",ex:"a *beautiful* garden, a *tall* man",exs:["a *reliable* supplier","a *comprehensive* guide"]},
+  {n:"Comparative",t:"เปรียบเทียบสองสิ่งหรือสองกลุ่ม",ex:"taller, *more* interesting",exs:["This batch is *faster* than the previous one.","The second option is *more practical*."]},
+  {n:"Superlative",t:"ระดับสูงสุดในกลุ่มตั้งแต่สามขึ้นไป",ex:"tallest, *the most* interesting",exs:["It is *the highest* output this year.","That was *the most effective* solution."]},
+  {n:"-ed / -ing",t:"-ed บอกความรู้สึกของผู้รับ / -ing บอกลักษณะของสิ่งที่ทำให้เกิดความรู้สึก",ex:"I am *bored*. The film is *boring*.",exs:["We were *surprised* by the results.","The delay was *frustrating*."]}],
+ tips:["ลำดับคุณศัพท์ทั่วไป: ความเห็น → ขนาด → อายุ → รูปร่าง → สี → ที่มา → วัสดุ → a neat small new round blue Japanese metal part","คำสั้น 1 พยางค์เติม -er/-est (big → bigger → biggest) คำยาวใช้ more/the most","คำคุณศัพท์ไม่เติม -s ตามคำนามพหูพจน์: two heavy boxes"],
+ mist:[["She is a boring because nothing happens.","The film is boring."],["He is more tall than me.","He is taller than me."],["I feel boring in this meeting.","I feel bored in this meeting."]]},
+{id:"adverb",en:"Adverb",th:"คำกริยาวิเศษณ์",sh:"ขยายกริยา คุณศัพท์ คำวิเศษณ์ หรือทั้งประโยค",
+ def:"คำที่ขยายกริยา คุณศัพท์ คำวิเศษณ์อื่น หรือทั้งประโยค เพื่อบอกวิธีการ เวลา สถานที่ ความถี่ ระดับ หรือทัศนคติของผู้พูด",
+ role:"หลายคำสร้างจาก adjective + -ly (slow → slowly) แต่มีคำรูปคงที่และคำเปลี่ยนความหมายด้วย",
  subs:[
-  {n:"Manner",t:"อย่างไร",ex:"He drives *carefully*."},
-  {n:"Time",t:"เมื่อไร",ex:"I saw her *yesterday*."},
-  {n:"Place",t:"ที่ไหน",ex:"Please sit *here*."},
-  {n:"Frequency",t:"บ่อยแค่ไหน",ex:"She *always* arrives early."},
-  {n:"Degree",t:"ระดับ",ex:"It is *very* hot. *Too* late."},
-  {n:"Sentence adverb",t:"ขยายทั้งประโยค",ex:"*Fortunately*, nobody was hurt."}],
- tips:["Frequency adverb อยู่หน้ากริยาหลัก แต่หลัง be: She always works. She is always happy.","good เป็น adjective, well เป็น adverb: He speaks well.","hard = ยาก/หนัก (ทั้ง adj และ adv) แต่ hardly = แทบไม่"],
- mist:[["He runs quick.","He runs quickly."],["She plays the piano good.","She plays the piano well."]]},
-{id:"preposition",en:"Preposition",th:"คำบุพบท",sh:"แสดงความสัมพันธ์ ที่ เวลา ทิศทาง",
- def:"คำที่อยู่หน้านามหรือสรรพนาม เพื่อแสดงความสัมพันธ์ด้านสถานที่ เวลา ทิศทาง หรือเหตุผล",
- role:"ตามด้วยนาม สรรพนาม หรือ V-ing เท่านั้น",
+  {n:"Manner",t:"บอกอาการว่าทำอย่างไร",ex:"He drives *carefully*.",exs:["She explained the steps *clearly*.","They solved the problem *quickly*."]},
+  {n:"Time",t:"บอกเวลาหรือลำดับเวลา",ex:"I saw her *yesterday*.",exs:["We will review the draft *tomorrow*.","They arrived *early* for the briefing."]},
+  {n:"Place",t:"บอกสถานที่หรือทิศทาง",ex:"Please sit *here*.",exs:["Please move the pallet *outside*.","Look *up* at the status board."]},
+  {n:"Frequency",t:"บอกความถี่บ่อยแค่ไหน",ex:"She *always* arrives early.",exs:["We *usually* hold a morning check-in.","He *rarely* misses a deadline."]},
+  {n:"Degree",t:"บอกระดับความมากน้อย",ex:"It is *very* hot. *Too* late.",exs:["The target is *quite* achievable.","That estimate is *too* optimistic."]},
+  {n:"Sentence adverb",t:"ขยายทั้งประโยค แสดงมุมมองผู้พูด",ex:"*Fortunately*, nobody was hurt.",exs:["*Frankly*, we need more time.","*Surprisingly*, the test passed on the first try."]}],
+ tips:["Frequency adverb อยู่หน้ากริยาหลัก แต่หลัง verb to be และกริยาช่วยแรก: She always checks. She is always punctual.","good เป็น adjective ส่วน well เป็น adverb: He speaks English well.","hard = ยาก/หนัก (adj & adv) ส่วน hardly = แทบจะไม่ (adverb)"],
+ mist:[["He runs quick.","He runs quickly."],["She plays the piano good.","She plays the piano well."],["I hardly didn't see him.","I hardly saw him."]]},
+{id:"preposition",en:"Preposition",th:"คำบุพบท",sh:"แสดงความสัมพันธ์ด้านเวลา สถานที่ ทิศทาง และสาเหตุ",
+ def:"คำที่วางหน้านาม สรรพนาม หรือ V-ing เพื่อเชื่อมความสัมพันธ์ด้านเวลา สถานที่ ทิศทาง วิธีการ หรือเหตุผลกับส่วนอื่นของประโยค",
+ role:"ต้องมีกรรมรองรับเสมอ (noun / pronoun / V-ing) หากไม่มีกรรมตามหลังมักเปลี่ยนหน้าที่เป็น adverb",
  subs:[
-  {n:"Time",t:"at / on / in",ex:"*at* 6 pm, *on* Monday, *in* July"},
-  {n:"Place",t:"at / on / in",ex:"*at* the door, *on* the table, *in* the box"},
-  {n:"Direction",t:"ทิศทาง",ex:"go *to* school, walk *through* the tunnel, jump *into* the pool"},
-  {n:"Other",t:"by, with, for, from, of, about",ex:"a gift *for* you, made *of* wood"}],
- tips:["เวลา: at = จุดเวลา, on = วัน/วันที่, in = เดือน/ปี/ช่วงเวลายาว","สถานที่: at = จุด, on = บนพื้นผิว, in = ภายใน","บางคำต้องจำเป็นชุด: good at, interested in, depend on, arrive at/in"],
- mist:[["I will see you in Monday.","I will see you on Monday."],["She is good in math.","She is good at math."]]},
-{id:"conjunction",en:"Conjunction",th:"คำสันธาน",sh:"เชื่อมคำ วลี และประโยค",
- def:"คำที่เชื่อมคำ วลี หรือประโยคเข้าด้วยกัน",
- role:"เลือกคำตามความหมาย: เพิ่ม ขัดแย้ง เหตุผล ผลลัพธ์ เงื่อนไข",
+  {n:"Time",t:"at จุดเวลา / on วันและวันที่ / in เดือน ปี ช่วงยาว",ex:"*at* 6 pm, *on* Monday, *in* July",exs:["The shift starts *at* 8:00 a.m.","We meet *on* Friday morning.","The rollout happens *in* December."]},
+  {n:"Place",t:"at จุดหรือตำแหน่ง / on พื้นผิว / in ภายในพื้นที่ปิดหรือล้อมรอบ",ex:"*at* the door, *on* the table, *in* the box",exs:["Stand *at* the entrance.","Put the sensor *on* the bracket.","Keep spare parts *in* the cabinet."]},
+  {n:"Direction",t:"บอกการเคลื่อนที่หรือทิศทาง",ex:"go *to* school, walk *through* the tunnel, jump *into* the pool",exs:["Send the request *to* the team.","Walk *across* the bridge.","Pour the liquid *into* the tank."]},
+  {n:"Other",t:"by, with, for, from, of, about",ex:"a gift *for* you, made *of* wood",exs:["We communicate *by* email.","Cut the cable *with* proper pliers.","Thank you *for* your support."]}],
+ tips:["เวลา: at + ชั่วโมง/เที่ยงคืน, on + วัน/วันที่/วันพิเศษ, in + สัปดาห์/เดือน/ปี/ศตวรรษ","สถานที่: at + จุดนัดพบ/ที่อยู่เจาะจง, on + ถนน/ชั้น/พื้นผิว, in + ห้อง/เมือง/ประเทศ","จำคู่คำที่ใช้ด้วยกันบ่อย: good at, interested in, depend on, responsible for, consist of"],
+ mist:[["I will see you in Monday.","I will see you on Monday."],["She is good in math.","She is good at math."],["We arrived to the station late.","We arrived at the station late."]]},
+{id:"conjunction",en:"Conjunction",th:"คำสันธาน",sh:"เชื่อมคำ วลี และอนุประโยคเข้าด้วยกันอย่างมีตรรกะ",
+ def:"คำที่ใช้เชื่อมคำ วลี หรืออนุประโยค เพื่อแสดงความสัมพันธ์แบบคล้อยตาม ขัดแย้ง เหตุผล ผลลัพธ์ เงื่อนไข หรือทางเลือก",
+ role:"แบ่งเป็น Coordinating (FANBOYS), Subordinating และ Correlative conjunctions",
  subs:[
-  {n:"Coordinating",t:"FANBOYS: for, and, nor, but, or, yet, so",ex:"I was tired, *but* I kept working."},
-  {n:"Subordinating",t:"because, although, if, when, while, since",ex:"*Although* it rained, we went out."},
-  {n:"Correlative",t:"ใช้เป็นคู่",ex:"*Both* Tom *and* Anna came. *Neither* he *nor* she knew."}],
- tips:["ใช้ , (comma) หน้า FANBOYS เมื่อเชื่อมสองประโยคเต็ม","Although กับ but ใช้พร้อมกันในประโยคเดียวไม่ได้","because ตอบ 'ทำไม' ส่วน so บอกผลลัพธ์: I was tired, so I slept."],
- mist:[["Although it was cold, but we went out.","Although it was cold, we went out."],["Neither Tom or Anna came.","Neither Tom nor Anna came."]]},
-{id:"determiner",en:"Determiner",th:"คำนำหน้านาม",sh:"a, an, the, this, my, some, many",
- def:"คำที่วางหน้านามเพื่อบอกว่าเป็นนามชนิดใด ของใคร จำนวนเท่าไร ครอบคลุม article, คำชี้เฉพาะ, คำแสดงความเป็นเจ้าของ และคำบอกปริมาณ",
- role:"อยู่ต้นกลุ่มคำนาม ก่อนคุณศัพท์",
+  {n:"Coordinating",t:"FANBOYS: for, and, nor, but, or, yet, so เชื่อมหน่วยไวยากรณ์ระดับเดียวกัน",ex:"I was tired, *but* I kept working.",exs:["We checked the logs *and* updated the sheet.","You can take the train, *or* we can drive."]},
+  {n:"Subordinating",t:"because, although, though, if, unless, when, while, since นำอนุประโยครอง",ex:"*Although* it rained, we went out.",exs:["We postponed the trip *because* the road was flooded.","Bring an umbrella *in case* it rains."]},
+  {n:"Correlative",t:"ใช้เป็นคู่สมดุลกัน: both...and, either...or, neither...nor, not only...but also",ex:"*Both* Tom *and* Anna came. *Neither* he *nor* she knew.",exs:["*Not only* did she finish early, *but* she *also* helped others.","You can choose *either* option A *or* option B."]}],
+ tips:["ใส่ comma (,) หน้า FANBOYS เมื่อเชื่อมประโยคอิสระ (independent clauses) สองประโยคเต็ม","Although / Though กับ but ไม่ใช้ซ้อนกันในประโยคเดียว","because บอกเหตุผล ส่วน so บอกผลลัพธ์: It rained, so we stayed home."],
+ mist:[["Although it was cold, but we went out.","Although it was cold, we went out."],["Neither Tom or Anna came.","Neither Tom nor Anna came."],["Because he was tired, so he slept early.","Because he was tired, he slept early."]]},
+{id:"determiner",en:"Determiner",th:"คำนำหน้านาม",sh:"a, an, the, this, my, some, many, every",
+ def:"คำที่นำหน้าคำนามเพื่อระบุความเจาะจง ความเป็นเจ้าของ จำนวน หรือปริมาณ ครอบคลุม articles, demonstratives, possessives และ quantifiers",
+ role:"วางอยู่หน้ากลุ่มคำนาม (และหน้าคำคุณศัพท์ที่ขยายคำนามนั้น) ห้ามใช้ determiner ซ้ำกันแบบขัดแย้ง",
  subs:[
-  {n:"Article",t:"a / an / the",ex:"*a* book, *an* apple, *the* sun"},
-  {n:"Demonstrative",t:"this, that, these, those",ex:"*this* song, *those* shoes"},
-  {n:"Possessive",t:"my, your, his, her, our, their",ex:"*my* brother, *their* house"},
-  {n:"Quantifier",t:"some, any, much, many, few, little, every, each",ex:"*many* friends, *much* water, *every* day"}],
- tips:["a/an ดูที่เสียงแรก ไม่ใช่ตัวอักษร: an hour, a university","much + นามนับไม่ได้ / many + นามนับได้พหูพจน์","few / little = น้อยมาก (แทบไม่มี). a few / a little = มีนิดหน่อย"],
- mist:[["She is a honest woman.","She is an honest woman."],["How many water do you drink?","How much water do you drink?"]]},
-{id:"interjection",en:"Interjection",th:"คำอุทาน",sh:"แสดงอารมณ์ความรู้สึกทันที",
- def:"คำหรือเสียงที่แสดงอารมณ์ทันที ยืนอยู่ลำพังได้ และไม่เกี่ยวข้องทางไวยากรณ์กับคำอื่นในประโยค",
- role:"มักตามด้วย ! หรือ , ใช้บ่อยในภาษาพูด",
+  {n:"Article",t:"a / an ไม่เจาะจงเอกพจน์ / the เจาะจงหรือมีสิ่งเดียว",ex:"*a* book, *an* apple, *the* sun",exs:["I bought *a* notebook and *an* eraser.","*The* report on your desk is ready."]},
+  {n:"Demonstrative",t:"this, that, these, those ชี้เฉพาะตามระยะใกล้ไกลและจำนวน",ex:"*this* song, *those* shoes",exs:["*This* machine runs smoothly.","*Those* files need review."]},
+  {n:"Possessive",t:"my, your, his, her, its, our, their แสดงความเป็นเจ้าของหน้านาม",ex:"*my* brother, *their* house",exs:["*Our* team met its target.","*Its* battery lasts all day."]},
+  {n:"Quantifier",t:"some, any, much, many, few, little, several, every, each บอกปริมาณ",ex:"*many* friends, *much* water, *every* day",exs:["We have *several* options left.","*Every* member received a copy."]}],
+ tips:["a/an ดูที่ 'เสียงพยัญชนะ/สระ' ตัวแรก ไม่ใช่ตัวอักษร: an hour (เสียง /aʊ/), a university (เสียง /juː/)","much + นามนับไม่ได้ / many + นามนับได้พหูพจน์ (นิยมในคำถามและปฏิเสธ)","few / little = แทบไม่มี (เชิงลบ) ส่วน a few / a little = มีอยู่บ้างพอสมควร (เชิงบวก)"],
+ mist:[["She is a honest woman.","She is an honest woman."],["How many water do you drink?","How much water do you drink?],["I have few time left.","I have little time left."]]},
+{id:"interjection",en:"Interjection",th:"คำอุทาน",sh:"แสดงอารมณ์ ความรู้สึก หรือปฏิกิริยาฉับพลัน",
+ def:"คำ วลีสั้น หรือเสียงที่เปล่งออกมาเพื่อแสดงอารมณ์ความรู้สึกทันที เช่น ตกใจ เจ็บ ดีใจ สงสัย หรือทักทาย โดยไม่ผูกโครงสร้างหลักกับส่วนอื่น",
+ role:"มักใช้ในภาษาพูด บทสนทนา หรือการเขียนเล่าเรื่องอารมณ์ ไม่นิยมใช้ในงานวิชาการหรือรายงานทางการ",
  subs:[
-  {n:"ตกใจ / ทึ่ง",t:"surprise",ex:"*Wow!* *Whoa!* *Oh!*"},
-  {n:"เจ็บ / ไม่พอใจ",t:"pain, annoyance",ex:"*Ouch!* *Ugh!*"},
-  {n:"ดีใจ",t:"joy",ex:"*Hooray!* *Yay!*"},
-  {n:"พลาด / ลังเล",t:"mistake, hesitation",ex:"*Oops!* *Hmm...* *Well,*"},
-  {n:"เรียกความสนใจ",t:"greeting, attention",ex:"*Hey!* *Hello!*"}],
- tips:["เขียนทางการไม่ค่อยใช้ ใช้มากในภาษาพูดและงานเขียนไม่เป็นทางการ","ใช้ ! สำหรับอารมณ์แรง ใช้ , เมื่ออารมณ์เบา: Well, I think so.","คำอุทานภาษาไทยเทียบได้ เช่น โอ้โห = Wow, โอ๊ย = Ouch, อ๊ะ = Oops"],
- mist:[["Ouch, congratulations on your win!","Hooray! Congratulations on your win!"]]}
+  {n:"ตกใจ / ทึ่ง",t:"surprise / amazement",ex:"*Wow!* *Whoa!* *Oh!*",exs:["*Whoa!* That was a close call.","*Oh!* I didn't see you there."]},
+  {n:"เจ็บ / ไม่พอใจ",t:"pain / annoyance",ex:"*Ouch!* *Ugh!*",exs:["*Ouch!* The coffee is too hot.","*Ugh!* Traffic is gridlocked again."]},
+  {n:"ดีใจ / ชื่นชม",t:"joy / celebration",ex:"*Hooray!* *Yay!*",exs:["*Hooray!* We hit our goal.","*Yay!* The weekend is finally here."]},
+  {n:"พลาด / ลังเล",t:"mistake / hesitation",ex:"*Oops!* *Hmm...* *Well,*",exs:["*Oops!* I clicked the wrong button.","*Hmm...* Let me double-check that."]},
+  {n:"เรียกความสนใจ",t:"greeting / attention",ex:"*Hey!* *Hello!* *Psst!*",exs:["*Hey!* Are you coming with us?","*Hello!* Welcome to the workshop."]}],
+ tips:["ภาษาเขียนที่เป็นทางการควรเลี่ยง interjection แล้วเปลี่ยนเป็นคำอธิบายอารมณ์แทน","ใช้ ! เมื่ออารมณ์รุนแรงหรือชัดเจน ใช้ , เมื่อเป็นคำเกริ่นเบา ๆ เช่น Well, let's start.","คำอุทานช่วยถ่ายทอดน้ำเสียงของตัวละครในบทสนทนาให้สมจริงขึ้น"],
+ mist:[["Ouch, congratulations on your win!","Hooray! Congratulations on your win!"],["Hooray! I lost my keys.","Oh no! I lost my keys."]]}
 ];
 var TM={}; T.forEach(function(t){TM[t.id]=t});
 
-/* ================= EXPANDED QUESTIONS (2x EVERY SECTION) ================= */
+/* ================= EXPANDED QUESTIONS ================= */
 var Q={
 noun:[
  {q:"คำไหนเป็นคำนามในประโยค: She felt great happiness.",o:["She","felt","great","happiness"],a:3,e:"happiness เป็นนามธรรม ส่วน great เป็นคุณศัพท์ขยาย happiness"},
@@ -583,7 +648,9 @@ noun:[
  {q:"คำว่า 'team' ใน 'The team is ready.' เป็นนามชนิดใด?",o:["Collective noun","Proper noun","Abstract noun"],a:0,e:"team เป็นนามกลุ่ม (Collective noun) หมายถึงกลุ่มคนรวมกัน"},
  {q:"ข้อใดเป็นคำนามทั้งหมด?",o:["freedom, furniture, teacher","quickly, happiness, book","beautiful, water, park"],a:0,e:"freedom (นามธรรม), furniture (นับไม่ได้), teacher (คน) ล้วนเป็นคำนาม"},
  {q:"เลือกประโยคที่ถูกต้อง:",o:["We bought three new furnitures.","We bought three pieces of new furniture.","We bought a new furniture."],a:1,e:"furniture เป็นนามนับไม่ได้ ต้องใช้ a piece of / pieces of"},
- {q:"คำลงท้ายในข้อใดมักแสดงว่าเป็นคำนาม?",o:["-ness, -tion, -ment","-ly, -fully","-ous, -ful"],a:0,e:"คำลงท้าย -ness, -tion, -ment เช่น kindness, action, development เป็นคำนาม"}
+ {q:"คำลงท้ายในข้อใดมักแสดงว่าเป็นคำนาม?",o:["-ness, -tion, -ment","-ly, -fully","-ous, -ful"],a:0,e:"คำลงท้าย -ness, -tion, -ment เช่น kindness, action, development เป็นคำนาม"},
+ {q:"คำนามพหูพจน์ของ 'analysis' ในภาษาอังกฤษคือข้อใด?",o:["analysises","analyses","analysies"],a:1,e:"คำนามที่มาจากภาษากรีก/ละตินลงท้าย -is เช่น analysis, crisis เปลี่ยนเป็น -es"},
+ {q:"ข้อใดใช้คำนามแสดงความเป็นเจ้าของได้ถูกต้อง?",o:["the leg of the table","the table's leg (ภาษาเขียนทั่วไปมักเลี่ยง)","the tables leg"],a:0,e:"สิ่งของหรือวัตถุมักใช้ of + noun เช่น the leg of the table"}
 ],
 pronoun:[
  {q:"___ and I went to the market. (ผู้หญิงคนหนึ่ง)",o:["Her","She","Hers"],a:1,e:"ทำหน้าที่เป็นประธาน ต้องใช้ subject pronoun คือ She"},
@@ -593,7 +660,9 @@ pronoun:[
  {q:"Between you and ____, this plan won't work.",o:["I","me","mine"],a:1,e:"หลังบุพบท (between) ต้องใช้ object pronoun คือ me"},
  {q:"____ left their umbrella on the desk.",o:["Someone","Anyone","Those"],a:0,e:"ประโยคบอกเล่าไม่เจาะจงตัวบุคคล ใช้ Someone"},
  {q:"Look at ____ shoes over there! They are huge.",o:["this","that","those"],a:2,e:"shoes เป็นพหูพจน์และอยู่ไกล (over there) ใช้ those"},
- {q:"The cat cleaned ____ after eating.",o:["it","its","itself"],a:2,e:"ประธานกับกรรมคือแมวตัวเดียวกัน ใช้ reflexive pronoun คือ itself"}
+ {q:"The cat cleaned ____ after eating.",o:["it","its","itself"],a:2,e:"ประธานกับกรรมคือแมวตัวเดียวกัน ใช้ reflexive pronoun คือ itself"},
+ {q:"The two brothers help ____ whenever there is a problem.",o:["each other","themselves","itself"],a:0,e:"reciprocal pronoun 'each other' ใช้กับการกระทำซึ่งกันและกันระหว่างสองคน"},
+ {q:"____ is important to back up your files regularly.",o:["It","There","This"],a:0,e:"Dummy 'It' ใช้เป็นประธานนำหน้าโครงสร้าง It is + adj + to V"}
 ],
 verb:[
  {q:"ข้อใดเป็น linking verb?",o:["run","seem","eat","write"],a:1,e:"seem เชื่อมประธานกับคำบอกสภาพ เช่น She seems happy."},
@@ -603,7 +672,9 @@ verb:[
  {q:"You ____ wear a seatbelt while driving. It's the law.",o:["must","can","might"],a:0,e:"must เป็น modal verb แสดงความจำเป็นหรือกฎบังคับ"},
  {q:"The flowers ____ wonderful.",o:["smell","smells","are smelling"],a:0,e:"flowers เป็นพหูพจน์ และ smell เป็น linking verb บอกสภาพ"},
  {q:"____ she finished her lunch yet?",o:["Does","Has","Is"],a:1,e:"finished เป็น V3 ใน Present Perfect ประธาน she ใช้ Has"},
- {q:"กริยาในข้อใดอยู่ในรูป Past Participle (V3) ทั้งหมด?",o:["written, spoken, taken","wrote, spoke, took","writing, speaking, taking"],a:0,e:"written, spoken, taken เป็นกริยาช่อง 3 (V3)"}
+ {q:"กริยาในข้อใดอยู่ในรูป Past Participle (V3) ทั้งหมด?",o:["written, spoken, taken","wrote, spoke, took","writing, speaking, taking"],a:0,e:"written, spoken, taken เป็นกริยาช่อง 3 (V3)"},
+ {q:"The manager ____ the new safety policy yesterday.",o:["approved","approve","approving"],a:0,e:"yesterday บอกเวลาในอดีตชัดเจน ใช้ Past Simple (approved)"},
+ {q:"The team ____ the target ahead of schedule.",o:["achieved","achieving","achieve"],a:0,e:"ประโยคบอกเล่าที่สมบูรณ์ต้องมีกริยาแท้ (finite verb) คือ achieved"}
 ],
 adjective:[
  {q:"คำไหนเป็นคุณศัพท์: The soup tastes delicious.",o:["soup","tastes","delicious"],a:2,e:"delicious ขยาย soup และอยู่หลังกริยาเชื่อม tastes"},
@@ -613,7 +684,9 @@ adjective:[
  {q:"This is the ____ book I have ever read.",o:["more interesting","most interesting","interestinger"],a:1,e:"การเปรียบเทียบขั้นสูงสุดของคำหลายพยางค์ใช้ the most"},
  {q:"I felt very ____ after hearing the good news.",o:["excited","exciting","excite"],a:0,e:"บอกความรู้สึกของคน (I) ใช้คุณศัพท์ลงท้ายด้วย -ed"},
  {q:"เลือกประโยคที่ถูกต้อง:",o:["She has two reds bags.","She has two red bags.","She has red two bags."],a:1,e:"คำคุณศัพท์ในภาษาอังกฤษไม่เติม -s ตามคำนามพหูพจน์"},
- {q:"Math is ____ difficult than I thought.",o:["much more","many more","most"],a:0,e:"ใช้ much ขยายขั้นกว่า (more difficult) เพื่อเน้นว่ามากกว่ามาก"}
+ {q:"Math is ____ difficult than I thought.",o:["much more","many more","most"],a:0,e:"ใช้ much ขยายขั้นกว่า (more difficult) เพื่อเน้นว่ามากกว่ามาก"},
+ {q:"We need a ____ solution before next week.",o:["feasible","feasibly","feasibility"],a:0,e:"feasible เป็นคำคุณศัพท์ขยายคำนาม solution"},
+ {q:"That task is ____; nobody has ever done it before.",o:["unprecedented","unprecedentedly","unprecedent"],a:0,e:"unprecedented เป็นคำคุณศัพท์ แปลว่าที่ไม่เคยเกิดขึ้นมาก่อน"}
 ],
 adverb:[
  {q:"He drives ____.",o:["careful","carefully","care"],a:1,e:"ต้องใช้ adverb ขยายกริยา drives คือ carefully"},
@@ -623,7 +696,9 @@ adverb:[
  {q:"He studied ____ for the exam, so he passed.",o:["hard","hardly","harder"],a:0,e:"hard แปลว่า หนัก/ขยัน ส่วน hardly แปลว่า แทบจะไม่"},
  {q:"____, nobody was injured in the accident.",o:["Fortunate","Fortunately","Fortune"],a:1,e:"Sentence adverb ขยายทั้งประโยค ใช้ Fortunately"},
  {q:"She ____ arrives on time; she is never late.",o:["usually","rarely","seldom"],a:0,e:"บริบทบอกว่าไม่เคยสาย จึงตรงกับ usually (สม่ำเสมอ)"},
- {q:"The train arrived ____ than expected.",o:["earlier","more early","early"],a:0,e:"ขั้นกว่าของ adverb 'early' คือ earlier"}
+ {q:"The train arrived ____ than expected.",o:["earlier","more early","early"],a:0,e:"ขั้นกว่าของ adverb 'early' คือ earlier"},
+ {q:"The line ran smoothly, ____ reducing setup time.",o:["thereby","there","them"],a:0,e:"thereby เป็น adverb เชื่อมผลลัพธ์ของการกระทำ"},
+ {q:"We ____ visit that branch; maybe once a year.",o:["rarely","always","completely"],a:0,e:"once a year สื่อถึงความถี่น้อย ใช้ rarely"}
 ],
 preposition:[
  {q:"The meeting is ____ Monday.",o:["in","on","at"],a:1,e:"ใช้ on กับวันในสัปดาห์และวันที่"},
@@ -633,7 +708,9 @@ preposition:[
  {q:"My birthday is ____ October.",o:["in","on","at"],a:0,e:"ใช้ in กับเดือน ปี และฤดูกาล"},
  {q:"Success depends ____ hard work.",o:["on","in","at"],a:0,e:"depend on เป็นคู่คำบุพบทที่ต้องใช้ร่วมกันเสมอ"},
  {q:"The keys are ____ the table.",o:["on","in","at"],a:0,e:"วางอยู่บนพื้นผิว ใช้ on"},
- {q:"She jumped ____ the swimming pool.",o:["into","on","at"],a:0,e:"into แสดงการเคลื่อนที่จากข้างนอกเข้าไปข้างใน"}
+ {q:"She jumped ____ the swimming pool.",o:["into","on","at"],a:0,e:"into แสดงการเคลื่อนที่จากข้างนอกเข้าไปข้างใน"},
+ {q:"The report was submitted ____ time for the review.",o:["on","in","at"],a:0,e:"on time แปลว่า ตรงเวลาตามกำหนด"},
+ {q:"We need a clear solution ____ this problem.",o:["to","for","with"],a:0,e:"คำนาม solution มักใช้คู่กับบุพบท to (a solution to...)"}
 ],
 conjunction:[
  {q:"I was tired, ____ I kept working.",o:["so","but","because"],a:1,e:"เนื้อหาขัดแย้งกัน ใช้ but"},
@@ -643,7 +720,9 @@ conjunction:[
  {q:"It was raining heavily, ____ we took a taxi.",o:["so","but","although"],a:0,e:"บอกผลลัพธ์จากเหตุการณ์ข้างหน้า ใช้ so"},
  {q:"Both my brother ____ my sister can swim.",o:["and","or","nor"],a:0,e:"both ต้องใช้คู่กับ and เสมอ"},
  {q:"You will miss the bus ____ you hurry.",o:["unless","if","because"],a:0,e:"unless แปลว่า ถ้าไม่ (if ... not)"},
- {q:"I listened to music ____ I was studying.",o:["while","during","for"],a:0,e:"while ตามด้วยประโยค (S + V) ส่วน during ตามด้วยคำนาม"}
+ {q:"I listened to music ____ I was studying.",o:["while","during","for"],a:0,e:"while ตามด้วยประโยค (S + V) ส่วน during ตามด้วยคำนาม"},
+ {q:"Group A improved rapidly, ____ Group B remained flat.",o:["whereas","because","unless"],a:0,e:"whereas ใช้เชื่อมเปรียบเทียบความแตกต่างอย่างชัดเจน"},
+ {q:"Take an extra charger ____ your battery runs low.",o:["in case","although","so that"],a:0,e:"in case ใช้บอกเหตุการณ์ที่อาจเกิดขึ้นเพื่อเตรียมพร้อมรับมือ"}
 ],
 determiner:[
  {q:"She is ____ honest woman.",o:["a","an","the"],a:1,e:"honest ขึ้นต้นด้วยเสียงสระ (h ไม่ออกเสียง) จึงใช้ an"},
@@ -653,7 +732,9 @@ determiner:[
  {q:"He studies at ____ university in London.",o:["a","an","the"],a:0,e:"university ขึ้นต้นด้วยเสียงพยัญชนะ /j/ (ยู) จึงใช้ a"},
  {q:"Do you have ____ questions about the lesson?",o:["any","much","a little"],a:0,e:"ในประโยคคำถามกับนามพหูพจน์ ใช้ any"},
  {q:"____ student in the class passed the test.",o:["Every","All","Many"],a:0,e:"student เป็นเอกพจน์ จึงใช้ Every (ทุก ๆ คน)"},
- {q:"We still have ____ time left, so don't rush.",o:["a little","little","a few"],a:0,e:"time นับไม่ได้ และความหมายเชิงบวก (พอมีอยู่บ้าง) ใช้ a little"}
+ {q:"We still have ____ time left, so don't rush.",o:["a little","little","a few"],a:0,e:"time นับไม่ได้ และความหมายเชิงบวก (พอมีอยู่บ้าง) ใช้ a little"},
+ {q:"____ errors were found during the final inspection.",o:["Several","Much","An"],a:0,e:"errors เป็นนามนับได้พหูพจน์ ใช้ Several"},
+ {q:"____ effort is required to maintain high quality.",o:["Considerable","Many","Few"],a:0,e:"effort เป็นนามนับไม่ได้ ใช้ Considerable (มากพอสมควร)"}
 ],
 interjection:[
  {q:"____! That hurts!",o:["Ouch","Hooray","Yum"],a:0,e:"Ouch ใช้เมื่อเจ็บ"},
@@ -663,7 +744,9 @@ interjection:[
  {q:"____! Look at that shooting star!",o:["Whoa","Ugh","Oops"],a:0,e:"Whoa ใช้แสดงความตื่นตาตื่นใจหรือทึ่ง"},
  {q:"____, let me think about it for a second.",o:["Hmm","Ouch","Hooray"],a:0,e:"Hmm ใช้เมื่อกำลังครุ่นคิดหรือลังเล"},
  {q:"____! This cake tastes amazing!",o:["Yum","Ugh","Ouch"],a:0,e:"Yum ใช้เมื่ออาหารอร่อย"},
- {q:"____! I forgot to bring my wallet.",o:["Oh no","Yay","Hooray"],a:0,e:"Oh no ใช้เมื่อตกใจหรือนึกได้ว่าเกิดเรื่องไม่ดี"}
+ {q:"____! I forgot to bring my wallet.",o:["Oh no","Yay","Hooray"],a:0,e:"Oh no ใช้เมื่อตกใจหรือนึกได้ว่าเกิดเรื่องไม่ดี"},
+ {q:"____! I didn't expect to see you here.",o:["Oh","Ouch","Ugh"],a:0,e:"Oh ใช้แสดงความประหลาดใจหรือเพิ่งนึกออก"},
+ {q:"____! Please don't touch that hot surface.",o:["Hey","Yum","Hooray"],a:0,e:"Hey ใช้เรียกความสนใจหรือเตือนอย่างรวดเร็ว"}
 ]
 };
 
@@ -673,13 +756,15 @@ var S=[
  {th:"โอ้โห ฉันรักเพลงนี้และหนังเรื่องนั้น",t:[["Wow","interjection"],[",",null],["I","pronoun"],["love","verb"],["this","determiner"],["song","noun"],["and","conjunction"],["that","determiner"],["movie","noun"],[".",null]]},
  {th:"พี่ชายวิ่งเร็วแต่เขาไม่เหนื่อย",t:[["My","determiner"],["brother","noun"],["runs","verb"],["fast","adverb"],["but","conjunction"],["he","pronoun"],["is","verb"],["not","adverb"],["tired","adjective"],[".",null]]},
  {th:"พวกเขาเดินผ่านป่ามืดอย่างระมัดระวัง",t:[["They","pronoun"],["walked","verb"],["through","preposition"],["the","determiner"],["dark","adjective"],["forest","noun"],["carefully","adverb"],[".",null]]},
- {th:"โอ้ ในที่สุดเราก็ถึงยอดเขา",t:[["Oh","interjection"],[",",null],["we","pronoun"],["finally","adverb"],["reached","verb"],["the","determiner"],["top","noun"],["of","preposition"],["the","determiner"],["mountain","noun"],[".",null]]}
+ {th:"โอ้ ในที่สุดเราก็ถึงยอดเขา",t:[["Oh","interjection"],[",",null],["we","pronoun"],["finally","adverb"],["reached","verb"],["the","determiner"],["top","noun"],["of","preposition"],["the","determiner"],["mountain","noun"],[".",null]]},
+ {th:"วิศวกรตรวจสอบเครื่องจักรใหม่อย่างละเอียด",t:[["The","determiner"],["engineer","noun"],["checked","verb"],["the","determiner"],["new","adjective"],["machine","noun"],["carefully","adverb"],[".",null]]},
+ {th:"พวกเขาทำงานหนักและทำยอดได้สูงมาก",t:[["They","pronoun"],["worked","verb"],["hard","adverb"],["and","conjunction"],["reached","verb"],["high","adjective"],["output","noun"],[".",null]]}
 ];
 
 function tn(id,g,en,th,f,use,sig,ex,mist,tip){return {id:id,g:g,en:en,th:th,f:f,use:use,sig:sig,ex:ex,mist:mist,tip:tip}}
 var TN=[
 tn("pres-simple","tpresent","Present Simple","ปัจจุบันธรรมดา",["S + V1 (he/she/it + V-s/es)","S + do/does not + V1","Do/Does + S + V1?"],
- ["กิจวัตร นิสัย และสิ่งที่ทำเป็นประจำ","ข้อเท็จจริงและความจริงทั่วไป","ตารางเวลาที่แน่นอน เช่น รถไฟ ภาพยนตร์"],
+ ["กิจวัตร นิสัย และสิ่งที่ทำเป็นประจำ","ข้อเท็จจริงและความจริงทั่วไป","ตารางเวลาที่แน่นอน เช่น รถไฟ ภาพยนตร์ หรือตารางการเดินเครื่อง"],
  ["always","usually","often","sometimes","never","every day","on Sundays"],
  ["She *works* in a bank.","He *does not like* spicy food.","*Do* you *live* here?"],
  ["He don't like fish.","He doesn't like fish."],"หลัง do/does/did กริยาใช้รูป V1 เสมอและไม่เติม s อีก: Does she work? (ไม่ใช่ Does she works?)"),
@@ -765,7 +850,11 @@ Q.tpresent=[
  {q:"I haven't finished reading the report ____.",o:["yet","already","just"],a:0,e:"yet ใช้ท้ายประโยคปฏิเสธและคำถามใน Present Perfect"},
  {q:"The earth ____ around the sun.",o:["goes","is going","has gone"],a:0,e:"ความจริงทางธรรมชาติใช้ Present Simple"},
  {q:"Why are your hands dirty? — I ____ in the garden.",o:["worked","have been working","work"],a:1,e:"เพิ่งหยุดทำและยังเห็นร่องรอยผลลัพธ์ในปัจจุบัน ใช้ Present Perfect Continuous"},
- {q:"They ____ to Paris next week; they already have the tickets.",o:["fly","are flying","flew"],a:1,e:"แผนการในอนาคตอันใกล้ที่เตรียมการไว้เรียบร้อยแล้วใช้ Present Continuous"}
+ {q:"They ____ to Paris next week; they already have the tickets.",o:["fly","are flying","flew"],a:1,e:"แผนการในอนาคตอันใกล้ที่เตรียมการไว้เรียบร้อยแล้วใช้ Present Continuous"},
+ {q:"Raw material prices ____ throughout the year.",o:["fluctuate","fluctuating","are fluctuate"],a:0,e:"prices เป็นพหูพจน์ ใช้กริยารูปฐาน fluctuate ใน Present Simple"},
+ {q:"We ____ to mitigate risks before launching the new line.",o:["try","are trying","tries"],a:0,e:"ประธานพหูพจน์ We ใน Present Simple ใช้ try"},
+ {q:"She ____ as a senior analyst at the moment.",o:["is working","works","worked"],a:0,e:"at the moment บ่งชี้สถานการณ์ปัจจุบัน ใช้ is working"},
+ {q:"I ____ never seen such an impressive result before.",o:["have","has","am"],a:0,e:"ประธาน I ใช้คู่กับ have ใน Present Perfect"}
 ];
 
 Q.tpast=[
@@ -792,7 +881,11 @@ Q.tpast=[
  {q:"When I was a child, I ____ cartoons every Saturday.",o:["watched","was watching","have watched"],a:0,e:"นิสัยในอดีตที่จบไปแล้วใช้ Past Simple"},
  {q:"While the teacher was explaining, some students ____.",o:["talked","were talking","had talked"],a:1,e:"สองเหตุการณ์กำลังดำเนินไปพร้อมกันในอดีต ใช้ Past Continuous ทั้งคู่"},
  {q:"I ____ never seen snow before I visited Japan.",o:["had","have","was"],a:0,e:"ประสบการณ์ก่อนจุดหนึ่งในอดีต ใช้ had + V3"},
- {q:"He ____ his leg while he was playing football.",o:["broke","was breaking","had broken"],a:0,e:"เหตุการณ์สั้นที่เข้ามาแทรกขณะกำลังเล่นฟุตบอล ใช้ Past Simple"}
+ {q:"He ____ his leg while he was playing football.",o:["broke","was breaking","had broken"],a:0,e:"เหตุการณ์สั้นที่เข้ามาแทรกขณะกำลังเล่นฟุตบอล ใช้ Past Simple"},
+ {q:"Later studies ____ the preliminary findings.",o:["corroborated","corroborating","have corroborate"],a:0,e:"เล่าเหตุการณ์ในอดีตที่ยืนยันผลก่อนหน้า ใช้ Past Simple"},
+ {q:"Before the upgrade, operators ____ the logs manually.",o:["had recorded","record","are recording"],a:0,e:"เกิดก่อนช่วงเวลาอ้างอิงในอดีต ใช้ Past Perfect"},
+ {q:"They ____ the test for three hours when the alarm rang.",o:["had been running","have been running","run"],a:0,e:"ดำเนินต่อเนื่องในอดีตจนเกิดเหตุการณ์แทรก ใช้ had been + V-ing"},
+ {q:"Why ____ she leave early yesterday?",o:["did","was","had"],a:0,e:"ประโยคคำถามใน Past Simple กับกริยาหลัก leave ใช้ did"}
 ];
 
 Q.tfuture=[
@@ -819,7 +912,11 @@ Q.tfuture=[
  {q:"She probably ____ come to the party tonight.",o:["won't","isn't","hasn't"],a:0,e:"การคาดเดาด้วย probably ใช้ will / won't"},
  {q:"By 9 o'clock, I ____ three chapters of this book.",o:["will have read","will read","am reading"],a:0,e:"By + เวลาในอนาคต บอกผลสำเร็จก่อนเวลานั้น ใช้ will have + V3"},
  {q:"Will you ____ using your laptop tonight?",o:["be","been","being"],a:0,e:"Will + S + be + V-ing ใช้ถามแผนของผู้อื่นอย่างสุภาพ"},
- {q:"When he retires, he ____ at this company for 30 years.",o:["will have been working","will work","worked"],a:0,e:"ทำต่อเนื่องจนถึงจุดหนึ่งในอนาคต ใช้ Future Perfect Continuous"}
+ {q:"When he retires, he ____ at this company for 30 years.",o:["will have been working","will work","worked"],a:0,e:"ทำต่อเนื่องจนถึงจุดหนึ่งในอนาคต ใช้ Future Perfect Continuous"},
+ {q:"By next month, the team ____ all preliminary tests.",o:["will have completed","will complete","completes"],a:0,e:"By next month บอกว่าจะเสร็จสิ้นก่อนเวลานั้น ใช้ will have completed"},
+ {q:"At noon tomorrow, we ____ the new line settings.",o:["will be testing","will test","tested"],a:0,e:"ระบุเวลาอนาคตที่กำลังดำเนินการอยู่ ใช้ will be testing"},
+ {q:"They ____ the final report by Friday afternoon.",o:["will have submitted","will submit","submitting"],a:0,e:"ครบกำหนดส่งภายในบ่ายวันศุกร์ ใช้ will have submitted"},
+ {q:"By 2028, she ____ on this project for eight years.",o:["will have been working","will work","has worked"],a:0,e:"ระยะเวลาต่อเนื่องถึงจุดหนึ่งในอนาคต ใช้ will have been working"}
 ];
 
 var IC={
@@ -858,7 +955,7 @@ var IC={
 function icon(n,s){return '<svg class="ico" width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||"")+'</svg>'}
 
 var ADVN={
- noun:["Compound nouns: toothpaste, mother-in-law, bus stop","เจ้าของ: 's ใช้กับคน (the girl's bag) ส่วน of ใช้กับสิ่งของ (the leg of the table)","Zero article เมื่อพูดทั่วไป: Dogs are loyal. Water is essential.","Noun phrase ซ้อนกันในงานวิชาการ: the effect of urbanisation on biodiversity loss"],
+ noun:["Compound nouns: toothpaste, mother-in-law, bus stop, production line","เจ้าของ: 's ใช้กับคน (the girl's bag) ส่วน of ใช้กับสิ่งของ (the leg of the table)","Zero article เมื่อพูดทั่วไป: Dogs are loyal. Water is essential.","Noun phrase ซ้อนกันในงานวิชาการ: the effect of urbanisation on biodiversity loss"],
  pronoun:["Reciprocal pronouns: each other (สองคน) / one another (หลายคน)","Dummy it และ there: It is raining. There are three options.","Everyone/anyone ใช้ they เป็นเอกพจน์ได้: Everyone brought their book.","one ในภาษาทางการ: One should always check one's sources."],
  verb:["Phrasal verbs: give up, look into, put up with ความหมายเปลี่ยนจากคำเดิม","Dynamic vs stative: think, have, see เปลี่ยนความหมายเมื่อใช้ continuous","Causative: make / let / have / get + object + verb","Ergative verbs: The door opened. / She opened the door."],
  adjective:["Gradable vs non-gradable: very tired แต่ absolutely impossible (ไม่ใช้ very impossible)","Adjective ตามหลังนาม: the people involved, something interesting","Compound adjectives ไม่เติม s: a five-year plan, a well-known author","Adjective + preposition/infinitive: eager to learn, afraid of heights"],
@@ -870,12 +967,12 @@ var ADVN={
 };
 
 var ADVT=[
- ["Historic present","ใช้ Present Simple เล่าเรื่องในอดีตให้ดูสดและน่าตื่นเต้น","So I *walk* in, and he *looks* at me and *says* nothing."],
- ["Time clauses","หลัง when, after, before, as soon as, until ในความหมายอนาคต ใช้ Present ห้ามใช้ will","I will call you when I *arrive*."],
- ["Future in the past","เล่าถึงอนาคตจากมุมของอดีต ใช้ would หรือ was/were going to","She said she *would call*. He *was going to leave*."],
- ["will / going to / Present Continuous","will = ตัดสินใจทันที ทำนาย / going to = ตั้งใจหรือมีหลักฐาน / Present Continuous = นัดหมายแน่นอน","Look at the clouds. It *is going to* rain. I *am meeting* her at 5."],
- ["Stative vs dynamic","กริยาบางตัวเปลี่ยนความหมายเมื่อใช้ continuous","I *think* it is good. / I *am thinking* about moving."],
- ["Narrative tenses","Past Simple เดินเรื่อง Past Continuous วาดฉาก Past Perfect ย้อนอดีต","As I *was walking* home, it *started* to rain. I *had left* my umbrella."]
+ ["Historic present","ใช้ Present Simple เล่าเรื่องในอดีตให้ดูสดและน่าตื่นเต้น","So I *walk* in, and he *looks* at me and *says* nothing.",["I *walk* into the room, and everyone *looks* up at once.","She *opens* the file and *finds* the missing number."]],
+ ["Time clauses","หลัง when, after, before, as soon as, until ในความหมายอนาคต ใช้ Present ห้ามใช้ will","I will call you when I *arrive*.",["We will start as soon as the team *arrives*.","Please wait until the system *finishes* updating."]],
+ ["Future in the past","เล่าถึงอนาคตจากมุมของอดีต ใช้ would หรือ was/were going to","She said she *would call*.",["He told me he *would join* the afternoon session.","They *were going to* delay the launch, then changed plans."]],
+ ["will / going to / Present Continuous","will = ตัดสินใจทันที ทำนาย / going to = ตั้งใจหรือมีหลักฐาน / Present Continuous = นัดหมายแน่นอน","Look at the clouds. It *is going to* rain.",["I *will* answer the phone right now.","We *are meeting* the client at 2 p.m. tomorrow."]],
+ ["Stative vs dynamic","กริยาบางตัวเปลี่ยนความหมายเมื่อใช้ continuous","I *think* it is good. / I *am thinking* about moving.",["She *has* two brothers (possession). / She *is having* lunch (action).","I *see* what you mean (understand). / The doctor *is seeing* a patient."]],
+ ["Narrative tenses","Past Simple เดินเรื่อง Past Continuous วาดฉาก Past Perfect ย้อนอดีต","As I *was walking* home, it *started* to rain.",["I realized I *had left* my keys on the desk.","While they *were testing* the line, the power *dropped*."]]
 ];
 Q.tadv=[
  {q:"I will call you when I ____.",o:["will arrive","arrive","arrived"],a:1,e:"หลัง when ในความหมายอนาคตใช้ Present Simple"},
@@ -899,137 +996,139 @@ var LV={lb2:{b:"B2",t:"ระดับกลางค่อนสูง"},lc1:{b
 function ad(id,lvl,en,th,intro,pts,tips,mist,chips){AD.push({id:id,lvl:lvl,ic:id,en:en,th:th,intro:intro,pts:pts,tips:tips,mist:mist,chips:chips||null});TM[id]={en:en,th:th};COL[id]=lvl}
 
 ad("cond","lb2","Conditionals","ประโยคเงื่อนไข","บอกว่าถ้าเงื่อนไขหนึ่งเป็นจริง ผลลัพธ์จะเป็นอย่างไร เลือกรูปแบบตามว่าเงื่อนไขนั้นเป็นจริงได้ เป็นเพียงการสมมติ หรือเป็นสิ่งที่ผ่านไปแล้ว",
- [["Zero · ความจริงทั่วไป","If + Present Simple, Present Simple","If you *heat* ice, it *melts*."],
-  ["First · เป็นไปได้ในอนาคต","If + Present Simple, will + V1","If it *rains*, we *will stay* home."],
-  ["Second · สมมติที่ไม่จริงตอนนี้","If + Past Simple, would + V1","If I *had* more time, I *would travel*."],
-  ["Third · ตรงข้ามกับอดีต","If + Past Perfect, would have + V3","If she *had studied*, she *would have passed*."],
-  ["Mixed · เหตุในอดีต ผลในปัจจุบัน","If + Past Perfect, would + V1","If I *had taken* that job, I *would be* rich now."],
-  ["Unless / provided that","Unless = if ... not","*Unless* you hurry, you will be late."]],
+ [["Zero · ความจริงทั่วไป","If + Present Simple, Present Simple","If you *heat* ice, it *melts*.",["If temperature *rises*, pressure *increases*.","If you *press* reset, the counter *clears*."]],
+  ["First · เป็นไปได้ในอนาคต","If + Present Simple, will + V1","If it *rains*, we *will stay* home.",["If we *finish* early, we *will leave* at four.","If the schedule *changes*, I *will inform* you."]],
+  ["Second · สมมติที่ไม่จริงตอนนี้","If + Past Simple, would + V1","If I *had* more time, I *would travel*.",["If I *knew* the answer, I *would tell* you.","If we *had* a backup unit, downtime *would be* lower."]],
+  ["Third · ตรงข้ามกับอดีต","If + Past Perfect, would have + V3","If she *had studied*, she *would have passed*.",["If we *had checked* earlier, we *would have caught* the error.","If they *had arrived* on time, they *would have met* her."]],
+  ["Mixed · เหตุในอดีต ผลในปัจจุบัน","If + Past Perfect, would + V1","If I *had taken* that job, I *would be* rich now.",["If they *had fixed* the fault last week, the line *would run* smoothly today."]],
+  ["Unless / provided that","Unless = if ... not","*Unless* you hurry, you will be late.",["We will proceed *provided that* safety checks pass.","*As long as* you follow the steps, it works."]]],
  ["Second Conditional ในภาษาทางการใช้ were กับทุกประธาน: If I were you","ห้ามใช้ will ในส่วน if: If it rains (ไม่ใช่ If it will rain)","รูปทางการแบบ inversion: Had she studied, she would have passed."],
- [["If I will see him, I will tell him.","If I see him, I will tell him."],["If I would have known, I would have helped.","If I had known, I would have helped."]]);
+ [["If I will see him, I will tell him.","If I see him, I will tell him."],["If I would have known, I would have helped.","If I had known, I had helped."]]);
 ad("passive","lb2","Passive Voice","ประโยคกรรมวาจก","เน้นผู้ถูกกระทำหรือผลของการกระทำ ใช้เมื่อไม่รู้ว่าใครทำ ผู้กระทำไม่สำคัญ หรือไม่ต้องการระบุตัว",
- [["โครงสร้างพื้นฐาน","S + be + V3 (+ by agent)","The report *was written* by Anna."],
-  ["Present Simple","am/is/are + V3","English *is spoken* worldwide."],
-  ["Present Perfect","have/has been + V3","The bridge *has been repaired*."],
-  ["Modal","modal + be + V3","The form *must be signed*."],
-  ["Causative · ให้คนอื่นทำ","have / get + O + V3","I *had my car repaired*."],
-  ["Reporting passive","S + is said / believed + to V","He *is said to be* a genius."]],
+ [["โครงสร้างพื้นฐาน","S + be + V3 (+ by agent)","The report *was written* by Anna.",["The package *was delivered* this morning.","All settings *are saved* automatically."]],
+  ["Present Simple","am/is/are + V3","English *is spoken* worldwide.",["Quality checks *are performed* every shift.","Updates *are released* monthly."]],
+  ["Present Perfect","have/has been + V3","The bridge *has been repaired*.",["The issue *has been resolved*.","Three samples *have been tested*."]],
+  ["Modal","modal + be + V3","The form *must be signed*.",["Safety gear *must be worn* at all times.","The draft *should be reviewed* before printing."]],
+  ["Causative · ให้คนอื่นทำ","have / get + O + V3","I *had my car repaired*.",["We *had the equipment calibrated* last week.","She *got her report proofread* by a colleague."]],
+  ["Reporting passive","S + is said / believed + to V","He *is said to be* a genius.",["The method *is believed to be* highly effective.","Sales *are expected to rise* next quarter."]]],
  ["ใช้ by + agent เฉพาะเมื่อข้อมูลผู้กระทำสำคัญ","กริยาอกรรม (happen, arrive, die) ทำเป็น passive ไม่ได้","งานวิชาการใช้ passive เพื่อความเป็นกลาง: The samples were analysed."],
  [["The accident was happened yesterday.","The accident happened yesterday."],["I cut my hair yesterday. (ให้ร้านตัด)","I had my hair cut yesterday."]]);
 ad("reported","lb2","Reported Speech","คำพูดทางอ้อม","ถ่ายทอดคำพูดของผู้อื่นโดยไม่อ้างตรง ๆ โดยมักถอย tense ไปหนึ่งขั้น และเปลี่ยนสรรพนามกับคำบอกเวลา",
- [["Backshift","Present → Past, Past → Past Perfect, will → would","'I am tired,' she said. → She said she *was* tired."],
-  ["Time and place","now → then, tomorrow → the next day, here → there","He said he would come *the next day*."],
-  ["Questions","ask + if/whether + S + V (ไม่สลับที่)","She asked *if I liked* tea."],
-  ["Commands","tell/ask + O + to V","He told me *to close* the door."],
-  ["Reporting verbs","admit, deny, suggest + V-ing / promise + to V","She *admitted taking* the money."]],
+ [["Backshift","Present → Past, Past → Past Perfect, will → would","'I am tired,' she said. → She said she *was* tired.",["'I have finished,' he said. → He said he *had finished*.","'We will start soon,' they said. → They said they *would start* soon."]],
+  ["Time and place","now → then, tomorrow → the next day, here → there","He said he would come *the next day*.",["She said she was busy *then*.","He asked if we could meet *there*."]],
+  ["Questions","ask + if/whether + S + V (ไม่สลับที่)","She asked *if I liked* tea.",["He asked *where the file was*.","They asked *whether we had* enough time."]],
+  ["Commands","tell/ask + O + to V","He told me *to close* the door.",["The supervisor reminded us *to log* the reading.","She asked me *not to share* the draft."]],
+  ["Reporting verbs","admit, deny, suggest + V-ing / promise + to V","She *admitted taking* the money.",["He *promised to send* the summary tonight.","They *denied delaying* the shipment."]]],
  ["ไม่ต้อง backshift เมื่อความจริงยังคงอยู่ หรือ reporting verb เป็นปัจจุบัน: She says she is tired.","คำถามที่รายงานต้องเรียงเป็นประโยคบอกเล่า","say to someone / tell someone: say ไม่ตามด้วยบุคคลโดยตรง"],
  [["She asked me what was my name.","She asked me what my name was."],["He said me to leave.","He told me to leave."]]);
 ad("relative","lb2","Relative Clauses","อนุประโยคขยายนาม","อนุประโยคที่ขยายนามด้วย who, which, that, whose ช่วยให้ประโยคกระชับและให้ข้อมูลเพิ่มโดยไม่ต้องแยกประโยค",
- [["Defining · จำเป็น ไม่มี comma","who / which / that","The woman *who lives next door* is a doctor."],
-  ["Non-defining · ข้อมูลเสริม","comma + who / which (ห้ามใช้ that)","My brother, *who lives in Rome*, is a chef."],
-  ["ละ pronoun ได้","เมื่อ pronoun เป็นกรรมของอนุประโยค","The book (*that*) I read was great."],
-  ["whose · ความเป็นเจ้าของ","noun + whose + noun","The man *whose car was stolen* called the police."],
-  ["Preposition + whom/which","ภาษาทางการ","The room *in which* we met was cold."],
-  ["Sentence relative","which ขยายทั้งประโยค","He passed, *which surprised everyone*."]],
+ [["Defining · จำเป็น ไม่มี comma","who / which / that","The woman *who lives next door* is a doctor.",["The report *that you wrote* is very clear.","Engineers *who work* on line CT1 know the layout well."]],
+  ["Non-defining · ข้อมูลเสริม","comma + who / which (ห้ามใช้ that)","My brother, *who lives in Rome*, is a chef.",["The main server, *which was upgraded last month*, runs faster.","Khon Kaen, *where I grew up*, has changed a lot."]],
+  ["ละ pronoun ได้","เมื่อ pronoun เป็นกรรมของอนุประโยค","The book (*that*) I read was great.",["The notes (*which*) she shared helped everyone.","The person (*whom*) we met was helpful."]],
+  ["whose · ความเป็นเจ้าของ","noun + whose + noun","The man *whose car was stolen* called the police.",["A company *whose* workflow is clear adapts faster.","The student *whose* idea won got a prize."]],
+  ["Preposition + whom/which","ภาษาทางการ","The room *in which* we met was cold.",["The criteria *by which* we judge quality are strict.","The colleague *with whom* I collaborated wrote the paper."]],
+  ["Sentence relative","which ขยายทั้งประโยค","He passed, *which surprised everyone*.",["Output rose by 15%, *which pleased the whole team*."]]],
  ["that ใช้ได้เฉพาะ defining clause","whom ใช้เป็นกรรมในภาษาทางการ","comma เปลี่ยนความหมาย: My sisters who live in Paris (บางคนอยู่ปารีส) / My sisters, who live in Paris (ทุกคนอยู่ปารีส)"],
  [["The man who his car was stolen called me.","The man whose car was stolen called me."],["My car, that is red, is new.","My car, which is red, is new."]]);
 ad("gerinf","lb2","Gerunds & Infinitives","V-ing และ to-infinitive","กริยาบางตัวตามด้วย V-ing บางตัวตามด้วย to V และบางตัวเปลี่ยนความหมายตามรูปที่ตามหลัง ต้องจำเป็นกลุ่ม",
- [["ตามด้วย V-ing","enjoy, avoid, finish, consider, suggest, mind","She *enjoys swimming*."],
-  ["ตามด้วย to V","decide, hope, plan, refuse, manage, afford","He *decided to leave*."],
-  ["เปลี่ยนความหมาย","stop, remember, forget, try + V-ing / to V","I *stopped to call* her. / I *stopped calling* her."],
-  ["หลังบุพบท","preposition + V-ing","She is good *at solving* problems."],
-  ["แสดงจุดประสงค์","to V / in order to V / so as to V","He studied hard *in order to pass*."],
-  ["Bare infinitive","modal / make / let + V1","The teacher *made us stay*."]],
+ [["ตามด้วย V-ing","enjoy, avoid, finish, consider, suggest, mind","She *enjoys swimming*.",["We *avoided making* hasty assumptions.","Have you *finished reviewing* the draft?"]],
+  ["ตามด้วย to V","decide, hope, plan, refuse, manage, afford","He *decided to leave*.",["We *managed to reduce* downtime last week.","She *hopes to finish* before noon."]],
+  ["เปลี่ยนความหมาย","stop, remember, forget, try + V-ing / to V","I *stopped to call* her. / I *stopped calling* her.",["I *remembered to lock* the door. / I *remember locking* it.","*Try restarting* the app. / I *tried to reach* you earlier."]],
+  ["หลังบุพบท","preposition + V-ing","She is good *at solving* problems.",["We focus *on improving* consistency.","Thank you *for sending* the update."]],
+  ["แสดงจุดประสงค์","to V / in order to V / so as to V","He studied hard *in order to pass*.",["We ran a test *so as to verify* the sensor.","She took notes *to remember* every detail."]],
+  ["Bare infinitive","modal / make / let + V1","The teacher *made us stay*.",["Let me *explain* how it works.","They *can adjust* the parameter easily."]]],
  ["to ที่เป็นบุพบทตามด้วย V-ing: look forward to meeting, be used to working","remember doing = จำได้ว่าเคยทำ, remember to do = จำได้ว่าต้องทำ","suggest, recommend, avoid ไม่ตามด้วย to V"],
  [["I look forward to meet you.","I look forward to meeting you."],["She suggested to go.","She suggested going."]]);
 ad("modal","lc1","Perfect Modals","Modal ขั้นสูงและ Modal + have V3","ใช้ modal คู่กับ have + V3 เพื่อคาดเดา วิจารณ์ หรือเสียดายเรื่องในอดีต ระดับความมั่นใจต่างกันตามคำที่เลือก",
- [["Deduction ปัจจุบัน","must / might / can't + V1","He *must be* tired."],
-  ["Deduction อดีต","must / might / can't have + V3","She *can't have forgotten*."],
-  ["Criticism / regret","should have / ought to have + V3","You *should have called* me."],
-  ["Unnecessary","needn't have + V3","You *needn't have brought* food."],
-  ["Missed chance","could have + V3","I *could have won* the race."],
-  ["ระดับความมั่นใจ","must > should > may/might > could","She *should* be home by now."]],
+ [["Deduction ปัจจุบัน","must / might / can't + V1","He *must be* tired.",["That *can't be* true; we checked it twice.","She *might be* in the meeting room."]],
+  ["Deduction อดีต","must / might / can't have + V3","She *can't have forgotten*.",["The signal *must have dropped* briefly.","He *might have missed* the earlier train."]],
+  ["Criticism / regret","should have / ought to have + V3","You *should have called* me.",["We *should have backed up* the file earlier.","They *ought to have checked* the valve first."]],
+  ["Unnecessary","needn't have + V3","You *needn't have brought* food.",["You *needn't have worried*; everything went smoothly."]],
+  ["Missed chance","could have + V3","I *could have won* the race.",["We *could have saved* more time with a checklist."]],
+  ["ระดับความมั่นใจ","must > should > may/might > could","She *should* be home by now.",["It *may* take longer than expected."]]],
  ["can't have = มั่นใจว่าไม่ใช่ / might have = ไม่แน่ใจ","modal ไม่เติม s และไม่ตามด้วย to (ยกเว้น ought to, have to)","needn't have = ทำไปแล้วโดยไม่จำเป็น / didn't need to = ไม่จำเป็นจึงไม่ได้ทำ"],
  [["He must has left.","He must have left."],["You should to see a doctor.","You should see a doctor."]]);
 ad("wish","lc1","Wish & Hypotheticals","ความปรารถนาและการสมมติ","ใช้รูปอดีตเพื่อบอกว่าสิ่งนั้นไม่เป็นจริงในปัจจุบัน และใช้ Past Perfect เมื่อเสียดายเรื่องในอดีต",
- [["เสียดายปัจจุบัน","wish + Past Simple","I *wish I had* a car."],
-  ["เสียดายอดีต","wish + Past Perfect","I *wish I had studied* harder."],
-  ["ตำหนิ / อยากให้เปลี่ยน","wish + would","I *wish* he *would stop* talking."],
-  ["If only","If only + Past / Past Perfect","*If only* I knew."],
-  ["Would rather","would rather + V1 / + S + Past","I *would rather you stayed*."],
-  ["It's time","It's (high) time + S + Past Simple","It's *time we left*."]],
+ [["เสียดายปัจจุบัน","wish + Past Simple","I *wish I had* a car.",["I *wish I spoke* fluent Spanish.","She *wishes she lived* closer to work."]],
+  ["เสียดายอดีต","wish + Past Perfect","I *wish I had studied* harder.",["I *wish I had saved* more money earlier.","He *wishes he had taken* that opportunity."]],
+  ["ตำหนิ / อยากให้เปลี่ยน","wish + would","I *wish* he *would stop* talking.",["I *wish* the wind *would die down*."]],
+  ["If only","If only + Past / Past Perfect","*If only* I knew.",["*If only* I *had checked* the date earlier!"]],
+  ["Would rather","would rather + V1 / + S + Past","I *would rather you stayed*.",["I *would rather walk* than wait in traffic.","I *would rather you didn't* mention that."]],
+  ["It's time","It's (high) time + S + Past Simple","It's *time we left*.",["It's *high time we updated* the manual."]] ],
  ["รูปอดีตตรงนี้บอกว่าไม่จริงตอนนี้ (unreal past)","wish + would ใช้ไม่ได้กับประธานเดียวกัน: I wish I would ... ผิด","ทางการใช้ were กับทุกประธาน: I wish I were taller."],
  [["I wish I have more money.","I wish I had more money."],["I wish I would have a car.","I wish I had a car."]]);
 ad("subj","lc1","Subjunctive","Subjunctive Mood","รูปกริยาที่ใช้หลังคำสั่ง ข้อเสนอ หรือคำที่แสดงความจำเป็น พบมากในกฎหมาย ข้อบังคับ และภาษาทางการ",
- [["Mandative verbs","suggest / insist / demand / recommend + (that) S + V1","She *insisted that he go*."],
-  ["Adjectives","It is essential / vital / important + that + S + V1","It is *vital that she be* present."],
-  ["Negative","that + S + not + V1","I suggest that he *not go*."],
-  ["Were-subjunctive","If I were ... / as if he were","He talks as if he *were* the boss."],
-  ["สำนวนตายตัว","Long live..., So be it, Suffice it to say","*Suffice it to say*, it failed."]],
+ [["Mandative verbs","suggest / insist / demand / recommend + (that) S + V1","She *insisted that he go*.",["The policy *requires that every staff member attend*.","They *recommended that the report be revised*."]],
+  ["Adjectives","It is essential / vital / important + that + S + V1","It is *vital that she be* present.",["It is *essential that the valve remain* closed."]],
+  ["Negative","that + S + not + V1","I suggest that he *not go*.",["We recommend that she *not delay* the review."]],
+  ["Were-subjunctive","If I were ... / as if he were","He talks as if he *were* the boss.",["If the system *were* offline, we would pause."]],
+  ["สำนวนตายตัว","Long live..., So be it, Suffice it to say","*Suffice it to say*, it failed.",["*So be it*; we will adapt to the new rule."]] ],
  ["Subjunctive ใช้ V1 กับทุกประธาน ไม่เติม s","British English มักใช้ should: I suggest that he should go","เจอบ่อยใน TOEFL, IELTS และเอกสารทางกฎหมาย"],
  [["She insisted that he goes.","She insisted that he go."],["I suggest that he doesn't go.","I suggest that he not go."]]);
 ad("inversion","lc1","Inversion","การสลับที่ประธานกับกริยาช่วย","สลับตำแหน่งกริยาช่วยมาไว้หน้าประธานเพื่อเน้น มักเกิดหลังคำปฏิเสธหรือคำจำกัดที่ขึ้นต้นประโยค พบในงานเขียนทางการและสุนทรพจน์",
- [["Negative adverbials","Never / Rarely / Seldom + aux + S + V","*Never have I seen* such beauty."],
-  ["Not only","Not only + aux + S + V, but ... also","*Not only did she win*, but she also broke the record."],
-  ["No sooner / Hardly","No sooner had S V3 than ...","*No sooner had we arrived* than it rained."],
-  ["Only + adverbial","Only after / when / by + aux + S + V","*Only then did I realise* the risk."],
-  ["Conditional inversion","Had / Should / Were + S ...","*Were I* you, I would apologise."],
-  ["So / Such","So + adj + aux + S","*So tired was he* that he fell asleep."]],
+ [["Negative adverbials","Never / Rarely / Seldom + aux + S + V","*Never have I seen* such beauty.",["*Rarely do we encounter* such a clear pattern.","*Seldom has the team performed* so consistently."]],
+  ["Not only","Not only + aux + S + V, but ... also","*Not only did she win*, but she also broke the record.",["*Not only does it save* time, *but* it *also* cuts waste."]],
+  ["No sooner / Hardly","No sooner had S V3 than ...","*No sooner had we arrived* than it rained.",["*Hardly had he spoken* when the phone rang."]],
+  ["Only + adverbial","Only after / when / by + aux + S + V","*Only then did I realise* the risk.",["*Only after reviewing* the data *did we spot* the trend."]],
+  ["Conditional inversion","Had / Should / Were + S ...","*Were I* you, I would apologise.",["*Had we known* earlier, we would have acted sooner.","*Should you need* help, please call me."]],
+  ["So / Such","So + adj + aux + S","*So tired was he* that he fell asleep.",["*So complex was* the case that experts met twice."]] ],
  ["ถ้าไม่มีกริยาช่วยให้เติม do/does/did","ใช้ในงานเขียนทางการ วรรณกรรม และสุนทรพจน์ ไม่ค่อยใช้ในภาษาพูด","ส่วน 'but also' หลัง Not only ไม่ต้องสลับที่"],
  [["Never I have seen such beauty.","Never have I seen such beauty."],["Rarely she goes out.","Rarely does she go out."]]);
 ad("cleft","lc1","Cleft Sentences","ประโยคเน้นส่วนหนึ่ง","แยกประโยคเป็นสองส่วนเพื่อเน้นข้อมูลที่ต้องการ ใช้เมื่อเสนอข้อมูลใหม่หรือแก้ความเข้าใจผิด",
- [["It-cleft","It is/was + focus + that/who + clause","*It was Anna who* broke the window."],
-  ["Wh-cleft","What + S + V + is/was + focus","*What I need is* some rest."],
-  ["All-cleft","All (that) + S + V + is + focus","*All I want is* peace."],
-  ["Reverse wh-cleft","Focus + is what + S + V","Rest *is what I need*."],
-  ["เน้นเวลา / สถานที่","It was + time/place + that ...","It was *in Paris that* we met."]],
+ [["It-cleft","It is/was + focus + that/who + clause","*It was Anna who* broke the window.",["*It is accuracy that* matters most in this audit.","*It was last month that* the new process started."]],
+  ["Wh-cleft","What + S + V + is/was + focus","*What I need is* some rest.",["*What we observed is* a steady rise in efficiency.","*What matters most is* consistency."]],
+  ["All-cleft","All (that) + S + V + is + focus","*All I want is* peace.",["*All we ask is* a clear explanation."]],
+  ["Reverse wh-cleft","Focus + is what + S + V","Rest *is what I need*.",["Clear communication *is what keeps* teams aligned."]],
+  ["เน้นเวลา / สถานที่","It was + time/place + that ...","It was *in Paris that* we met.",["It was *on Tuesday that* the decision was made."]] ],
  ["เน้นข้อมูลใหม่หรือแก้ความเข้าใจผิด","งานวิชาการใช้เน้นความต่าง: It is not X but Y that ...","What-cleft + to V: What I want to do is (to) travel."],
  [["It was in 2010 when we met.","It was in 2010 that we met."],["What I want is travel the world.","What I want is to travel the world."]]);
 ad("participle","lc1","Participle Clauses","อนุประโยคกริยาเสริม","ย่ออนุประโยคให้สั้นลงด้วย V-ing, V3 หรือ having + V3 โดยประธานต้องเป็นตัวเดียวกับประโยคหลัก",
- [["Present participle","V-ing ... (พร้อมกัน / เหตุผล)","*Walking home*, I met an old friend."],
-  ["Past participle","V3 ... (ความหมาย passive)","*Written in 1850*, the book is still popular."],
-  ["Perfect participle","Having + V3 (เกิดก่อน)","*Having finished* work, she went home."],
-  ["Reduced relative","who is/was + V-ing/V3 → V-ing/V3","The man *standing there* is my uncle."],
-  ["หลัง conjunction","while / after / before + V-ing","*After leaving* school, he worked abroad."]],
+ [["Present participle","V-ing ... (พร้อมกัน / เหตุผล)","*Walking home*, I met an old friend.",["*Feeling* tired after the shift, he went straight to bed.","*Approaching* the junction, she slowed down."]],
+  ["Past participle","V3 ... (ความหมาย passive)","*Written in 1850*, the book is still popular.",["*Designed* for heavy loads, the frame held firm.","*Published* last year, the study drew wide attention."]],
+  ["Perfect participle","Having + V3 (เกิดก่อน)","*Having finished* work, she went home.",["*Having checked* all readings, we approved the batch."]],
+  ["Reduced relative","who is/was + V-ing/V3 → V-ing/V3","The man *standing there* is my uncle.",["The guidelines *listed* below apply to all staff."]],
+  ["หลัง conjunction","while / after / before + V-ing","*After leaving* school, he worked abroad.",["*Before submitting* the form, check every field."]] ],
  ["ประธานของ participle clause ต้องเป็นตัวเดียวกับประธานประโยคหลัก","ไม่เช่นนั้นเกิด dangling participle","Being + V3 มักตัด Being ได้: (Being) tired, he slept."],
  [["Walking down the street, the rain started.","Walking down the street, I noticed the rain."],["Finished the work, she left.","Having finished the work, she left."]]);
 ad("parallel","lc2","Parallelism & Agreement","โครงสร้างขนานและความสอดคล้อง","รายการและคู่คำต้องมีรูปแบบไวยากรณ์เดียวกัน และกริยาต้องสอดคล้องกับประธานจริง ซึ่งเป็นจุดที่ผู้เรียนระดับสูงยังพลาดบ่อย",
- [["Parallel structure","รายการต้องเป็นรูปเดียวกัน","She likes *swimming, hiking, and reading*."],
-  ["Correlative","both X and Y / either X or Y","She is *both smart and kind*."],
-  ["Proximity","Neither / either ... nor → กริยาตามนามที่ใกล้ที่สุด","Neither the teacher nor the *students were* ready."],
-  ["Number","A number of + plural / The number of + singular","*The number of* students *is* rising."],
-  ["Tricky subjects","each, every, news, economics → singular","*Everyone is* here. *Economics is* hard."],
-  ["Intervening phrase","with / along with / as well as ไม่นับเป็นประธาน","The teacher, *along with the students*, *was* late."]],
+ [["Parallel structure","รายการต้องเป็นรูปเดียวกัน","She likes *swimming, hiking, and reading*.",["The plan aims to *reduce* waste, *improve* speed, and *cut* costs."]],
+  ["Correlative","both X and Y / either X or Y","She is *both smart and kind*.",["We can *either* schedule a call *or* send a written note."]],
+  ["Proximity","Neither / either ... nor → กริยาตามนามที่ใกล้ที่สุด","Neither the teacher nor the *students were* ready.",["Neither the manager nor the *supervisors were* available."]],
+  ["Number","A number of + plural / The number of + singular","*The number of* students *is* rising.",["*A number of* issues *were* raised during the review."]],
+  ["Tricky subjects","each, every, news, economics → singular","*Everyone is* here. *Economics is* hard.",["*Every* component *has* its own specification."]],
+  ["Intervening phrase","with / along with / as well as ไม่นับเป็นประธาน","The teacher, *along with the students*, *was* late.",["The lead engineer, *as well as* two technicians, *was* present."]] ],
  ["หาประธานจริงของประโยคก่อน อย่าดูแค่คำที่อยู่ใกล้กริยา","data, criteria, phenomena เป็นพหูพจน์ในงานวิชาการ","percent of + noun: กริยาตามนาม เช่น 40% of the water is / 40% of the students are"],
  [["She likes to swim, hiking, and reading.","She likes swimming, hiking, and reading."],["The number of students are rising.","The number of students is rising."]]);
 ad("academic","lc2","Academic Style & Hedging","ภาษาวิชาการและการลดความมั่นใจ","งานวิชาการหลีกเลี่ยงคำเด็ดขาดและภาษาพูด ใช้ hedging แสดงความระมัดระวัง และคำเชื่อมที่ตรงความสัมพันธ์ของความคิด",
- [["Hedging","tend to / appear to / may / it is likely that","The results *appear to suggest* a link."],
-  ["Nominalisation","กริยา/คุณศัพท์ → นาม","*The increase in* temperature *led to* crop failure."],
-  ["Passive objectivity","ลดบทบาทผู้เขียน","The samples *were analysed* using ..."],
-  ["Cohesion","moreover, nevertheless, consequently, whereas","The first group improved; *whereas* the second did not."],
-  ["Reporting verbs","argue, suggest, claim, demonstrate, contend","Smith (2020) *argues that* ..."],
-  ["สิ่งที่ควรเลี่ยง","contractions, absolutes (always, never, prove)","The data *suggest*, not *prove* ..."]],
+ [["Hedging","tend to / appear to / may / it is likely that","The results *appear to suggest* a link.",["High-frequency adjustments *tend to* stabilise output.","It *is likely that* demand will grow next quarter."]],
+  ["Nominalisation","กริยา/คุณศัพท์ → นาม","*The increase in* temperature *led to* crop failure.",["*The reduction in* downtime resulted from preventive care."]],
+  ["Passive objectivity","ลดบทบาทผู้เขียน","The samples *were analysed* using ...",["Data *were collected* over a twelve-week period."]],
+  ["Cohesion","moreover, nevertheless, consequently, whereas","The first group improved; *whereas* the second did not.",["Costs rose; *nevertheless*, margins stayed healthy."]],
+  ["Reporting verbs","argue, suggest, claim, demonstrate, contend","Smith (2020) *argues that* ...",["Recent trials *demonstrate that* the method is reliable."]],
+  ["สิ่งที่ควรเลี่ยง","contractions, absolutes (always, never, prove)","The data *suggest*, not *prove* ...",["Write *do not* instead of *don't* in formal papers."]] ],
  ["เลี่ยงคำเด็ดขาด เช่น always, never, prove, obviously เว้นแต่มีหลักฐานชัด","หนึ่งย่อหน้าหนึ่งความคิดหลัก: topic sentence → evidence → analysis","เลือกคำเชื่อมตามความสัมพันธ์: addition, contrast, cause-effect, concession"],
  [["This proves that the theory is always right.","This suggests that the theory is generally valid."],["Lots of researchers think ...","Many researchers argue that ..."]],
  ["tend to","appear to","it is widely believed that","to a certain extent","arguably","in light of","with regard to","notwithstanding","whereas","hence","thereby","albeit"]);
 ad("nphrase","lc2","Complex Noun Phrases","กลุ่มคำนามซับซ้อน","ในงานวิชาการข้อมูลถูกอัดแน่นอยู่ในกลุ่มคำนามยาว ๆ ผ่านการขยายหน้าและหลังนาม ต้องหาหัวนามให้เจอก่อน",
- [["Pre-modification","det + adj + noun modifier + head noun","the *recent global economic* crisis"],
-  ["Post-modification (prep)","noun + prepositional phrase","the effect *of climate change on agriculture*"],
-  ["Post-modification (clause)","noun + relative / participle / that-clause","evidence *suggesting a causal link*"],
-  ["Apposition","noun, noun phrase, ...","Dr Lee, *a leading economist*, argued ..."],
-  ["Noun clause","that / whether / wh- + clause","*What the data show* is unclear."],
-  ["The fact that","the fact that + clause","*The fact that* prices rose surprised nobody."]],
+ [["Pre-modification","det + adj + noun modifier + head noun","the *recent global economic* crisis",["a *strict* quality *control* standard"]],
+  ["Post-modification (prep)","noun + prepositional phrase","the effect *of climate change on agriculture*",["the impact *of* preventive maintenance *on* uptime"]],
+  ["Post-modification (clause)","noun + relative / participle / that-clause","evidence *suggesting a causal link*",["reports *indicating* steady growth"]],
+  ["Apposition","noun, noun phrase, ...","Dr Lee, *a leading economist*, argued ...",["Bangkok, *the capital of Thailand*, attracts millions of visitors."]],
+  ["Noun clause","that / whether / wh- + clause","*What the data show* is unclear.",["*Whether the trial succeeds* remains to be seen."]],
+  ["The fact that","the fact that + clause","*The fact that* prices rose surprised nobody.",["*The fact that* errors dropped boosted confidence."]] ],
  ["หาหัวนามก่อนเพื่อให้กริยาสอดคล้อง: The results of the study are ...","ซ้อน noun phrase ทำให้กระชับ แต่ระวังอ่านยาก","whether ใช้เป็นประธานหรือหลังบุพบท ใช้ if ไม่ได้"],
  [["The reason is because prices rose.","The reason is that prices rose."],["Whether or not will it rain is unclear.","Whether it will rain is unclear."]]);
 
-/* ================= EXPANDED ADVANCED QUESTIONS (2x = 6 PER TOPIC) ================= */
+/* ================= EXPANDED ADVANCED QUESTIONS ================= */
 Q.cond=[
  {q:"If it ____ tomorrow, we will cancel the trip.",o:["rains","will rain","rained"],a:0,e:"ในส่วน if ของ First Conditional ใช้ Present Simple"},
  {q:"If I ____ you, I would apologise.",o:["am","were","would be"],a:1,e:"Second Conditional ใช้ were กับทุกประธาน"},
  {q:"If she ____ harder, she would have passed.",o:["studied","had studied","would study"],a:1,e:"Third Conditional ใช้ If + Past Perfect"},
  {q:"If I had taken that job, I ____ rich now. (Mixed Conditional)",o:["would be","would have been","will be"],a:0,e:"เหตุในอดีต (had taken) ส่งผลถึงปัจจุบัน (would be now)"},
  {q:"____ you water plants regularly, they die.",o:["Unless","If","Provided"],a:0,e:"Unless = If ... not (ถ้าไม่รดน้ำ ต้นไม้ก็จะตาย)"},
- {q:"If you heat ice to 0°C, it ____.",o:["melts","will melt","melted"],a:0,e:"Zero Conditional ใช้กับความจริงทางวิทยาศาสตร์ (Present Simple ทั้งคู่)"}
+ {q:"If you heat ice to 0°C, it ____.",o:["melts","will melt","melted"],a:0,e:"Zero Conditional ใช้กับความจริงทางวิทยาศาสตร์ (Present Simple ทั้งคู่)"},
+ {q:"If we ____ the backup plan yesterday, we wouldn't be rushing today.",o:["had prepared","prepared","would prepare"],a:0,e:"Mixed Conditional: อดีต (had prepared) ส่งผลถึงปัจจุบัน (wouldn't be)"},
+ {q:"We can proceed ____ all safety checks pass.",o:["provided that","unless","lest"],a:0,e:"provided that ใช้แสดงเงื่อนไขว่า 'โดยมีเงื่อนไขว่า'"}
 ];
 Q.passive=[
  {q:"The report ____ by Anna yesterday.",o:["wrote","was written","has written"],a:1,e:"ผู้ถูกกระทำเป็นประธาน ใช้ was + V3"},
@@ -1037,7 +1136,9 @@ Q.passive=[
  {q:"I ____ my teeth checked last week.",o:["had","did","made"],a:0,e:"have + object + V3 หมายถึงให้คนอื่นทำให้"},
  {q:"The bridge ____ repaired yet.",o:["hasn't been","hasn't","wasn't"],a:0,e:"Present Perfect Passive ปฏิเสธ: hasn't been + V3"},
  {q:"He is believed ____ the country last night.",o:["to have left","to leaving","left"],a:0,e:"Reporting passive อ้างอิงเหตุการณ์ที่จบไปแล้วในอดีตใช้ to have + V3"},
- {q:"Which sentence CANNOT be made passive?",o:["The accident happened at noon.","Someone stole my bike.","They built this house in 1990."],a:0,e:"happen เป็นกริยาอกรรม (intransitive) ไม่มีกรรมมารองรับจึงทำเป็น passive ไม่ได้"}
+ {q:"Which sentence CANNOT be made passive?",o:["The accident happened at noon.","Someone stole my bike.","They built this house in 1990."],a:0,e:"happen เป็นกริยาอกรรม (intransitive) ไม่มีกรรมมารองรับจึงทำเป็น passive ไม่ได้"},
+ {q:"All equipment ____ inspected before every shift.",o:["is","are","was"],a:0,e:"equipment เป็นนามนับไม่ได้ ใช้กริยาเอกพจน์ is + V3"},
+ {q:"She ____ her car serviced at the garage yesterday.",o:["got","made","let"],a:0,e:"causative get + object + V3 (got her car serviced)"}
 ];
 Q.reported=[
  {q:"'I am tired,' she said. → She said she ____ tired.",o:["is","was","had been"],a:1,e:"Present ถอยเป็น Past ใน reported speech"},
@@ -1045,7 +1146,9 @@ Q.reported=[
  {q:"'Close the door,' he said. → He told me ____.",o:["close the door","to close the door","that close the door"],a:1,e:"คำสั่งรายงานด้วย tell + O + to V"},
  {q:"She admitted ____ the confidential file.",o:["deleting","to delete","deleted"],a:0,e:"reporting verb 'admit' ตามด้วย V-ing"},
  {q:"He said, 'I will see you tomorrow.' → He said he would see me ____.",o:["the next day","tomorrow","yesterday"],a:0,e:"tomorrow เปลี่ยนเป็น the next day / the following day"},
- {q:"She asked me ____ I liked green tea.",o:["whether","what","that"],a:0,e:"Yes/No question ที่รายงานใช้ if หรือ whether เชื่อม"}
+ {q:"She asked me ____ I liked green tea.",o:["whether","what","that"],a:0,e:"Yes/No question ที่รายงานใช้ if หรือ whether เชื่อม"},
+ {q:"He promised ____ the figures before the meeting.",o:["to send","sending","send"],a:0,e:"promise ตามด้วย to + V1"},
+ {q:"She asked me how long I ____ there.",o:["had been working","am working","will work"],a:0,e:"Present Perfect Continuous ถอยเป็น Past Perfect Continuous"}
 ];
 Q.relative=[
  {q:"My brother, ____ lives in Rome, is a chef.",o:["that","who","whom"],a:1,e:"non-defining clause ใช้ who ไม่ใช้ that"},
@@ -1053,7 +1156,9 @@ Q.relative=[
  {q:"ประโยคไหนถูกต้อง?",o:["My car, that is red, is new.","My car, which is red, is new.","My car which, is red, is new."],a:1,e:"non-defining clause ใช้ which และ comma"},
  {q:"The hotel ____ we stayed was near the beach.",o:["where","which","who"],a:0,e:"where ใช้ขยายสถานที่ (= in which)"},
  {q:"He failed the exam, ____ surprised everyone.",o:["which","that","what"],a:0,e:"sentence relative ใช้ , which ขยายเหตุการณ์ทั้งประโยคข้างหน้า"},
- {q:"The person to ____ I spoke was very helpful.",o:["whom","who","that"],a:0,e:"หลังบุพบท (to) ในภาษาทางการใช้ whom"}
+ {q:"The person to ____ I spoke was very helpful.",o:["whom","who","that"],a:0,e:"หลังบุพบท (to) ในภาษาทางการใช้ whom"},
+ {q:"The criteria ____ we evaluate quality are transparent.",o:["by which","which by","who"],a:0,e:"preposition + which แบบเป็นทางการ (by which)"},
+ {q:"The engineer ____ proposal was accepted led the project.",o:["whose","who","which"],a:0,e:"whose ใช้แสดงความเป็นเจ้าของของ proposal"}
 ];
 Q.gerinf=[
  {q:"I look forward to ____ you.",o:["meet","meeting","met"],a:1,e:"to ในที่นี้เป็นบุพบท ตามด้วย V-ing"},
@@ -1061,7 +1166,9 @@ Q.gerinf=[
  {q:"I remember ____ the door; it was locked. (จำได้ว่าเคยล็อก)",o:["locking","to lock","lock"],a:0,e:"remember + V-ing = จำได้ว่าเคยทำ"},
  {q:"He stopped ____ a phone call on his way home. (หยุดเดินเพื่อโทร)",o:["to make","making","make"],a:0,e:"stop + to V = หยุดสิ่งหนึ่งเพื่อไปทำอีกสิ่งหนึ่ง"},
  {q:"The teacher made us ____ after class.",o:["stay","to stay","staying"],a:0,e:"make + object + bare infinitive (V1 ไม่มี to)"},
- {q:"She avoided ____ eye contact during the meeting.",o:["making","to make","make"],a:0,e:"avoid ตามด้วย V-ing เสมอ"}
+ {q:"She avoided ____ eye contact during the meeting.",o:["making","to make","make"],a:0,e:"avoid ตามด้วย V-ing เสมอ"},
+ {q:"I forgot ____ the attachment before sending the email.",o:["to attach","attaching","attach"],a:0,e:"forget + to V = ลืมที่จะทำ (ไม่ได้ทำ)"},
+ {q:"They succeeded in ____ the bottleneck within two days.",o:["resolving","resolve","to resolve"],a:0,e:"หลังบุพบท in ต้องใช้ gerund (V-ing)"}
 ];
 Q.modal=[
  {q:"The lights are off. He ____ be asleep.",o:["must","must have","should have"],a:0,e:"การคาดเดาเรื่องปัจจุบันใช้ must + V1"},
@@ -1069,7 +1176,9 @@ Q.modal=[
  {q:"You ____ me earlier. Now it is too late.",o:["should have told","should tell","must tell"],a:0,e:"วิจารณ์สิ่งที่ไม่ได้ทำในอดีต ใช้ should have + V3"},
  {q:"You ____ brought food; we already ordered plenty!",o:["needn't have","didn't need","mustn't have"],a:0,e:"needn't have + V3 = ทำไปแล้วทั้งที่ไม่จำเป็น"},
  {q:"I don't know where Tom is. He ____ missed the train.",o:["might have","can't have","should"],a:0,e:"คาดเดาอดีตแบบไม่มั่นใจใช้ might / may have + V3"},
- {q:"I ____ won the race, but I tripped near the finish line.",o:["could have","must have","needn't have"],a:0,e:"โอกาสในอดีตที่ทำได้แต่ไม่ได้เกิดขึ้นจริงใช้ could have + V3"}
+ {q:"I ____ won the race, but I tripped near the finish line.",o:["could have","must have","needn't have"],a:0,e:"โอกาสในอดีตที่ทำได้แต่ไม่ได้เกิดขึ้นจริงใช้ could have + V3"},
+ {q:"The line ____ experienced a brief pressure drop.",o:["may have","musts have","shoulds have"],a:0,e:"คาดเดาความเป็นไปได้ในอดีตใช้ may have + V3"},
+ {q:"You ____ checked the log before signing off.",o:["ought to have","ought to","might to"],a:0,e:"ought to have + V3 ใช้บอกว่าควรทำไปแล้วในอดีต"}
 ];
 Q.wish=[
  {q:"I wish I ____ a car. (ตอนนี้ไม่มี)",o:["have","had","would have"],a:1,e:"wish เรื่องปัจจุบันใช้ Past Simple"},
@@ -1077,7 +1186,9 @@ Q.wish=[
  {q:"It is high time we ____.",o:["leave","left","will leave"],a:1,e:"It is time + S + Past Simple"},
  {q:"I wish it ____ stop raining so we could go out.",o:["would","will","had"],a:0,e:"อยากให้สถานการณ์ภายนอกเปลี่ยนแปลงใช้ wish + would"},
  {q:"I would rather you ____ tell anyone about this.",o:["didn't","don't","won't"],a:0,e:"would rather + ประธานคนอื่น ใช้รูปอดีต (Past Simple)"},
- {q:"If only I ____ his phone number right now!",o:["knew","know","had known"],a:0,e:"If only สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน ใช้ Past Simple"}
+ {q:"If only I ____ his phone number right now!",o:["knew","know","had known"],a:0,e:"If only สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน ใช้ Past Simple"},
+ {q:"If only we ____ the backup generator earlier!",o:["had tested","tested","would test"],a:0,e:"If only + Past Perfect เสียดายสิ่งที่ไม่ได้ทำในอดีต"},
+ {q:"I would rather ____ by train than fly today.",o:["travel","traveled","travelling"],a:0,e:"would rather + V1 เมื่อประธานเดียวกันและบอกความชอบทั่วไป"}
 ];
 Q.subj=[
  {q:"She insisted that he ____ on time.",o:["arrives","arrive","arrived"],a:1,e:"Subjunctive ใช้ V1 ไม่เติม s"},
@@ -1085,7 +1196,9 @@ Q.subj=[
  {q:"I suggest that he ____ go alone.",o:["not","doesn't","won't"],a:0,e:"ปฏิเสธ subjunctive ใช้ not + V1"},
  {q:"The committee recommended that the proposal ____ approved.",o:["be","is","was"],a:0,e:"Passive subjunctive ใช้ be + V3 กับทุกประธาน"},
  {q:"He acts as if he ____ the owner of the company.",o:["were","is","was being"],a:0,e:"หลัง as if ที่ไม่เป็นความจริงใช้ were"},
- {q:"The doctor demanded that she ____ resting immediately.",o:["start","starts","started"],a:0,e:"หลัง demand that ใช้กริยารูปฐาน V1 (start)"}
+ {q:"The doctor demanded that she ____ resting immediately.",o:["start","starts","started"],a:0,e:"หลัง demand that ใช้กริยารูปฐาน V1 (start)"},
+ {q:"It is essential that the safety valve ____ inspected daily.",o:["be","is","being"],a:0,e:"essential that + S + be + V3 (passive subjunctive)"},
+ {q:"They requested that the meeting ____ postponed.",o:["be","was","are"],a:0,e:"request that ใช้ subjunctive รูป be + V3"}
 ];
 Q.inversion=[
  {q:"Never ____ such a beautiful view.",o:["I have seen","have I seen","I saw"],a:1,e:"Never นำประโยคต้องสลับกริยาช่วยมาก่อนประธาน"},
@@ -1093,7 +1206,9 @@ Q.inversion=[
  {q:"____ I known, I would have helped.",o:["If","Had","Would"],a:1,e:"Inversion แทน If I had known"},
  {q:"No sooner ____ we arrived than it started pouring.",o:["had","did","have"],a:0,e:"No sooner + had + S + V3 + than ..."},
  {q:"Seldom ____ we see such dedication nowadays.",o:["do","are","have"],a:0,e:"Seldom ขึ้นต้นประโยค Present Simple เติม do หน้าประธาน"},
- {q:"____ you need any assistance, please contact reception.",o:["Should","Had","Were"],a:0,e:"Conditional inversion แทน If you should need..."}
+ {q:"____ you need any assistance, please contact reception.",o:["Should","Had","Were"],a:0,e:"Conditional inversion แทน If you should need..."},
+ {q:"Only after reviewing the data ____ the root cause.",o:["did we find","we found","found we"],a:0,e:"Only after + gerund/clause นำหน้า ต้องสลับกริยาช่วยในประโยคหลัก"},
+ {q:"____ the error that the team acted immediately.",o:["So clear was","So clear were","Was so clear"],a:0,e:"So + adj + be + S (เอกพจน์ error ใช้ was)"}
 ];
 Q.cleft=[
  {q:"____ I need is some rest.",o:["That","What","Which"],a:1,e:"Wh-cleft เริ่มด้วย What"},
@@ -1101,7 +1216,9 @@ Q.cleft=[
  {q:"What I want is ____ the world.",o:["travel","to travel","travelling"],a:1,e:"หลัง What I want is ใช้ to-infinitive"},
  {q:"It was ____ who broke the window, not me!",o:["him","he","his"],a:1,e:"ในภาษาทางการหลัง It is/was ใช้ subject pronoun (he)"},
  {q:"____ I want for my birthday is a quiet dinner.",o:["All","What that","Which"],a:0,e:"All (that) + S + V + is ... ใช้เน้นสิ่งเดียวที่ต้องการ"},
- {q:"A good night's sleep is ____ you really need.",o:["what","that","which"],a:0,e:"Reverse wh-cleft: Focus + is what + S + V"}
+ {q:"A good night's sleep is ____ you really need.",o:["what","that","which"],a:0,e:"Reverse wh-cleft: Focus + is what + S + V"},
+ {q:"It is not speed ____ matters most here, but accuracy.",o:["that","who","what"],a:0,e:"It is not X that... ใช้เน้นความแตกต่างในประโยค"},
+ {q:"What we need to do next ____ verify the figures.",o:["is to","are to","is"],a:0,e:"What-cleft ประธานเอกพจน์ใช้ is to + V1"}
 ];
 Q.participle=[
  {q:"____ the report, she went home.",o:["Finished","Having finished","Finish"],a:1,e:"เหตุการณ์ที่เกิดก่อนใช้ having + V3"},
@@ -1109,7 +1226,9 @@ Q.participle=[
  {q:"The man ____ by the door is my uncle.",o:["stands","standing","stand"],a:1,e:"ย่อจาก who is standing เหลือ standing"},
  {q:"____ in 1850, the novel remains popular today.",o:["Written","Writing","Wrote"],a:0,e:"ความหมาย passive (ถูกเขียนขึ้น) ใช้ Past Participle (V3)"},
  {q:"____ tired, he decided to go to bed early.",o:["Feeling","Felt","To feel"],a:0,e:"บอกเหตุผลที่ประธานทำเอง (active) ใช้ Present Participle (V-ing)"},
- {q:"Before ____ the room, please turn off the lights.",o:["leaving","left","leave"],a:0,e:"หลัง conjunction (before/after/while) ใช้ V-ing"}
+ {q:"Before ____ the room, please turn off the lights.",o:["leaving","left","leave"],a:0,e:"หลัง conjunction (before/after/while) ใช้ V-ing"},
+ {q:"____ for heavy loads, the frame withstood the test.",o:["Designed","Designing","Design"],a:0,e:"โครงถูกออกแบบ (passive) ใช้ Past Participle (Designed)"},
+ {q:"____ all records, the auditor signed off.",o:["Having examined","Examined","Examine"],a:0,e:"ตรวจเสร็จก่อนแล้วจึงเซ็น ใช้ Having examined"}
 ];
 Q.parallel=[
  {q:"She likes swimming, hiking, and ____.",o:["read","reading","to read"],a:1,e:"รายการต้องเป็น V-ing เหมือนกันหมด"},
@@ -1117,7 +1236,9 @@ Q.parallel=[
  {q:"The teacher, along with the students, ____ late.",o:["were","was","are"],a:1,e:"along with ไม่ใช่ประธาน ประธานคือ the teacher"},
  {q:"Neither the manager nor the employees ____ aware of the change.",o:["were","was","is"],a:0,e:"Neither...nor กริยาผันตามนามที่อยู่ใกล้ที่สุด (employees = พหูพจน์)"},
  {q:"A number of researchers ____ working on this project.",o:["are","is","was"],a:0,e:"A number of + นามพหูพจน์ ใช้กริยาพหูพจน์ (are)"},
- {q:"Economics ____ an important subject for policymakers.",o:["is","are","were"],a:0,e:"ชื่อวิชาที่ลงท้ายด้วย -s (economics, physics) เป็นเอกพจน์"}
+ {q:"Economics ____ an important subject for policymakers.",o:["is","are","were"],a:0,e:"ชื่อวิชาที่ลงท้ายด้วย -s (economics, physics) เป็นเอกพจน์"},
+ {q:"The goal is to cut waste, raise speed, and ____ output.",o:["boost","boosting","boosted"],a:0,e:"ขนานกับ to cut และ raise ใช้รูปฐาน V1 (boost)"},
+ {q:"Neither the supervisor nor the operator ____ on duty then.",o:["was","were","are"],a:0,e:"นามที่อยู่ใกล้กริยาที่สุดคือ the operator (เอกพจน์) ใช้ was"}
 ];
 Q.academic=[
  {q:"ข้อใดเหมาะกับงานวิชาการ?",o:["This proves the theory is always right.","This suggests the theory is generally valid.","Obviously the theory is right."],a:1,e:"ใช้ hedging และเลี่ยงคำเด็ดขาด"},
@@ -1125,7 +1246,9 @@ Q.academic=[
  {q:"ข้อใดเป็น nominalisation ของ 'The company expanded quickly'?",o:["The company's rapid expansion","The company expanding","The company is quick"],a:0,e:"เปลี่ยนกริยา expand เป็นนาม expansion และ adverb เป็นคุณศัพท์ rapid"},
  {q:"คำเชื่อมใดแสดงผลลัพธ์ในงานเขียนวิชาการ?",o:["Consequently,","Nevertheless,","Whereas,"],a:0,e:"Consequently = ดังนั้น/ผลที่ตามมา"},
  {q:"ข้อใดใช้ hedging ได้เหมาะสมที่สุด?",o:["The findings appear to indicate a correlation.","The findings definitely prove a correlation.","Everyone knows there is a correlation."],a:0,e:"appear to indicate ลดความเด็ดขาดตามหลักวิชาการ"},
- {q:"ข้อใดหลีกเลี่ยงรูปย่อ (contractions) ตามหลักงานเขียนทางการ?",o:["The results do not support the hypothesis.","The results don't support the hypothesis.","The results aren't supporting it."],a:0,e:"งานวิชาการเขียนรูปเต็ม do not แทน don't"}
+ {q:"ข้อใดหลีกเลี่ยงรูปย่อ (contractions) ตามหลักงานเขียนทางการ?",o:["The results do not support the hypothesis.","The results don't support the hypothesis.","The results aren't supporting it."],a:0,e:"งานวิชาการเขียนรูปเต็ม do not แทน don't"},
+ {q:"Costs rose sharply; ____, overall profit remained steady.",o:["nevertheless","therefore","moreover"],a:0,e:"ต้นทุนสูงขึ้นแต่กำไรยังคงที่ แสดงความขัดแย้ง ใช้ nevertheless"},
+ {q:"Higher speeds ____ lead to greater vibration.",o:["tend to","always","prove"],a:0,e:"tend to เป็น hedging แสดงแนวโน้มตามหลักวิชาการ"}
 ];
 Q.nphrase=[
  {q:"The reason is ____ prices rose.",o:["because","that","why"],a:1,e:"The reason is that + clause"},
@@ -1133,7 +1256,9 @@ Q.nphrase=[
  {q:"In 'Dr Lee, a leading economist, spoke', 'a leading economist' คืออะไร?",o:["apposition","relative clause","verb phrase"],a:0,e:"นามที่วางต่อท้ายนามอื่นเพื่ออธิบายเพิ่ม เรียกว่า apposition"},
  {q:"The results of the recent clinical trials ____ promising.",o:["are","is","was"],a:0,e:"หัวนามคือ The results (พหูพจน์) กริยาจึงต้องเป็น are"},
  {q:"____ the data show is a significant decline in emissions.",o:["What","That","Which"],a:0,e:"Noun clause ทำหน้าที่เป็นประธาน แปลว่า 'สิ่งที่ข้อมูลแสดงให้เห็น' ใช้ What"},
- {q:"____ global temperatures are rising is widely accepted.",o:["The fact that","The fact which","Because"],a:0,e:"The fact that + clause ใช้เป็นประธานของประโยคได้อย่างเป็นทางการ"}
+ {q:"____ global temperatures are rising is widely accepted.",o:["The fact that","The fact which","Because"],a:0,e:"The fact that + clause ใช้เป็นประธานของประโยคได้อย่างเป็นทางการ"},
+ {q:"The impact of rapid ____ on biodiversity requires further study.",o:["urbanisation","urbanise","urbanised"],a:0,e:"หลังบุพบท of และคำคุณศัพท์ rapid ต้องใช้คำนาม urbanisation"},
+ {q:"____ the proposal is feasible remains under review.",o:["Whether","If","What"],a:0,e:"ทำหน้าที่เป็นประธานของประโยคใช้ Whether"}
 ];
 
 function timeline(t){
@@ -1155,6 +1280,7 @@ function timeline(t){
 }
 
 var app=document.getElementById("app"), nav=document.getElementById("nav"), sndBtn=document.getElementById("snd-toggle");
+var vocabPop=document.getElementById("vocab-pop");
 var st={tab:"learn",detail:null,tdetail:null,adetail:null,scope:{},quiz:null,lab:{i:0,sel:null,as:{},checked:false}};
 T.forEach(function(t){st.scope[t.id]=true});
 
@@ -1169,7 +1295,26 @@ sndBtn.addEventListener("click",function(){
   updateSoundBtn();
 });
 
-/* ================= STORAGE: BEST SCORES & PASSED STATE ================= */
+document.getElementById("vocab-tip-btn").addEventListener("click",function(){
+  var keys=Object.keys(VOCAB);
+  showVocab(keys[Math.floor(Math.random()*keys.length)]);
+});
+document.getElementById("vp-close").addEventListener("click",function(){
+  vocabPop.hidden=true;
+});
+
+function showVocab(key){
+  var entry=VOCAB[key.toLowerCase()];
+  if(!entry) return;
+  document.getElementById("vp-word").textContent=key;
+  document.getElementById("vp-pos").textContent=entry.pos;
+  document.getElementById("vp-th").textContent=entry.th;
+  document.getElementById("vp-def").textContent=entry.def;
+  document.getElementById("vp-ex").innerHTML="<b>ตัวอย่าง:</b> "+esc(entry.ex);
+  vocabPop.hidden=false;
+  SFX.click();
+}
+
 function load(){try{return JSON.parse(localStorage.getItem("gm-best")||"{}")}catch(e){return {}}}
 function save(o){try{localStorage.setItem("gm-best",JSON.stringify(o))}catch(e){}}
 function loadPassed(){try{return JSON.parse(localStorage.getItem("gm-passed")||"{}")}catch(e){return {}}}
@@ -1187,8 +1332,31 @@ function resetAllSections(){
   savePassed({});
 }
 
-function fmt(s){return s.replace(/\*(.+?)\*/g,'<b class="hl">$1</b>')}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+var VOCAB_KEYS=Object.keys(VOCAB).sort(function(a,b){return b.length-a.length});
+var VOCAB_RE=VOCAB_KEYS.length?new RegExp("\\b("+VOCAB_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")\\b","gi"):null;
+
+function linkVocab(escapedHtml){
+  if(!VOCAB_RE) return escapedHtml;
+  return escapedHtml.replace(/(<[^>]+>)|([^<]+)/g,function(_,tag,text){
+    if(tag) return tag;
+    return text.replace(VOCAB_RE,function(match){
+      var k=match.toLowerCase();
+      if(!VOCAB[k]) return match;
+      return '<button type="button" class="vw" data-vocab="'+esc(k)+'" title="แตะเพื่อดูคำแปล">'+match+'</button>';
+    });
+  });
+}
+
+function fmt(s){
+  var out=esc(s).replace(/\*(.+?)\*/g,'<b class="hl">$1</b>');
+  return linkVocab(out);
+}
+function fmtExList(sub){
+  if(!sub.exs || !sub.exs.length) return "";
+  return '<div class="ex-list">'+sub.exs.map(function(x){return '<span class="ex-item">'+fmt(x)+'</span>'}).join("")+'</div>';
+}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
 function cv(id){return "--c:var(--c-"+(COL[id]||id)+")"}
 
@@ -1201,12 +1369,12 @@ function renderLearn(){
   var best=load(), passed=loadPassed();
   if(st.detail){var t=TM[st.detail], isP=!!passed[t.id];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="back">← กลับไปทุกประเภท</button>';
-    h+='<div class="hero" style="'+cv(t.id)+'"><div class="hrow"><div class="bigico">'+icon(t.id)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+t.def+'</p><p class="hint">'+t.role+'</p></div>';
+    h+='<div class="hero" style="'+cv(t.id)+'"><div class="hrow"><div class="bigico">'+icon(t.id)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+fmt(t.def)+'</p><p class="hint">'+fmt(t.role)+'</p></div>';
     h+=renderScene(getScene(t,"learn"),cv(t.id));
-    h+='<div class="sec"><h3>ชนิดย่อยและตัวอย่าง</h3><div class="subs" style="'+cv(t.id)+'">'+t.subs.map(function(s){return '<div class="sub"><b>'+s.n+'</b><span class="t">'+s.t+'</span><span class="ex">'+fmt(s.ex)+'</span></div>'}).join("")+'</div></div>';
-    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+t.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
-    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+t.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+esc(m[1])+'</span></div>'}).join("")+'</div></div>';
-    h+='<div class="sec"><h3>ขั้นสูง · Advanced notes</h3><ul class="tips">'+ADVN[t.id].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="sec"><h3>ชนิดย่อยและตัวอย่างการใช้งาน</h3><div class="subs" style="'+cv(t.id)+'">'+t.subs.map(function(s){return '<div class="sub"><b>'+esc(s.n)+'</b><span class="t">'+fmt(s.t)+'</span><span class="ex">'+fmt(s.ex)+'</span>'+fmtExList(s)+'</div>'}).join("")+'</div></div>';
+    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+t.tips.map(function(x){return '<li>'+fmt(x)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+t.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+fmt(m[1])+'</span></div>'}).join("")+'</div></div>';
+    h+='<div class="sec"><h3>ขั้นสูง · Advanced notes</h3><ul class="tips">'+ADVN[t.id].map(function(x){return '<li>'+fmt(x)+'</li>'}).join("")+'</ul></div>';
     h+='<div class="row"><button class="btn" data-act="drill" data-id="'+t.id+'">ฝึกทำข้อสอบ '+t.en+' ('+Q[t.id].length+' ข้อ)</button>';
     if(isP || best[t.id]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+t.id+'">↺ Reset คะแนน</button>';
     h+='</div></div>';
@@ -1273,15 +1441,15 @@ function renderQuiz(){
 
   if(a && !q.o[z.picked].ok){
     var rightAns=q.o.filter(function(o){return o.ok})[0].x;
-    h+='<div class="fail-screen"><div class="fail-badge">✕</div><div class="fail-title">FAIL · ตอบผิด!</div><p style="margin:0;color:var(--muted)">คุณเลือก: <span class="w">'+esc(q.o[z.picked].x)+'</span></p><div class="fail-ans"><div><b class="ok">คำตอบที่ถูกต้อง:</b> '+esc(rightAns)+'</div><div style="margin-top:6px;font-size:.95rem">'+esc(q.e)+'</div></div><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
+    h+='<div class="fail-screen"><div class="fail-badge">✕</div><div class="fail-title">FAIL · ตอบผิด!</div><p style="margin:0;color:var(--muted)">คุณเลือก: <span class="w">'+fmt(q.o[z.picked].x)+'</span></p><div class="fail-ans"><div><b class="ok">คำตอบที่ถูกต้อง:</b> '+fmt(rightAns)+'</div><div style="margin-top:6px;font-size:.95rem">'+fmt(q.e)+'</div></div><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
     app.innerHTML=h;return;
   }
 
-  h+='<div class="q">'+esc(q.q)+'</div><div class="opts">';
-  h+=q.o.map(function(o,i){var c="opt";if(a && o.ok)c+=" ok";return '<button class="'+c+'" data-act="pick" data-i="'+i+'"'+(a?' disabled':'')+'>'+esc(o.x)+'</button>'}).join("");
+  h+='<div class="q">'+fmt(q.q)+'</div><div class="opts">';
+  h+=q.o.map(function(o,i){var c="opt";if(a && o.ok)c+=" ok";return '<button class="'+c+'" data-act="pick" data-i="'+i+'"'+(a?' disabled':'')+'>'+fmt(o.x)+'</button>'}).join("");
   h+='</div>';
   if(a){
-    h+='<div class="fb"><b class="ok">🎉 ถูกต้อง!</b> '+esc(q.e)+'</div><div class="row"><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
+    h+='<div class="fb"><b class="ok">🎉 ถูกต้อง!</b> '+fmt(q.e)+'</div><div class="row"><button class="btn" data-act="next">'+(z.i+1<z.list.length?'ข้อต่อไป →':'ดูผลคะแนน')+'</button></div>';
   }
   h+='</div>';app.innerHTML=h;
 }
@@ -1350,14 +1518,14 @@ function renderTenses(){
     var isP=!!passed[t.g];
     var rows=[["บอกเล่า (+)",0],["ปฏิเสธ (−)",1],["คำถาม (?)",2]];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="tback">← กลับไปทุก Tense</button>';
-    h+='<div class="hero" style="'+cv(t.g)+'"><div class="hrow"><div class="bigico">'+icon(t.g)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+esc(t.use[0])+'</p></div>';
+    h+='<div class="hero" style="'+cv(t.g)+'"><div class="hrow"><div class="bigico">'+icon(t.g)+'</div><div><div class="en">'+t.en+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="th">'+t.th+'</div></div></div><p>'+fmt(t.use[0])+'</p></div>';
     h+=renderScene(getScene(t,"tense"),cv(t.g));
     h+='<div class="sec"><h3>เส้นเวลา</h3>'+timeline(t)+'</div>';
-    h+='<div class="sec"><h3>โครงสร้างประโยค</h3><div class="subs" style="'+cv(t.g)+'">'+rows.map(function(r){return '<div class="sub"><b>'+r[0]+'</b><span class="formula">'+esc(t.f[r[1]])+'</span><span class="ex">'+fmt(t.ex[r[1]])+'</span></div>'}).join("")+'</div></div>';
-    h+='<div class="sec"><h3>ใช้เมื่อไร</h3><ul class="tips">'+t.use.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="sec"><h3>โครงสร้างประโยคและตัวอย่าง</h3><div class="subs" style="'+cv(t.g)+'">'+rows.map(function(r){return '<div class="sub"><b>'+r[0]+'</b><span class="formula">'+esc(t.f[r[1]])+'</span><span class="ex">'+fmt(t.ex[r[1]])+'</span></div>'}).join("")+'</div></div>';
+    h+='<div class="sec"><h3>ใช้เมื่อไร</h3><ul class="tips">'+t.use.map(function(x){return '<li>'+fmt(x)+'</li>'}).join("")+'</ul></div>';
     h+='<div class="sec"><h3>คำบอกใบ้ (signal words)</h3><div class="row">'+t.sig.map(function(s){return '<span class="sig">'+esc(s)+'</span>'}).join("")+'</div></div>';
-    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips"><li>'+esc(t.tip)+'</li></ul></div>';
-    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist"><div><span class="w">'+esc(t.mist[0])+'</span><span class="r">'+esc(t.mist[1])+'</span></div></div></div>';
+    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips"><li>'+fmt(t.tip)+'</li></ul></div>';
+    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist"><div><span class="w">'+esc(t.mist[0])+'</span><span class="r">'+fmt(t.mist[1])+'</span></div></div></div>';
     h+='<div class="row"><button class="btn" data-act="tdrill" data-id="'+t.g+'">ฝึกทำข้อสอบ '+TM[t.g].en+' ('+Q[t.g].length+' ข้อ)</button>';
     if(isP || best[t.g]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+t.g+'">↺ Reset คะแนนกลุ่มนี้</button>';
     h+='</div></div>';
@@ -1374,7 +1542,10 @@ function renderTenses(){
   });
   var bAdv=best.tadv, isPAdv=!!passed.tadv, totAdv=Q.tadv.length;
   h+='<div class="panel"><div class="gh"><div class="row"><h3>Tense ขั้นลึก · University</h3>'+(isPAdv?'<span class="pass-badge">✓ PASSED</span>':'')+'</div><div class="row"><button class="btn ghost" data-act="tdrill" data-id="tadv">ฝึก '+totAdv+' ข้อ'+(bAdv!=null?' (ดีที่สุด '+bAdv+'/'+totAdv+')':'')+'</button>'
-    +((isPAdv||bAdv!=null)?'<button class="btn danger" data-act="reset-one" data-id="tadv">↺ Reset</button>':'')+'</div></div><div class="subs">'+ADVT.map(function(x){return '<div class="sub"><b>'+x[0]+'</b><span class="t">'+x[1]+'</span><span class="ex">'+fmt(x[2])+'</span></div>'}).join("")+'</div></div>';
+    +((isPAdv||bAdv!=null)?'<button class="btn danger" data-act="reset-one" data-id="tadv">↺ Reset</button>':'')+'</div></div><div class="subs">'+ADVT.map(function(x){
+    var extra=x[3]?'<div class="ex-list">'+x[3].map(function(ex){return '<span class="ex-item">'+fmt(ex)+'</span>'}).join("")+'</div>':'';
+    return '<div class="sub"><b>'+esc(x[0])+'</b><span class="t">'+fmt(x[1])+'</span><span class="ex">'+fmt(x[2])+'</span>'+extra+'</div>';
+  }).join("")+'</div></div>';
   app.innerHTML=h+'</div>';
 }
 function renderAdv(){
@@ -1382,12 +1553,15 @@ function renderAdv(){
   if(st.adetail){
     var a=AD.filter(function(x){return x.id===st.adetail})[0], isP=!!passed[a.id];
     var h='<div class="panel" style="gap:20px"><button class="back" data-act="aback">← กลับไปทุกหัวข้อ</button>';
-    h+='<div class="hero" style="'+cv(a.id)+'"><div class="hrow"><div class="bigico">'+icon(a.ic)+'</div><div><span class="lvl">'+LV[a.lvl].b+'</span>'+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'<div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+a.intro+'</p></div>';
+    h+='<div class="hero" style="'+cv(a.id)+'"><div class="hrow"><div class="bigico">'+icon(a.ic)+'</div><div><span class="lvl">'+LV[a.lvl].b+'</span>'+(isP?' <span class="pass-badge">✓ PASSED</span>':'')+'<div class="en">'+a.en+'</div><div class="th">'+a.th+'</div></div></div><p>'+fmt(a.intro)+'</p></div>';
     h+=renderScene(getScene(a,"adv"),cv(a.id));
-    h+='<div class="sec"><h3>โครงสร้างและการใช้</h3><div class="subs" style="'+cv(a.id)+'">'+a.pts.map(function(p){return '<div class="sub"><b>'+p[0]+'</b><span class="formula">'+esc(p[1])+'</span><span class="ex">'+fmt(p[2])+'</span></div>'}).join("")+'</div></div>';
-    if(a.chips)h+='<div class="sec"><h3>สำนวนที่ใช้บ่อย</h3><div class="row">'+a.chips.map(function(c){return '<span class="sig">'+esc(c)+'</span>'}).join("")+'</div></div>';
-    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+a.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
-    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+a.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+esc(m[1])+'</span></div>'}).join("")+'</div></div>';
+    h+='<div class="sec"><h3>โครงสร้างและการใช้งาน</h3><div class="subs" style="'+cv(a.id)+'">'+a.pts.map(function(p){
+      var extra=p[3]?'<div class="ex-list">'+p[3].map(function(ex){return '<span class="ex-item">'+fmt(ex)+'</span>'}).join("")+'</div>':'';
+      return '<div class="sub"><b>'+esc(p[0])+'</b><span class="formula">'+esc(p[1])+'</span><span class="ex">'+fmt(p[2])+'</span>'+extra+'</div>';
+    }).join("")+'</div></div>';
+    if(a.chips)h+='<div class="sec"><h3>สำนวนที่ใช้บ่อย (แตะดูคำแปลได้)</h3><div class="row">'+a.chips.map(function(c){return '<span class="sig">'+linkVocab(esc(c))+'</span>'}).join("")+'</div></div>';
+    h+='<div class="sec"><h3>จำให้ขึ้นใจ</h3><ul class="tips">'+a.tips.map(function(x){return '<li>'+fmt(x)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="sec"><h3>ที่มักผิด</h3><div class="mist">'+a.mist.map(function(m){return '<div><span class="w">'+esc(m[0])+'</span><span class="r">'+fmt(m[1])+'</span></div>'}).join("")+'</div></div>';
     h+='<div class="row"><button class="btn" data-act="adrill" data-id="'+a.id+'">ฝึกทำข้อสอบ '+a.en+' ('+Q[a.id].length+' ข้อ)</button>';
     if(isP || best[a.id]!=null) h+='<button class="btn danger" data-act="reset-one" data-id="'+a.id+'">↺ Reset คะแนน</button>';
     h+='</div></div>';
@@ -1418,6 +1592,8 @@ function render(){
 }
 
 document.addEventListener("click",function(e){
+  var vw=e.target.closest("[data-vocab]");
+  if(vw){e.preventDefault();e.stopPropagation();showVocab(vw.getAttribute("data-vocab"));return}
   var tb=e.target.closest("[data-tab]");
   if(tb){SFX.click();st.tab=tb.getAttribute("data-tab");render();return}
   var el=e.target.closest("[data-act]");if(!el)return;
@@ -1449,9 +1625,7 @@ document.addEventListener("click",function(e){
   else if(act==="nexts"){st.lab={i:(st.lab.i+1)%S.length,sel:null,as:{},checked:false};renderLab()}
 });
 render();
-</script>
-<!-- ใส่ก่อนปิด </body> -->
-<script>
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("./sw.js").catch(function (err) {
@@ -1460,5 +1634,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
